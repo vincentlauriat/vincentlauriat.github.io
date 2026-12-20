@@ -10,4 +10,4 @@ tout en réduisant le nombre de dépôts publics satellites.
 
 ---
 
-© 2024-2025 SmartColibri. Tous droits réservés.
+© 2024-2026 Vincent Lauriat. Tous droits réservés.
