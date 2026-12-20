@@ -1,0 +1,708 @@
+{
+ "name": "NetDisco",
+ "no": "43",
+ "url": "https://vincentlauriat.github.io/NetDisco/",
+ "accent": "#0A63C9",
+ "meta": {
+  "title": "NetDisco — find out why the connection misbehaves",
+  "description": "NetDisco is a free macOS app that measures your Internet connection and says what is likely to be wrong: one-minute check for video calls, dashboard, speed test, traceroute, MTR, DNS, Wi-Fi signal and long stability tests. Technical stack and user guide.",
+  "og_image": "https://vincentlauriat.github.io/NetDisco/og.png",
+  "favicon": "favicon.svg",
+  "head_extra": "<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:image\" content=\"https://vincentlauriat.github.io/NetDisco/og.png\">"
+ },
+ "role": {
+  "en": "Network diagnostics for the Mac",
+  "fr": "Diagnostic réseau pour Mac",
+  "zh": "Mac 網路診斷工具"
+ },
+ "thesis": {
+  "en": "Find out why the connection misbehaves.",
+  "fr": "Comprendre pourquoi la connexion déraille.",
+  "zh": "找出連線出問題的原因。"
+ },
+ "lede": {
+  "en": "NetDisco watches your Internet connection from the menu bar. When a video call breaks up, it measures for one minute, names the likely cause and suggests something to try. Behind it, a full set of network tools, for when you want to look closer.",
+  "fr": "NetDisco surveille votre connexion Internet depuis la barre de menus. Quand une visio coupe, il mesure pendant une minute, indique la cause probable et propose une action à essayer. Derrière, une boîte à outils réseau complète, pour regarder de plus près.",
+  "zh": "NetDisco 在選單列中監看你的網際網路連線。視訊通話斷斷續續時，它會測量一分鐘，指出可能的原因，並建議可以嘗試的做法。背後還有一整套網路工具，供你深入檢查。"
+ },
+ "actions": [
+  {
+   "label": {
+    "en": "Get it on the Mac App Store",
+    "fr": "Obtenir sur le Mac App Store",
+    "zh": "從 Mac App Store 取得"
+   },
+   "href": "https://apps.apple.com/app/id6758682809",
+   "primary": true
+  },
+  {
+   "label": {
+    "en": "Read the user guide",
+    "fr": "Lire le guide",
+    "zh": "閱讀使用指南"
+   },
+   "href": "#guide"
+  }
+ ],
+ "facts": [
+  {
+   "k": {
+    "en": "Version",
+    "fr": "Version",
+    "zh": "版本"
+   },
+   "v": "1.1"
+  },
+  {
+   "k": {
+    "en": "Requires",
+    "fr": "Requiert",
+    "zh": "系統需求"
+   },
+   "v": {
+    "en": "macOS 13 or later",
+    "fr": "macOS 13 ou ultérieur",
+    "zh": "macOS 13 或更新版本"
+   }
+  },
+  {
+   "k": {
+    "en": "Price",
+    "fr": "Prix",
+    "zh": "價格"
+   },
+   "v": {
+    "en": "Free, no in-app purchase, no ads",
+    "fr": "Gratuit, sans achat intégré ni publicité",
+    "zh": "免費，無 App 內購買，無廣告"
+   }
+  },
+  {
+   "k": {
+    "en": "Languages",
+    "fr": "Langues",
+    "zh": "語言"
+   },
+   "v": {
+    "en": "French and English",
+    "fr": "Français et anglais",
+    "zh": "法文與英文"
+   }
+  },
+  {
+   "k": {
+    "en": "Account",
+    "fr": "Compte",
+    "zh": "帳號"
+   },
+   "v": {
+    "en": "None",
+    "fr": "Aucun",
+    "zh": "不需要"
+   }
+  },
+  {
+   "k": {
+    "en": "Source",
+    "fr": "Code source",
+    "zh": "原始碼"
+   },
+   "v": {
+    "en": "Private",
+    "fr": "Privé",
+    "zh": "不公開"
+   }
+  }
+ ],
+ "hero": {
+  "src": {
+   "en": "shots/meeting-en.webp",
+   "fr": "shots/meeting-fr.webp",
+   "zh": "shots/meeting-en.webp"
+  },
+  "w": 1322,
+  "h": 1280,
+  "dark": true,
+  "alt": {
+   "en": "The “My video call cuts out” window: 9 of 120 pings unanswered, likely cause weak Wi-Fi signal, suggestion to move closer to the router, then the measurements.",
+   "fr": "La fenêtre « Ma visio coupe » : 9 envois sur 120 sans réponse, cause probable un signal Wi-Fi faible, conseil de se rapprocher de la box, puis les mesures.",
+   "zh": "「我的視訊通話中斷」視窗：120 次 ping 中有 9 次沒有回應，可能原因是 Wi-Fi 訊號弱，建議靠近路由器，下方為測量數據。"
+  },
+  "caption": {
+   "en": "“My video call cuts out”: finding, likely cause, something to try. Sample data.",
+   "fr": "« Ma visio coupe » : constat, cause probable, action à essayer. Données d'exemple.",
+   "zh": "「我的視訊通話中斷」：發現、可能原因、建議做法。範例資料。"
+  }
+ },
+ "opener": {
+  "h": {
+   "en": "One answer first, the tools behind it",
+   "fr": "D'abord une réponse, les outils ensuite",
+   "zh": "先給答案，再給工具"
+  },
+  "p": {
+   "en": "The app opens on plain answers. The technical tools wait behind Geek Mode.",
+   "fr": "L'app commence par des réponses simples. Les outils techniques attendent derrière le mode Geek.",
+   "zh": "應用程式先給出清楚的答案，技術工具則收在 Geek 模式之後。"
+  }
+ },
+ "features": [
+  {
+   "h": {
+    "en": "My video call cuts out",
+    "fr": "Ma visio coupe",
+    "zh": "我的視訊通話中斷"
+   },
+   "p": {
+    "en": "One minute of regular pings to the router and to two Internet targets, without interrupting the call. The result separates the Wi-Fi or router side from the Internet side when the measurements allow it, and says so when they do not. Measure again to compare.",
+    "fr": "Une minute de pings réguliers vers la box et deux cibles sur Internet, sans interrompre l'appel. Le résultat distingue le côté Wi-Fi ou box du côté Internet quand les mesures le permettent, et le dit quand elles ne suffisent pas. Une seconde mesure permet de comparer.",
+    "zh": "在不中斷通話的情況下，用一分鐘定時 ping 路由器與兩個網際網路目標。測量足以判斷時，結果會區分問題出在 Wi-Fi／路由器端還是網際網路端；不足以判斷時也會說明。可再測一次做比較。"
+   }
+  },
+  {
+   "h": {
+    "en": "Dashboard and use cases",
+    "fr": "Tableau de bord et cas d'usage",
+    "zh": "儀表板與使用情境"
+   },
+   "p": {
+    "en": "Latency, speed, Wi-Fi signal, public address and the last 24 hours in one window, then a verdict per activity: video calls, remote desktop, streaming, games.",
+    "fr": "Latence, débit, signal Wi-Fi, adresse publique et dernières 24 heures dans une fenêtre, puis un avis par activité : visio, bureau à distance, streaming, jeu.",
+    "zh": "在一個視窗中查看延遲、速度、Wi-Fi 訊號、公開位址與過去 24 小時，並依活動給出評語：視訊通話、遠端桌面、串流、遊戲。"
+   }
+  },
+  {
+   "h": {
+    "en": "Speed test",
+    "fr": "Test de débit",
+    "zh": "網速測試"
+   },
+   "p": {
+    "en": "Download, upload and latency against Cloudflare, with history and CSV export. A failed phase is reported as a failure, not as a zero.",
+    "fr": "Téléchargement, envoi et latence face à Cloudflare, avec historique et export CSV. Une phase qui échoue est signalée comme un échec, pas comme un zéro.",
+    "zh": "以 Cloudflare 測量下載、上傳與延遲，附歷史紀錄與 CSV 匯出。某個階段失敗時會標示為失敗，而不是顯示零。"
+   }
+  },
+  {
+   "h": {
+    "en": "Path and stability",
+    "fr": "Chemin et stabilité",
+    "zh": "路徑與穩定性"
+   },
+   "p": {
+    "en": "Traceroute on a map, MTR, multi-ping, micro-outages, and stability tests of 1, 3 or 6 hours with recovery times.",
+    "fr": "Traceroute sur une carte, MTR, multi-ping, micro-coupures, et tests de stabilité de 1, 3 ou 6 heures avec temps de rétablissement.",
+    "zh": "地圖上的 traceroute、MTR、多目標 ping、微中斷偵測，以及 1、3 或 6 小時的穩定性測試與恢復時間。"
+   }
+  },
+  {
+   "h": {
+    "en": "Wi-Fi and local network",
+    "fr": "Wi-Fi et réseau local",
+    "zh": "Wi-Fi 與區域網路"
+   },
+   "p": {
+    "en": "Live signal graph, a Geiger-counter style finder with sound, nearby devices, port scan and Wake on LAN.",
+    "fr": "Graphe du signal en direct, chercheur de signal sonore façon compteur Geiger, appareils voisins, scan de ports et Wake on LAN.",
+    "zh": "即時訊號圖、蓋格計數器式的有聲訊號搜尋、附近裝置、連接埠掃描與 Wake on LAN。"
+   }
+  },
+  {
+   "h": {
+    "en": "Reports you can share",
+    "fr": "Des rapports à partager",
+    "zh": "可分享的報告"
+   },
+   "p": {
+    "en": "A preview, then text, PDF or CSV. IP addresses, machine name, Wi-Fi name and places are left out unless you tick them.",
+    "fr": "Un aperçu, puis texte, PDF ou CSV. Adresses IP, nom du Mac, nom du Wi-Fi et lieux sont exclus, sauf si vous les cochez.",
+    "zh": "先預覽，再輸出文字、PDF 或 CSV。除非你勾選，否則不含 IP 位址、電腦名稱、Wi-Fi 名稱與地點。"
+   }
+  }
+ ],
+ "chapters": [
+  {
+   "id": "screens",
+   "h": {
+    "en": "Screens",
+    "fr": "Écrans",
+    "zh": "畫面"
+   },
+   "p": {
+    "en": "The app follows the system language, French or English. Sample data throughout.",
+    "fr": "L'app suit la langue du système, français ou anglais. Données d'exemple partout.",
+    "zh": "應用程式依系統語言顯示法文或英文。所有畫面皆為範例資料。"
+   },
+   "blocks": [
+    {
+     "type": "plates",
+     "items": [
+      {
+       "src": {
+        "en": "shots/dashboard-en.webp",
+        "fr": "shots/dashboard-fr.webp",
+        "zh": "shots/dashboard-en.webp"
+       },
+       "w": 1400,
+       "h": 972,
+       "dark": true,
+       "alt": {
+        "en": "Dashboard: connection, latency, speed, Wi-Fi, public IP and 24-hour quality, no alert.",
+        "fr": "Tableau de bord : connexion, latence, débit, Wi-Fi, IP publique et qualité sur 24 heures, aucune alerte.",
+        "zh": "儀表板：連線、延遲、速度、Wi-Fi、公開 IP 與 24 小時品質，沒有警示。"
+       },
+       "caption": {
+        "en": "The dashboard.",
+        "fr": "Le tableau de bord.",
+        "zh": "儀表板。"
+       },
+       "wide": true
+      },
+      {
+       "src": {
+        "en": "shots/quality-en.webp",
+        "fr": "shots/quality-fr.webp",
+        "zh": "shots/quality-en.webp"
+       },
+       "w": 1400,
+       "h": 916,
+       "dark": true,
+       "alt": {
+        "en": "Network quality graph: latency curve around 17 ms with a spike near 40 ms and one lost packet.",
+        "fr": "Graphe de qualité réseau : latence autour de 17 ms, un pic vers 40 ms et un paquet perdu.",
+        "zh": "網路品質圖：延遲約 17 毫秒，有一次接近 40 毫秒的尖峰與一個遺失封包。"
+       },
+       "caption": {
+        "en": "Latency, jitter and losses, live.",
+        "fr": "Latence, jitter et pertes, en direct.",
+        "zh": "即時延遲、抖動與封包遺失。"
+       },
+       "wide": true
+      },
+      {
+       "src": {
+        "en": "shots/uses-en.webp",
+        "fr": "shots/uses-fr.webp",
+        "zh": "shots/uses-en.webp"
+       },
+       "w": 1184,
+       "h": 1280,
+       "dark": true,
+       "alt": {
+        "en": "Use cases: Wi-Fi, latency and speed, then a verdict for seven activities.",
+        "fr": "Cas d'usage : Wi-Fi, latence et débit, puis un avis pour sept activités.",
+        "zh": "使用情境：Wi-Fi、延遲與速度，以及七種活動的評語。"
+       },
+       "caption": {
+        "en": "A verdict per activity.",
+        "fr": "Un avis par activité.",
+        "zh": "依活動給出評語。"
+       }
+      },
+      {
+       "src": {
+        "en": "shots/scanner-en.webp",
+        "fr": "shots/scanner-fr.webp",
+        "zh": "shots/scanner-en.webp"
+       },
+       "w": 1094,
+       "h": 1280,
+       "dark": true,
+       "alt": {
+        "en": "Wi-Fi scanner: circular gauge at -46 dBm and the trace of the last minute.",
+        "fr": "Scanner Wi-Fi : jauge circulaire à -46 dBm et tracé de la dernière minute.",
+        "zh": "Wi-Fi 掃描器：圓形儀表顯示 -46 dBm，以及過去一分鐘的曲線。"
+       },
+       "caption": {
+        "en": "Walk around, follow the gauge.",
+        "fr": "Déplacez-vous, suivez la jauge.",
+        "zh": "四處走動，跟著儀表找訊號。"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "h": {
+    "en": "How the one-minute check decides",
+    "fr": "Comment la mesure d'une minute conclut",
+    "zh": "一分鐘檢查如何判斷"
+   },
+   "p": {
+    "en": "A likely cause, not a proof. It comes from a short sample taken on one Mac.",
+    "fr": "Une cause probable, pas une preuve. Elle vient d'un court échantillon pris sur un seul Mac.",
+    "zh": "這是可能的原因，不是證明：只來自一台 Mac 上的短暫取樣。"
+   },
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "en": "It pings the router and two Internet targets twice a second for a minute. Two targets, so that one silent server is not mistaken for an outage.",
+       "fr": "Il envoie deux pings par seconde pendant une minute vers la box et deux cibles sur Internet. Deux cibles, pour qu'un serveur muet ne passe pas pour une panne.",
+       "zh": "在一分鐘內，每秒對路由器與兩個網際網路目標各 ping 兩次。使用兩個目標，以免把一台不回應的伺服器誤認為斷線。"
+      },
+      {
+       "en": "It compares losses, latency and jitter with NetDisco's own limits for a video call: 2 % loss, 100 ms, 30 ms.",
+       "fr": "Il compare pertes, latence et jitter aux seuils que NetDisco retient pour une visio : 2 % de pertes, 100 ms, 30 ms.",
+       "zh": "將遺失率、延遲與抖動和 NetDisco 為視訊通話設定的門檻比較：2% 遺失、100 毫秒、30 毫秒。"
+      },
+      {
+       "en": "It looks at whether the router and the Internet dropped at the same moment. Together, the fault is probably local; Internet alone, probably beyond the router, or in the VPN if one is active.",
+       "fr": "Il regarde si la box et Internet ont décroché au même moment. Ensemble, la panne est sans doute locale ; Internet seul, sans doute au-delà de la box, ou dans le VPN s'il y en a un.",
+       "zh": "檢查路由器與網際網路是否同時中斷：同時中斷，問題多半在本地；只有網際網路中斷，多半在路由器之外，或在使用中的 VPN。"
+      },
+      {
+       "en": "If the router ignores pings, as many do, it says that the fault cannot be located rather than guessing.",
+       "fr": "Si la box ignore les pings, ce qui est fréquent, il dit ne pas pouvoir situer la panne plutôt que de deviner.",
+       "zh": "許多路由器會忽略 ping；遇到這種情況，它會說明無法定位，而不會亂猜。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "h": {
+    "en": "Technical stack",
+    "fr": "Stack technique",
+    "zh": "技術架構"
+   },
+   "p": {
+    "en": "Swift and system frameworks only. No third-party package.",
+    "fr": "Swift et frameworks système uniquement. Aucun paquet tiers.",
+    "zh": "只使用 Swift 與系統框架，沒有第三方套件。"
+   },
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      {
+       "en": "Part",
+       "fr": "Élément",
+       "zh": "部分"
+      },
+      {
+       "en": "Technology",
+       "fr": "Technologie",
+       "zh": "技術"
+      },
+      {
+       "en": "Role",
+       "fr": "Rôle",
+       "zh": "用途"
+      }
+     ],
+     "rows": [
+      [
+       {
+        "en": "Interface",
+        "fr": "Interface",
+        "zh": "介面"
+       },
+       "Swift · AppKit · Core Graphics",
+       {
+        "en": "Windows and graphs built in code, no storyboard",
+        "fr": "Fenêtres et graphes construits en code, sans storyboard",
+        "zh": "視窗與圖表皆以程式碼建構，不用 storyboard"
+       }
+      ],
+      [
+       {
+        "en": "Ping, traceroute, MTR",
+        "fr": "Ping, traceroute, MTR",
+        "zh": "Ping、traceroute、MTR"
+       },
+       "ICMP · ICMPv6 (SOCK_DGRAM)",
+       {
+        "en": "Native sockets; a timed TCP connection takes over where pings are blocked and the tool allows it",
+        "fr": "Sockets natives ; un temps de connexion TCP prend le relais quand les pings sont bloqués et que l'outil le permet",
+        "zh": "原生 socket；ping 被封鎖且工具支援時，改以 TCP 連線時間測量"
+       }
+      ],
+      [
+       {
+        "en": "Connection state",
+        "fr": "État de la connexion",
+        "zh": "連線狀態"
+       },
+       "Network · SystemConfiguration",
+       {
+        "en": "Path changes, routing, DNS, VPN interfaces",
+        "fr": "Changements de chemin, routage, DNS, interfaces VPN",
+        "zh": "路徑變化、路由、DNS、VPN 介面"
+       }
+      ],
+      [
+       "Wi-Fi",
+       "CoreWLAN · CoreLocation",
+       {
+        "en": "Signal and channel; macOS requires location access to show the network name",
+        "fr": "Signal et canal ; macOS exige l'accès à la position pour afficher le nom du réseau",
+        "zh": "訊號與頻道；macOS 需要定位權限才能顯示網路名稱"
+       }
+      ],
+      [
+       {
+        "en": "Local network",
+        "fr": "Réseau local",
+        "zh": "區域網路"
+       },
+       "Bonjour · ARP · TCP",
+       {
+        "en": "Devices, services, open ports",
+        "fr": "Appareils, services, ports ouverts",
+        "zh": "裝置、服務、開放的連接埠"
+       }
+      ],
+      [
+       {
+        "en": "Maps",
+        "fr": "Cartes",
+        "zh": "地圖"
+       },
+       "MapKit",
+       {
+        "en": "Approximate place of traceroute hops",
+        "fr": "Lieu approximatif des étapes du traceroute",
+        "zh": "traceroute 各節點的大致位置"
+       }
+      ],
+      [
+       {
+        "en": "Automation",
+        "fr": "Automatisation",
+        "zh": "自動化"
+       },
+       "App Intents · netdisco://",
+       {
+        "en": "Eight Shortcuts actions and deep links",
+        "fr": "Huit actions Raccourcis et des liens directs",
+        "zh": "八個捷徑動作與深層連結"
+       }
+      ],
+      [
+       {
+        "en": "Tests",
+        "fr": "Tests",
+        "zh": "測試"
+       },
+       "XCTest",
+       {
+        "en": "Statistics, diagnoses, storage, reports, speed test engine and texts, checked without a network",
+        "fr": "Statistiques, diagnostics, stockage, rapports, moteur de débit et textes, vérifiés sans réseau",
+        "zh": "在無網路環境下檢查統計、診斷、儲存、報告、測速引擎與文字"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "h": {
+    "en": "Security and privacy",
+    "fr": "Sécurité et confidentialité",
+    "zh": "安全與隱私"
+   },
+   "p": {
+    "en": "NetDisco has no server of its own.",
+    "fr": "NetDisco n'a pas de serveur.",
+    "zh": "NetDisco 沒有自己的伺服器。"
+   },
+   "blocks": [
+    {
+     "type": "specs",
+     "items": [
+      {
+       "h": {
+        "en": "Sandboxed",
+        "fr": "Bac à sable",
+        "zh": "沙盒"
+       },
+       "p": {
+        "en": "The app runs in the App Sandbox, launches no shell command and opens no listening port.",
+        "fr": "L'app s'exécute dans l'App Sandbox, ne lance aucune commande shell et n'ouvre aucun port en écoute.",
+        "zh": "應用程式在 App Sandbox 中執行，不執行 shell 指令，也不開啟監聽連接埠。"
+       }
+      },
+      {
+       "h": {
+        "en": "Data on the Mac",
+        "fr": "Données sur le Mac",
+        "zh": "資料留在 Mac"
+       },
+       "p": {
+        "en": "History and settings are stored locally. No account, no ads, no tracking.",
+        "fr": "Historique et réglages sont stockés localement. Ni compte, ni publicité, ni suivi.",
+        "zh": "歷史紀錄與設定都儲存在本機。沒有帳號、廣告或追蹤。"
+       }
+      },
+      {
+       "h": {
+        "en": "Services contacted",
+        "fr": "Services contactés",
+        "zh": "會連線的服務"
+       },
+       "p": {
+        "en": "Cloudflare for the speed test, ipify for the public address, ipwho.is and ipapi.co for approximate places, Apple for maps, WHOIS servers, and the addresses you test.",
+        "fr": "Cloudflare pour le débit, ipify pour l'adresse publique, ipwho.is et ipapi.co pour les lieux approximatifs, Apple pour les cartes, les serveurs WHOIS, et les adresses que vous testez.",
+        "zh": "測速使用 Cloudflare，公開位址使用 ipify，大致位置使用 ipwho.is 與 ipapi.co，地圖使用 Apple，另有 WHOIS 伺服器與你測試的位址。"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guide",
+   "h": {
+    "en": "User guide",
+    "fr": "Guide d'utilisation",
+    "zh": "使用指南"
+   },
+   "blocks": [
+    {
+     "type": "steps",
+     "items": [
+      {
+       "en": "Install NetDisco from the Mac App Store and open it. Its icon appears in the menu bar; Settings can also turn it into a regular app with a Dock icon.",
+       "fr": "Installez NetDisco depuis le Mac App Store et ouvrez-le. Son icône apparaît dans la barre de menus ; les réglages peuvent aussi en faire une app classique, avec une icône dans le Dock.",
+       "zh": "從 Mac App Store 安裝並開啟 NetDisco，圖示會出現在選單列。也可在設定中改為一般應用程式，顯示於 Dock。"
+      },
+      {
+       "en": "A call breaks up? Choose <b>My Video Call Cuts Out</b>, then start the one-minute measurement, during the call or just after. Try the suggestion and measure again.",
+       "fr": "Un appel coupe ? Choisissez <b>Ma visio coupe</b>, puis lancez la mesure d'une minute, pendant l'appel ou juste après. Essayez l'action proposée et mesurez à nouveau.",
+       "zh": "通話斷斷續續？選擇<b>My Video Call Cuts Out</b>，在通話中或剛結束時開始一分鐘測量。試試建議的做法，再測一次。"
+      },
+      {
+       "en": "Open <b>Dashboard</b> or <b>Use Cases</b> for the state of the connection right now.",
+       "fr": "Ouvrez le <b>Dashboard</b> ou les <b>Cas d'usage</b> pour l'état de la connexion à cet instant.",
+       "zh": "開啟<b>Dashboard</b>或<b>Use Cases</b>查看目前的連線狀態。"
+      },
+      {
+       "en": "Turn on <b>Geek Mode</b> in Settings, Advanced, to show the technical tools, Quality, Speed Test and Reports. Option-clicking the menu bar icon does the same.",
+       "fr": "Activez le <b>mode Geek</b> dans Réglages, Avancé, pour afficher les outils techniques, Qualité, Test de débit et Rapports. Un Option-clic sur l'icône de la barre de menus fait la même chose.",
+       "zh": "在設定的進階分頁開啟<b>Geek Mode</b>，即可顯示技術工具、品質、測速與報告。按住 Option 點選選單列圖示也有相同效果。"
+      },
+      {
+       "en": "In Settings, choose what the menu bar shows (latency, throughput or signal), the alerts, and quality tests every 5 to 60 minutes.",
+       "fr": "Dans les réglages, choisissez ce qu'affiche la barre de menus (latence, trafic ou signal), les alertes, et des tests de qualité toutes les 5 à 60 minutes.",
+       "zh": "在設定中選擇選單列顯示的內容（延遲、流量或訊號）、通知，以及每 5 至 60 分鐘一次的品質測試。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": {
+    "en": "Good to know",
+    "fr": "Bon à savoir",
+    "zh": "注意事項"
+   },
+   "blocks": [
+    {
+     "type": "specs",
+     "items": [
+      {
+       "h": {
+        "en": "Pings can be blocked",
+        "fr": "Les pings peuvent être bloqués",
+        "zh": "ping 可能被封鎖"
+       },
+       "p": {
+        "en": "Some routers, firewalls and VPNs drop them. A silent target is not an outage.",
+        "fr": "Certaines box, certains pare-feu et VPN les rejettent. Une cible muette n'est pas une panne.",
+        "zh": "部分路由器、防火牆與 VPN 會丟棄 ping。目標沒有回應不代表斷線。"
+       }
+      },
+      {
+       "h": {
+        "en": "The speed test uses data",
+        "fr": "Le test de débit consomme des données",
+        "zh": "測速會使用流量"
+       },
+       "p": {
+        "en": "Up to 36 MB per test. It measures the path to Cloudflare at one moment.",
+        "fr": "Jusqu'à 36 Mo par test. Il mesure le chemin vers Cloudflare à un instant donné.",
+        "zh": "每次最多 36 MB，測量的是當下到 Cloudflare 的路徑。"
+       }
+      },
+      {
+       "h": {
+        "en": "The 24-hour history has gaps",
+        "fr": "L'historique de 24 heures a des trous",
+        "zh": "24 小時紀錄並不連續"
+       },
+       "p": {
+        "en": "It fills only while the Quality window is open.",
+        "fr": "Il ne se remplit que lorsque la fenêtre Qualité est ouverte.",
+        "zh": "只有在品質視窗開啟時才會記錄。"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "close": {
+  "h": {
+   "en": "Free on the Mac App Store",
+   "fr": "Gratuit sur le Mac App Store",
+   "zh": "在 Mac App Store 免費下載"
+  },
+  "p": {
+   "en": "macOS 13 or later. Every feature is included.",
+   "fr": "macOS 13 ou ultérieur. Toutes les fonctions sont incluses.",
+   "zh": "需要 macOS 13 或更新版本。包含所有功能。"
+  },
+  "actions": [
+   {
+    "label": {
+     "en": "Get NetDisco",
+     "fr": "Obtenir NetDisco",
+     "zh": "取得 NetDisco"
+    },
+    "href": "https://apps.apple.com/app/id6758682809",
+    "primary": true
+   },
+   {
+    "label": {
+     "en": "Support",
+     "fr": "Assistance",
+     "zh": "支援"
+    },
+    "href": "https://vincentlauriat.github.io/netdisco-privacy/support.html"
+   },
+   {
+    "label": {
+     "en": "Privacy policy",
+     "fr": "Politique de confidentialité",
+     "zh": "隱私權政策"
+    },
+    "href": "https://vincentlauriat.github.io/netdisco-privacy/"
+   }
+  ]
+ },
+ "colophon": {
+  "license": {
+   "en": "Free app, private source",
+   "fr": "App gratuite, code source privé",
+   "zh": "免費應用程式，原始碼不公開"
+  },
+  "year": "2026",
+  "notes": [
+   {
+    "en": "The screenshots show sample data.",
+    "fr": "Les captures montrent des données d'exemple.",
+    "zh": "畫面截圖使用範例資料。"
+   },
+   {
+    "en": "Mac and App Store are trademarks of Apple; Cloudflare is a trademark of Cloudflare.",
+    "fr": "Mac et App Store sont des marques d'Apple ; Cloudflare est une marque de Cloudflare.",
+    "zh": "Mac 與 App Store 為 Apple 的商標；Cloudflare 為 Cloudflare 的商標。"
+   }
+  ]
+ }
+}
