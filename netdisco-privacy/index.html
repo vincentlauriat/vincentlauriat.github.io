@@ -177,77 +177,55 @@
     <div class="en" lang="en">
     <h1>🌐 NetDisco</h1>
     <h2 style="border: none; margin-top: 0.5em;">Privacy Policy</h2>
-    <p class="update-date">Last updated: February 3, 2025</p>
+    <p class="update-date">Last updated: December 20, 2026</p>
 
-    <h2>Introduction</h2>
-    <p>NetDisco is a network diagnostic application for macOS developed by SmartColibri. This privacy policy explains how the application handles your data.</p>
-
-    <div class="highlight-box">
-        <p class="no-data">No personal data is collected, stored, or shared by SmartColibri.</p>
-        <p>All data stays on your device.</p>
-    </div>
-
-    <h2>Data stored locally</h2>
-    <p>NetDisco stores the following data <strong>on your device only</strong> (in the application's sandbox container):</p>
+    <h2>Summary</h2>
+    <p>NetDisco is a network diagnostic application for macOS. It stores its data on your device. Vincent Lauriat receives none of it.</p>
+    <p><strong>No analytics. No advertising. No tracking.</strong></p>
+    <h2>Data stored on your device</h2>
     <ul>
-        <li><strong>Speed test history</strong>: test results (speed, latency, date, approximate location)</li>
-        <li><strong>Network quality history</strong>: latency, jitter and packet loss measurements over 24 hours</li>
-        <li><strong>Network profiles</strong>: Wi-Fi network names and the related performance statistics</li>
-        <li><strong>Favorites</strong>: saved DNS, WHOIS and Traceroute query targets</li>
-        <li><strong>Preferences</strong>: application settings (appearance, notifications, etc.)</li>
+        <li><strong>Speed test history</strong>: results, date and approximate place</li>
+        <li><strong>Network quality history</strong>: latency, jitter and packet loss over 24 hours</li>
+        <li><strong>Network profiles</strong>: Wi-Fi network names and their performance statistics</li>
+        <li><strong>Favorites</strong>: saved DNS, WHOIS and Traceroute targets</li>
+        <li><strong>Connection log and reports</strong>: connections, interruptions and quality summaries</li>
+        <li><strong>HTTP tests</strong>: addresses of the sites tested and results</li>
+        <li><strong>Devices to wake</strong>: names and MAC addresses you save</li>
+        <li><strong>Public IP addresses</strong>: if you turn on change detection, last known address and last 50 changes. The history can be cleared in Settings</li>
+        <li><strong>Preferences</strong>: application settings</li>
     </ul>
-
-    <h2>External services</h2>
-    <p>The application communicates with the following services in order to work:</p>
-    <div class="tablewrap"><table><thead><tr><th>Service</th><th>Data sent</th><th>Purpose</th></tr></thead><tbody><tr><td>speed.cloudflare.com</td><td>HTTP requests</td><td>Speed measurement (download/upload)</td></tr><tr><td>one.one.one.one</td><td>HTTP HEAD requests</td><td>Latency measurement</td></tr><tr><td>ipify.org</td><td>HTTP request</td><td>Detection of your public IP address</td></tr><tr><td>ipapi.co</td><td>IP address</td><td>Approximate geolocation</td></tr><tr><td>ipwho.is</td><td>Router IP addresses</td><td>Geolocation of hops (traceroute)</td></tr><tr><td>WHOIS servers (port 43)</td><td>Domain names or IP addresses</td><td>Registry lookups</td></tr><tr><td>Public DNS servers</td><td>Domain names</td><td>DNS resolution</td></tr></tbody></table></div>
-    <p><strong>None of this data is collected, stored, or processed by SmartColibri.</strong></p>
-
+    <h2>Exchanges with external services</h2>
+    <p>As with any Internet connection, each service contacted sees your public IP address.</p>
+    <div class="tablewrap"><table><thead><tr><th>Service</th><th>Data sent</th><th>When</th></tr></thead><tbody>
+        <tr><td>speed.cloudflare.com, one.one.one.one</td><td>Test data without personal content, 36 MB at most per test</td><td>When you start a speed test</td></tr>
+        <tr><td>ipapi.co</td><td>Nothing beyond the IP address</td><td>When the Speed Test window opens and when a test starts, if location is denied, unavailable or too slow</td></tr>
+        <tr><td>Apple (geocoding)</td><td>Your location</td><td>At the same times, if you allowed location access, to obtain the city and country</td></tr>
+        <tr><td>Apple (Maps)</td><td>Map area displayed</td><td>In the Traceroute and MTR windows</td></tr>
+        <tr><td>ipwho.is</td><td>Public IP addresses of the routers on the path and of the target</td><td>During a traceroute or MTR. Local addresses and those of the carrier's internal network are never sent</td></tr>
+        <tr><td>api.ipify.org, api6.ipify.org</td><td>Nothing beyond the IP address</td><td>At each refresh of the Dashboard (5 to 60 s) or Network Details (5 s) while the window is open, when you copy your IP address, and to check Web access when other measurements fail. In the background, only if you turn on public IP change detection: at launch, when you change this setting, every 5 to 60 minutes and each time the network changes</td></tr>
+        <tr><td>8.8.8.8 (Google), 1.1.1.1 (Cloudflare) or the target you choose</td><td>Ping requests and test connections</td><td>During quality, Dashboard, Use Cases and "My video call cuts out" measurements. In the background, only if you show latency in the menu bar or turn on scheduled tests</td></tr>
+        <tr><td>DNS servers (those of your connection or the one you choose and, for the DNS latency test, Google, Cloudflare, Quad9, OpenDNS, AdGuard and FDN)</td><td>Domain names. IP addresses of the routers on the path and of devices on the local network, to obtain their names</td><td>During DNS queries, response time measurements, traceroutes, MTR and Network Neighborhood scans</td></tr>
+        <tr><td>WHOIS servers</td><td>The domain name or IP address you enter</td><td>When you run a WHOIS lookup</td></tr>
+        <tr><td>Sites and machines you specify</td><td>Test requests</td><td>When you test a site, a certificate, a port or a target</td></tr>
+    </tbody></table></div>
+    <p>NetDisco also queries devices on your local network when you open Network Neighborhood or wake a device, and your router during "My video call cuts out". The scan results stay on your Mac.</p>
+    <p>The services contacted apply their own privacy policies.</p>
     <h2>Location</h2>
-    <p>If you grant location access, NetDisco uses your geographic position only to:</p>
-    <ul>
-        <li>Display your location in speed test results</li>
-        <li>Improve the accuracy of network diagnostics</li>
-    </ul>
-    <p>This information is stored locally with the test history and is never transmitted to SmartColibri.</p>
-
+    <p>macOS requires location access to provide the Wi-Fi network name, so NetDisco asks for it at first launch. If you allow it, your location is also used to record the city and country of your speed tests. If you deny it, the city is estimated from your IP address by ipapi.co. The place is stored locally with the test history.</p>
     <h2>Data not collected</h2>
-    <p>NetDisco <strong>does not collect</strong>:</p>
-    <ul>
-        <li>Personally identifiable information</li>
-        <li>Browsing data</li>
-        <li>Contact information</li>
-        <li>Financial data</li>
-        <li>Health data</li>
-        <li>Biometric data</li>
-        <li>Advertising identifiers</li>
-    </ul>
-
-    <h2>Analytics and advertising</h2>
-    <div class="highlight-box">
-        <p>✅ <strong>No analytics SDK</strong> (no Google Analytics, Firebase, etc.)</p>
-        <p>✅ <strong>No advertisements</strong></p>
-        <p>✅ <strong>No data sharing</strong> with third parties for commercial purposes</p>
-    </div>
-
+    <p>Vincent Lauriat collects no identity, browsing, contact, financial, health or biometric data, and no advertising identifiers.</p>
     <h2>Security</h2>
+    <p>Built-in web services are contacted over HTTPS. Pings, DNS and WHOIS queries and port tests use their usual protocols, which are not encrypted. Data is stored in the application's sandbox container, protected by macOS.</p>
+    <h2>Your choices</h2>
     <ul>
-        <li>All network communications use HTTPS (except WHOIS, which uses the standard protocol on port 43)</li>
-        <li>Data is stored in the application's sandbox container, protected by macOS</li>
-        <li>No data is transmitted to SmartColibri servers</li>
+        <li><strong>Delete the speed test history</strong> in the application</li>
+        <li><strong>Erase all local data</strong>: delete the application, then the folder <code>~/Library/Containers/com.SmartColibri.NetDisco</code>, which macOS keeps</li>
+        <li><strong>Revoke location access</strong> in System Settings &gt; Privacy &amp; Security</li>
     </ul>
-
-    <h2>Your rights</h2>
-    <p>You can at any time:</p>
-    <ul>
-        <li><strong>Delete the history</strong> of speed tests from within the application</li>
-        <li><strong>Delete the application</strong> to erase all local data</li>
-        <li><strong>Revoke location access</strong> in System Settings → Privacy</li>
-    </ul>
-
+    <h2>Changes</h2>
+    <p>This policy may be updated. Changes will be published on this page with a new date.</p>
     <h2>Contact</h2>
-    <p>For any question about this privacy policy:</p>
-    <p><strong>SmartColibri</strong><br>
-    Email: <a href="mailto:privacy@smartcolibri.com">privacy@smartcolibri.com</a></p>
+    <p><a href="mailto:vincent.lauriat@gmail.com">vincent.lauriat@gmail.com</a></p>
 
     <p class="prevail">This policy is published in French, English and Traditional Chinese. In case of any discrepancy, the French version prevails.</p>
 </div>
@@ -255,39 +233,43 @@
     <div class="fr" lang="fr">
     <h1>🌐 NetDisco</h1>
     <h2 style="border: none; margin-top: 0.5em;">Politique de confidentialité</h2>
-    <p class="update-date">Dernière mise à jour : 3 février 2025</p>
+    <p class="update-date">Dernière mise à jour : 20 décembre 2026</p>
 
     <h2>Introduction</h2>
-    <p>NetDisco est une application macOS développée par SmartColibri. Cette politique de confidentialité explique comment l'application traite vos données.</p>
-
-    <div class="highlight-box">
-        <p class="no-data">Aucune donnée personnelle n'est collectée, stockée ou partagée par SmartColibri.</p>
-        <p>Toutes les données restent sur votre appareil.</p>
-    </div>
-
-    <h2>Données stockées localement</h2>
+    <p>NetDisco est une application macOS développée par Vincent Lauriat. Cette politique de confidentialité explique comment l'application traite vos données.</p>
+    <h2>Données collectées</h2>
+    <h3>Données stockées localement</h3>
     <p>NetDisco stocke les données suivantes <strong>uniquement sur votre appareil</strong> (dans le conteneur sandbox de l'application) :</p>
     <ul>
         <li><strong>Historique des tests de débit</strong> : résultats des tests (vitesse, latence, date, localisation approximative)</li>
         <li><strong>Historique de qualité réseau</strong> : mesures de latence, jitter et perte de paquets sur 24 heures</li>
         <li><strong>Profils réseau</strong> : noms de réseaux WiFi et statistiques de performance associées</li>
         <li><strong>Favoris</strong> : cibles de requêtes DNS, WHOIS et Traceroute sauvegardées</li>
+        <li><strong>Journal de connexion et rapports</strong> : connexions, coupures et résumés de qualité</li>
+        <li><strong>Tests HTTP</strong> : adresses des sites testés et résultats</li>
+        <li><strong>Appareils à réveiller</strong> : noms et adresses MAC que vous enregistrez</li>
+        <li><strong>Adresses IP publiques</strong> : si vous activez la détection des changements, dernière adresse connue et 50 derniers changements. L'historique s'efface dans les réglages</li>
         <li><strong>Préférences</strong> : réglages de l'application (apparence, notifications, etc.)</li>
     </ul>
-
-    <h2>Services externes</h2>
-    <p>L'application communique avec les services suivants pour son fonctionnement :</p>
-    <div class="tablewrap"><table><thead><tr><th>Service</th><th>Données envoyées</th><th>Finalité</th></tr></thead><tbody><tr><td>speed.cloudflare.com</td><td>Requêtes HTTP</td><td>Mesure de débit (download/upload)</td></tr><tr><td>one.one.one.one</td><td>Requêtes HTTP HEAD</td><td>Mesure de latence</td></tr><tr><td>ipify.org</td><td>Requête HTTP</td><td>Détection de votre adresse IP publique</td></tr><tr><td>ipapi.co</td><td>Adresse IP</td><td>Géolocalisation approximative</td></tr><tr><td>ipwho.is</td><td>Adresses IP des routeurs</td><td>Géolocalisation des sauts (traceroute)</td></tr><tr><td>Serveurs WHOIS (port 43)</td><td>Noms de domaine ou IP</td><td>Consultation des registres</td></tr><tr><td>Serveurs DNS publics</td><td>Noms de domaine</td><td>Résolution DNS</td></tr></tbody></table></div>
-    <p><strong>Aucune de ces données n'est collectée, stockée ou traitée par SmartColibri.</strong></p>
-
+    <h3>Échanges avec des services externes</h3>
+    <p>Comme pour toute connexion Internet, chaque service contacté voit votre adresse IP publique.</p>
+    <div class="tablewrap"><table><thead><tr><th>Service</th><th>Données envoyées</th><th>Quand</th></tr></thead><tbody>
+        <tr><td>speed.cloudflare.com, one.one.one.one</td><td>Données de test sans contenu personnel, 36 Mo au maximum par test</td><td>Quand vous lancez un test de débit</td></tr>
+        <tr><td>ipapi.co</td><td>Aucune donnée en plus de l'adresse IP</td><td>À l'ouverture de la fenêtre Test de débit et au lancement d'un test, si la localisation est refusée, indisponible ou trop lente</td></tr>
+        <tr><td>Apple (géocodage)</td><td>Votre position</td><td>Aux mêmes moments, si vous avez autorisé la localisation, pour obtenir la ville et le pays</td></tr>
+        <tr><td>Apple (Plans)</td><td>Zone de carte affichée</td><td>Dans les fenêtres Traceroute et MTR</td></tr>
+        <tr><td>ipwho.is</td><td>Adresses IP publiques des routeurs traversés et de la cible</td><td>Pendant un traceroute ou un MTR. Les adresses locales et celles du réseau interne de l'opérateur ne sont jamais envoyées</td></tr>
+        <tr><td>api.ipify.org, api6.ipify.org</td><td>Aucune donnée en plus de l'adresse IP</td><td>À chaque actualisation du Tableau de bord (5 à 60 s) ou des Détails réseau (5 s) tant que la fenêtre est ouverte, quand vous copiez votre adresse IP, et pour vérifier l'accès au Web quand les autres mesures échouent. En arrière-plan, seulement si vous activez la détection des changements d'IP publique : au lancement, quand vous modifiez ce réglage, toutes les 5 à 60 minutes et à chaque changement de réseau</td></tr>
+        <tr><td>8.8.8.8 (Google), 1.1.1.1 (Cloudflare) ou la cible choisie</td><td>Requêtes de ping et connexions de test</td><td>Pendant les mesures de qualité, du Tableau de bord et des diagnostics « Cas d'usage » et « Ma visio coupe ». En arrière-plan, seulement si vous affichez la latence dans la barre de menus ou activez les tests planifiés</td></tr>
+        <tr><td>Serveurs DNS (ceux de votre connexion ou celui que vous choisissez et, pour le test de latence DNS, Google, Cloudflare, Quad9, OpenDNS, AdGuard et FDN)</td><td>Noms de domaine. Adresses IP des routeurs traversés et des appareils du réseau local, pour obtenir leur nom</td><td>Pendant les requêtes DNS, les mesures de temps de réponse, les traceroutes, les MTR et l'analyse du Voisinage réseau</td></tr>
+        <tr><td>Serveurs WHOIS</td><td>Nom de domaine ou adresse IP saisis</td><td>Quand vous lancez une recherche WHOIS</td></tr>
+        <tr><td>Sites et machines que vous indiquez</td><td>Requêtes de test</td><td>Quand vous testez un site, un certificat, un port ou une cible</td></tr>
+    </tbody></table></div>
+    <p>NetDisco interroge aussi les appareils de votre réseau local quand vous ouvrez le Voisinage réseau ou réveillez un appareil, et votre box pendant « Ma visio coupe ». Le résultat de l'analyse reste sur votre Mac.</p>
+    <p><strong>Vincent Lauriat ne reçoit aucune de ces données.</strong> Les services contactés appliquent leurs propres politiques de confidentialité.</p>
     <h2>Localisation</h2>
-    <p>Si vous autorisez l'accès à la localisation, NetDisco utilise votre position géographique uniquement pour :</p>
-    <ul>
-        <li>Afficher votre emplacement lors des tests de débit</li>
-        <li>Améliorer la précision des diagnostics réseau</li>
-    </ul>
-    <p>Cette information est stockée localement avec l'historique des tests et n'est jamais transmise à SmartColibri.</p>
-
+    <p>macOS exige l'accès à la localisation pour donner le nom du réseau Wi-Fi. C'est pourquoi NetDisco le demande au premier lancement. Si vous l'autorisez, votre position sert aussi à noter la ville et le pays de vos tests de débit.</p>
+    <p>Si vous refusez, la ville est estimée à partir de votre adresse IP par ipapi.co. Le lieu est stocké localement avec l'historique des tests et n'est jamais transmis à Vincent Lauriat.</p>
     <h2>Données non collectées</h2>
     <p>NetDisco <strong>ne collecte pas</strong> :</p>
     <ul>
@@ -299,33 +281,33 @@
         <li>Données biométriques</li>
         <li>Identifiants publicitaires</li>
     </ul>
-
     <h2>Analyse et publicité</h2>
-    <div class="highlight-box">
-        <p>✅ <strong>Aucun SDK d'analyse</strong> (pas de Google Analytics, Firebase, etc.)</p>
-        <p>✅ <strong>Aucune publicité</strong></p>
-        <p>✅ <strong>Aucun partage de données</strong> avec des tiers à des fins commerciales</p>
-    </div>
-
+    <p>NetDisco :</p>
+    <ul>
+        <li>N'inclut <strong>aucun SDK d'analyse</strong> (pas de Google Analytics, Firebase, etc.)</li>
+        <li>N'affiche <strong>aucune publicité</strong></li>
+        <li>Ne partage <strong>aucune donnée</strong> avec des tiers à des fins commerciales</li>
+    </ul>
     <h2>Sécurité</h2>
     <ul>
-        <li>Toutes les communications réseau utilisent HTTPS (sauf WHOIS qui utilise le protocole standard sur port 43)</li>
+        <li>Les services Web intégrés à l'application sont contactés en HTTPS</li>
+        <li>Les pings, les requêtes DNS et WHOIS et les tests de ports utilisent leurs protocoles habituels, qui ne sont pas chiffrés</li>
         <li>Les données sont stockées dans le conteneur sandbox de l'application, protégé par macOS</li>
-        <li>Aucune donnée n'est transmise à des serveurs SmartColibri</li>
+        <li>Aucune donnée n'est transmise à l'éditeur</li>
     </ul>
-
     <h2>Vos droits</h2>
     <p>Vous pouvez à tout moment :</p>
     <ul>
         <li><strong>Supprimer l'historique</strong> des tests de débit depuis l'application</li>
-        <li><strong>Supprimer l'application</strong> pour effacer toutes les données locales</li>
-        <li><strong>Révoquer l'accès à la localisation</strong> dans Préférences Système → Confidentialité</li>
+        <li><strong>Effacer toutes les données locales</strong> : supprimez l'application, puis le dossier <code>~/Library/Containers/com.SmartColibri.NetDisco</code>, que macOS conserve</li>
+        <li><strong>Révoquer l'accès à la localisation</strong> dans Réglages Système &gt; Confidentialité et sécurité</li>
     </ul>
-
+    <h2>Modifications</h2>
+    <p>Cette politique peut être mise à jour occasionnellement. Les modifications seront publiées sur cette page avec une nouvelle date de mise à jour.</p>
     <h2>Contact</h2>
     <p>Pour toute question concernant cette politique de confidentialité :</p>
-    <p><strong>SmartColibri</strong><br>
-    Email : <a href="mailto:privacy@smartcolibri.com">privacy@smartcolibri.com</a></p>
+    <p><strong>Vincent Lauriat</strong><br>
+    Email : <a href="mailto:vincent.lauriat@gmail.com">vincent.lauriat@gmail.com</a></p>
 
     <p class="prevail">Cette politique est publiée en français, en anglais et en chinois traditionnel. En cas de divergence, la version française fait foi.</p>
 </div>
@@ -333,39 +315,43 @@
     <div class="zh" lang="zh-Hant">
     <h1>🌐 NetDisco</h1>
     <h2 style="border: none; margin-top: 0.5em;">隱私權政策</h2>
-    <p class="update-date">最後更新：2025 年 2 月 3 日</p>
+    <p class="update-date">最後更新：2026 年 12 月 20 日</p>
 
     <h2>簡介</h2>
-    <p>NetDisco 是由 SmartColibri 開發的 macOS 應用程式。本隱私權政策說明應用程式如何處理您的資料。</p>
-
-    <div class="highlight-box">
-        <p class="no-data">SmartColibri 不會收集、儲存或分享任何個人資料。</p>
-        <p>所有資料都保留在您的裝置上。</p>
-    </div>
-
-    <h2>儲存在本機的資料</h2>
+    <p>NetDisco 是由 Vincent Lauriat 開發的 macOS 網路診斷應用程式。本隱私權政策說明應用程式如何處理您的資料。資料儲存在您的裝置上，Vincent Lauriat 不會收到任何資料。</p>
+    <p><strong>無分析。無廣告。無追蹤。</strong></p>
+    <h2>儲存在您裝置上的資料</h2>
     <p>NetDisco 會將下列資料<strong>僅儲存在您的裝置上</strong>（位於應用程式的沙盒容器內）：</p>
     <ul>
         <li><strong>速度測試記錄</strong>：測試結果（速度、延遲、日期、大致位置）</li>
         <li><strong>網路品質記錄</strong>：24 小時內的延遲、抖動與封包遺失量測值</li>
         <li><strong>網路設定檔</strong>：Wi-Fi 網路名稱及相關效能統計</li>
         <li><strong>我的最愛</strong>：已儲存的 DNS、WHOIS 與 Traceroute 查詢目標</li>
+        <li><strong>連線記錄與報告</strong>：連線、中斷與品質摘要</li>
+        <li><strong>HTTP 測試</strong>：受測網站的位址與結果</li>
+        <li><strong>要喚醒的裝置</strong>：您儲存的名稱與 MAC 位址</li>
+        <li><strong>公開 IP 位址</strong>：若您開啟變更偵測，則儲存最後已知的位址與最近 50 次變更。可在「設定」中清除記錄</li>
         <li><strong>偏好設定</strong>：應用程式設定（外觀、通知等）</li>
     </ul>
-
-    <h2>外部服務</h2>
-    <p>為了正常運作，應用程式會與下列服務通訊：</p>
-    <div class="tablewrap"><table><thead><tr><th>服務</th><th>傳送的資料</th><th>用途</th></tr></thead><tbody><tr><td>speed.cloudflare.com</td><td>HTTP 請求</td><td>速度量測（下載／上傳）</td></tr><tr><td>one.one.one.one</td><td>HTTP HEAD 請求</td><td>延遲量測</td></tr><tr><td>ipify.org</td><td>HTTP 請求</td><td>偵測您的公開 IP 位址</td></tr><tr><td>ipapi.co</td><td>IP 位址</td><td>大致地理定位</td></tr><tr><td>ipwho.is</td><td>路由器 IP 位址</td><td>各躍點的地理定位（traceroute）</td></tr><tr><td>WHOIS 伺服器（連接埠 43）</td><td>網域名稱或 IP 位址</td><td>查詢註冊資料</td></tr><tr><td>公用 DNS 伺服器</td><td>網域名稱</td><td>DNS 解析</td></tr></tbody></table></div>
-    <p><strong>SmartColibri 不會收集、儲存或處理上述任何資料。</strong></p>
-
+    <h2>與外部服務的通訊</h2>
+    <p>如同任何網際網路連線，每個所連線的服務都會看到您的公開 IP 位址。</p>
+    <div class="tablewrap"><table><thead><tr><th>服務</th><th>傳送的資料</th><th>時機</th></tr></thead><tbody>
+        <tr><td>speed.cloudflare.com, one.one.one.one</td><td>不含個人內容的測試資料，每次測試最多 36 MB</td><td>當您啟動速度測試時</td></tr>
+        <tr><td>ipapi.co</td><td>除 IP 位址外無其他資料</td><td>開啟「速度測試」視窗及測試開始時，若位置存取遭拒、無法使用或過慢</td></tr>
+        <tr><td>Apple（地理編碼）</td><td>您的位置</td><td>在上述相同時機，若您已允許位置存取，用以取得城市與國家</td></tr>
+        <tr><td>Apple（地圖）</td><td>顯示的地圖區域</td><td>在 Traceroute 與 MTR 視窗中</td></tr>
+        <tr><td>ipwho.is</td><td>路徑上各路由器及目標的公開 IP 位址</td><td>執行 traceroute 或 MTR 期間。絕不會傳送本機位址及電信業者內部網路的位址</td></tr>
+        <tr><td>api.ipify.org, api6.ipify.org</td><td>除 IP 位址外無其他資料</td><td>視窗開啟期間，每次重新整理「儀表板」（5 至 60 秒）或「網路詳細資訊」（5 秒）時；當您複製 IP 位址時；以及其他量測失敗而需確認能否存取網路時。僅在您開啟公開 IP 變更偵測後，才會在背景執行：啟動時、您變更此設定時、每 5 至 60 分鐘一次，以及每次網路變更時</td></tr>
+        <tr><td>8.8.8.8 (Google)、1.1.1.1 (Cloudflare) 或您選擇的目標</td><td>Ping 請求與測試連線</td><td>進行品質、「儀表板」、「使用情境」及「視訊通話中斷」量測期間。僅在您於選單列顯示延遲或開啟排程測試後，才會在背景執行</td></tr>
+        <tr><td>DNS 伺服器（您連線所用或您選擇的伺服器；DNS 延遲測試則使用 Google、Cloudflare、Quad9、OpenDNS、AdGuard 與 FDN）</td><td>網域名稱。路徑上各路由器及區域網路裝置的 IP 位址，用以取得其名稱</td><td>進行 DNS 查詢、回應時間量測、traceroute、MTR 及區域網路掃描期間</td></tr>
+        <tr><td>WHOIS 伺服器</td><td>您輸入的網域名稱或 IP 位址</td><td>當您執行 WHOIS 查詢時</td></tr>
+        <tr><td>您指定的網站與機器</td><td>測試請求</td><td>當您測試網站、憑證、連接埠或目標時</td></tr>
+    </tbody></table></div>
+    <p>當您開啟區域網路掃描或喚醒裝置時，NetDisco 也會查詢您區域網路上的裝置；進行「視訊通話中斷」量測時，則會查詢您的路由器。掃描結果會保留在您的 Mac 上。</p>
+    <p><strong>Vincent Lauriat 不會收到上述任何資料。</strong> 所連線的服務適用其各自的隱私權政策。</p>
     <h2>位置</h2>
-    <p>若您允許存取位置，NetDisco 僅會將您的地理位置用於：</p>
-    <ul>
-        <li>在速度測試時顯示您的所在位置</li>
-        <li>提升網路診斷的準確度</li>
-    </ul>
-    <p>此資訊會與測試記錄一同儲存在本機，絕不會傳送給 SmartColibri。</p>
-
+    <p>macOS 要求取得位置存取權才能提供 Wi-Fi 網路名稱，因此 NetDisco 會在首次啟動時提出要求。若您允許，您的位置也會用來記錄速度測試所在的城市與國家。</p>
+    <p>若您拒絕，ipapi.co 會依您的 IP 位址推估城市。地點會與測試記錄一同儲存在本機，絕不會傳送給 Vincent Lauriat。</p>
     <h2>不收集的資料</h2>
     <p>NetDisco <strong>不會收集</strong>：</p>
     <ul>
@@ -377,39 +363,32 @@
         <li>生物辨識資料</li>
         <li>廣告識別碼</li>
     </ul>
-
-    <h2>分析與廣告</h2>
-    <div class="highlight-box">
-        <p>✅ <strong>無分析 SDK</strong>（不使用 Google Analytics、Firebase 等）</p>
-        <p>✅ <strong>無廣告</strong></p>
-        <p>✅ <strong>不會為商業目的</strong>與第三方分享資料</p>
-    </div>
-
     <h2>安全性</h2>
     <ul>
-        <li>所有網路通訊皆使用 HTTPS（WHOIS 除外，其使用連接埠 43 上的標準協定）</li>
+        <li>應用程式內建的網路服務皆透過 HTTPS 連線</li>
+        <li>Ping、DNS 與 WHOIS 查詢以及連接埠測試使用其慣用協定，這些協定未加密</li>
         <li>資料儲存在應用程式的沙盒容器內，並受 macOS 保護</li>
-        <li>不會有任何資料傳送到 SmartColibri 的伺服器</li>
+        <li>不會有任何資料傳送給開發者</li>
     </ul>
-
-    <h2>您的權利</h2>
+    <h2>您的選擇</h2>
     <p>您可隨時：</p>
     <ul>
-        <li>從應用程式內<strong>刪除</strong>速度測試<strong>記錄</strong></li>
-        <li><strong>刪除應用程式</strong>以清除所有本機資料</li>
-        <li>在「系統設定」 → 「隱私權與安全性」中<strong>撤銷位置存取權限</strong></li>
+        <li>在應用程式中<strong>刪除速度測試記錄</strong></li>
+        <li><strong>清除所有本機資料</strong>：刪除應用程式，再刪除 macOS 保留的資料夾 <code>~/Library/Containers/com.SmartColibri.NetDisco</code></li>
+        <li>在「系統設定」&gt;「隱私權與安全性」中<strong>撤銷位置存取權限</strong></li>
     </ul>
-
+    <h2>變更</h2>
+    <p>本政策可能不定期更新。變更將連同新的更新日期發布於本頁。</p>
     <h2>聯絡方式</h2>
     <p>如對本隱私權政策有任何疑問：</p>
-    <p><strong>SmartColibri</strong><br>
-    電子郵件：<a href="mailto:privacy@smartcolibri.com">privacy@smartcolibri.com</a></p>
+    <p><strong>Vincent Lauriat</strong><br>
+    電子郵件：<a href="mailto:vincent.lauriat@gmail.com">vincent.lauriat@gmail.com</a></p>
 
     <p class="prevail">本政策以法文、英文及繁體中文發布。如內容有任何出入，以法文版本為準。</p>
 </div>
 
     <footer>
-        <p>© 2024-2025 SmartColibri. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span><span class="zh">版權所有。</span></p>
+        <p>© 2024-2026 Vincent Lauriat. <span class="en">All rights reserved.</span><span class="fr">Tous droits réservés.</span><span class="zh">版權所有。</span></p>
         <p><span class="en">NetDisco is a macOS application available on the App Store.</span><span class="fr">NetDisco est une application macOS disponible sur l'App Store.</span><span class="zh">NetDisco 是可在 App Store 取得的 macOS 應用程式。</span></p>
     </footer>
     <script src="../assets/monograph/v1/monograph.js"></script>
