@@ -577,9 +577,9 @@
        "zh": "通話斷斷續續？選擇<b>My Video Call Cuts Out</b>，在通話中或剛結束時開始一分鐘測量。試試建議的做法，再測一次。"
       },
       {
-       "en": "Open <b>Dashboard</b> or <b>Use Cases</b> for the state of the connection. Speed comes from the last speed test.",
-       "fr": "Ouvrez le <b>Dashboard</b> ou les <b>Cas d'usage</b> pour l'état de la connexion. Le débit vient du dernier test.",
-       "zh": "開啟<b>Dashboard</b>或<b>Use Cases</b>查看連線狀態。速度為上次測速結果。"
+       "en": "Open <b>Dashboard</b> or <b>Use Cases</b> for the state of the connection. Speed comes from the last speed test; <b>Use Cases</b> needs one less than an hour old, on the same network, to give its verdicts. The Dashboard has a <b>Speed Test</b> button.",
+       "fr": "Ouvrez le <b>Dashboard</b> ou les <b>Cas d'usage</b> pour l'état de la connexion. Le débit vient du dernier test ; pour donner ses avis, <b>Cas d'usage</b> en demande un de moins d'une heure, sur le même réseau. Le Dashboard a un bouton <b>Test de débit</b>.",
+       "zh": "開啟<b>Dashboard</b>或<b>Use Cases</b>查看連線狀態。速度為上次測速結果；<b>Use Cases</b>需要一小時內在同一網路上完成的測速，才能給出評語。Dashboard 中有<b>Speed Test</b>按鈕。"
       },
       {
        "en": "Turn on <b>Geek Mode</b> in Settings, Advanced, to show the technical tools, Quality, Speed Test and Reports. In menu bar mode, Option-clicking the icon does the same.",
