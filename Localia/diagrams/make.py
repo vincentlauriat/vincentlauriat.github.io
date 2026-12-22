@@ -38,7 +38,7 @@ stages = [
             "fr": "ex. un Mac de 24 Go → 17,8 Go utilisables par le GPU",
             "zh": "例：24 GB 的 Mac → GPU 可用 17.8 GB"})),
     ({"en": "llmfit scoring", "fr": "Score llmfit", "zh": "llmfit 評分"},
-     ("m", "llmfit 1.1.20 --max-context 65536 --json"),
+     ("m", "llmfit 1.1.26 --max-context 65536 --json"),
      ("c", {"en": "which models fit this hardware, and how fast",
             "fr": "quels modèles tiennent sur ce matériel, à quelle vitesse",
             "zh": "哪些模型放得進這台硬體、速度多快"})),
