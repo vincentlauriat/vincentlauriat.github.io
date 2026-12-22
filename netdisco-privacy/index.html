@@ -196,7 +196,7 @@
         <li><strong>Preferences</strong>: application settings</li>
     </ul>
     <h2>iCloud sync (optional, off by default)</h2>
-    <p>If you turn on "iCloud Sync" in Settings, your <strong>preferences</strong> (including the ping target) and your DNS, WHOIS and Traceroute <strong>favorites</strong> are copied to your iCloud account (Apple's key-value storage), so you find them on your other Macs. These favorites and the ping target can contain host names or addresses from your network. Histories, measurements, logs, profiles and Wi-Fi network names are never sent. Apple handles this data under its privacy policy; Vincent Lauriat has no access to it. Turning the option off stops the sync; the copy already sent stays in your iCloud account.</p>
+    <p>If you turn on "iCloud Sync" in Settings, your <strong>preferences</strong> (including the ping target) and your DNS, WHOIS and Traceroute <strong>favorites</strong> are copied to your iCloud account (Apple's key-value storage), so you find them on your other Macs. These favorites and the ping target can contain host names or addresses from your network. Histories, measurements, logs, profiles and Wi-Fi network names are never sent. Apple handles this data under its privacy policy; Vincent Lauriat has no access to it. Turning the option off stops the sync; the copy already sent stays in your iCloud account. A synced setting, such as scheduled tests, also takes effect on your other Macs.</p>
     <h2>Exchanges with external services</h2>
     <p>As with any Internet connection, each service contacted sees your public IP address.</p>
     <div class="tablewrap"><table><thead><tr><th>Service</th><th>Data sent</th><th>When</th></tr></thead><tbody>
@@ -205,13 +205,13 @@
         <tr><td>Apple (geocoding)</td><td>Your location</td><td>At the same times, if you allowed location access, to obtain the city and country</td></tr>
         <tr><td>Apple (Maps)</td><td>Map area displayed</td><td>In the Traceroute and MTR windows</td></tr>
         <tr><td>ipwho.is</td><td>Public IP addresses of the routers on the path and of the target</td><td>During a traceroute or MTR. Local addresses and those of the carrier's internal network are never sent</td></tr>
-        <tr><td>api.ipify.org, api6.ipify.org</td><td>Nothing beyond the IP address</td><td>At each refresh of the Dashboard (5 to 60 s) or Network Details (5 s) while the window is open, when you copy your IP address, and to check Web access when pings get no answer. In the background, this check only happens if you show latency in the menu bar or turn on scheduled tests; it repeats about every minute while an outage lasts. The IP address itself is only requested in the background if you turn on public IP change detection: at launch, when you change this setting, every 5 to 60 minutes and each time the network changes</td></tr>
-        <tr><td>8.8.8.8 (Google), 1.1.1.1 (Cloudflare) or the target you choose</td><td>Ping requests and test connections</td><td>During quality, Dashboard, Use Cases and "My video call cuts out" measurements, and during multi-ping, micro-outage, latency statistics and stability tests. In the background, only if you show latency in the menu bar or turn on scheduled tests</td></tr>
-        <tr><td>DNS servers (those of your connection or the one you choose and, for the DNS latency test, Google, Cloudflare, Quad9, OpenDNS, AdGuard and FDN)</td><td>Domain names. IP addresses of the routers on the path and of devices on the local network, to obtain their names</td><td>During DNS queries, response time measurements, traceroutes, MTR and Network Neighborhood scans</td></tr>
+        <tr><td>api.ipify.org, api6.ipify.org</td><td>Nothing beyond the IP address</td><td>At each refresh of the Dashboard (5 to 60 s) or Network Details (5 s) while the window is open, when you copy your IP address, and to check Web access when pings get no answer. In the background, this check only happens if you show latency in the menu bar or turn on scheduled tests; it repeats about every minute while an outage lasts, or at each scheduled test. The IP address itself is only requested in the background if you turn on public IP change detection: at launch, when you change this setting, every 5 to 60 minutes and each time the network changes</td></tr>
+        <tr><td>8.8.8.8 (Google), 1.1.1.1 (Cloudflare) and the target you choose</td><td>Ping requests and test connections</td><td>During quality, Dashboard, Use Cases and "My video call cuts out" measurements, and during multi-ping, micro-outage, latency statistics and stability tests. In the background, only if you show latency in the menu bar or turn on scheduled tests</td></tr>
+        <tr><td>DNS servers (those of your connection or the one you choose and, for the DNS latency test, Google, Cloudflare, Quad9, OpenDNS, AdGuard and FDN)</td><td>Domain names. IP addresses of the routers on the path and of devices on the local network, to obtain their names</td><td>During DNS queries, response time measurements, traceroutes, MTR and Network Neighborhood scans. In the background, for the checks described above and if your ping target is a name</td></tr>
         <tr><td>WHOIS servers</td><td>The domain name or IP address you enter</td><td>When you run a WHOIS lookup</td></tr>
         <tr><td>Sites and machines you specify</td><td>Test requests</td><td>When you test a site, a certificate, a port or a target</td></tr>
     </tbody></table></div>
-    <p>NetDisco also queries devices on your local network when you open Network Neighborhood or wake a device, and your router during "My video call cuts out". The scan results stay on your Mac.</p>
+    <p>NetDisco also queries devices on your local network when you open Network Neighborhood or wake a device, and your router during "My video call cuts out", multi-ping and local network quality measurements. The scan results stay on your Mac.</p>
     <p>The services contacted apply their own privacy policies.</p>
     <h2>Location</h2>
     <p>macOS requires location access to provide the Wi-Fi network name, so NetDisco asks for it at first launch. If you allow it, your location is also used to record the city and country of your speed tests. If you deny it, the city is estimated from your IP address by ipapi.co. The place is stored locally with the test history.</p>
@@ -222,7 +222,7 @@
     <h2>Your choices</h2>
     <ul>
         <li><strong>Delete the speed test history</strong> in the application</li>
-        <li><strong>Erase all local data</strong>: delete the application, then the folder <code>~/Library/Containers/com.SmartColibri.NetDisco</code>, which macOS keeps</li>
+        <li><strong>Erase all local data</strong>: delete the application, then the folder <code>~/Library/Containers/com.SmartColibri.NetDisco</code>, which macOS keeps. If you used iCloud Sync, the copy in your iCloud account is not erased</li>
         <li><strong>Revoke location access</strong> in System Settings &gt; Privacy &amp; Security</li>
     </ul>
     <h2>Changes</h2>
@@ -255,7 +255,7 @@
         <li><strong>Préférences</strong> : réglages de l'application (apparence, notifications, etc.)</li>
     </ul>
     <h3>Synchronisation iCloud (facultative, désactivée par défaut)</h3>
-    <p>Si vous cochez « Synchronisation iCloud » dans les réglages, vos <strong>préférences</strong> (dont la cible de ping) et vos <strong>favoris</strong> DNS, WHOIS et Traceroute sont copiés dans votre compte iCloud (stockage clé-valeur d'Apple), pour les retrouver sur vos autres Mac. Ces favoris et la cible de ping peuvent contenir des noms de machines ou des adresses de votre réseau. Les historiques, mesures, journaux, profils et noms de réseaux Wi-Fi ne sont jamais envoyés. Ces données sont gérées par Apple selon sa politique de confidentialité ; Vincent Lauriat n'y a pas accès. Décocher l'option arrête la synchronisation ; la copie déjà envoyée reste dans votre compte iCloud.</p>
+    <p>Si vous cochez « Synchronisation iCloud » dans les réglages, vos <strong>préférences</strong> (dont la cible de ping) et vos <strong>favoris</strong> DNS, WHOIS et Traceroute sont copiés dans votre compte iCloud (stockage clé-valeur d'Apple), pour les retrouver sur vos autres Mac. Ces favoris et la cible de ping peuvent contenir des noms de machines ou des adresses de votre réseau. Les historiques, mesures, journaux, profils et noms de réseaux Wi-Fi ne sont jamais envoyés. Ces données sont gérées par Apple selon sa politique de confidentialité ; Vincent Lauriat n'y a pas accès. Décocher l'option arrête la synchronisation ; la copie déjà envoyée reste dans votre compte iCloud. Un réglage synchronisé, comme les tests planifiés, s'applique aussi sur vos autres Mac.</p>
     <h3>Échanges avec des services externes</h3>
     <p>Comme pour toute connexion Internet, chaque service contacté voit votre adresse IP publique.</p>
     <div class="tablewrap"><table><thead><tr><th>Service</th><th>Données envoyées</th><th>Quand</th></tr></thead><tbody>
@@ -264,13 +264,13 @@
         <tr><td>Apple (géocodage)</td><td>Votre position</td><td>Aux mêmes moments, si vous avez autorisé la localisation, pour obtenir la ville et le pays</td></tr>
         <tr><td>Apple (Plans)</td><td>Zone de carte affichée</td><td>Dans les fenêtres Traceroute et MTR</td></tr>
         <tr><td>ipwho.is</td><td>Adresses IP publiques des routeurs traversés et de la cible</td><td>Pendant un traceroute ou un MTR. Les adresses locales et celles du réseau interne de l'opérateur ne sont jamais envoyées</td></tr>
-        <tr><td>api.ipify.org, api6.ipify.org</td><td>Aucune donnée en plus de l'adresse IP</td><td>À chaque actualisation du Tableau de bord (5 à 60 s) ou des Détails réseau (5 s) tant que la fenêtre est ouverte, quand vous copiez votre adresse IP, et pour vérifier l'accès au Web quand les pings restent sans réponse. En arrière-plan, cette vérification n'a lieu que si vous affichez la latence dans la barre de menus ou activez les tests planifiés ; elle se répète environ chaque minute tant que dure une coupure. L'adresse IP elle-même n'est demandée en arrière-plan que si vous activez la détection des changements d'IP publique : au lancement, quand vous modifiez ce réglage, toutes les 5 à 60 minutes et à chaque changement de réseau</td></tr>
-        <tr><td>8.8.8.8 (Google), 1.1.1.1 (Cloudflare) ou la cible choisie</td><td>Requêtes de ping et connexions de test</td><td>Pendant les mesures de qualité, du Tableau de bord et des diagnostics « Cas d'usage » et « Ma visio coupe », ainsi que pendant le multi-ping, les micro-coupures, les statistiques de latence et les tests de stabilité. En arrière-plan, seulement si vous affichez la latence dans la barre de menus ou activez les tests planifiés</td></tr>
-        <tr><td>Serveurs DNS (ceux de votre connexion ou celui que vous choisissez et, pour le test de latence DNS, Google, Cloudflare, Quad9, OpenDNS, AdGuard et FDN)</td><td>Noms de domaine. Adresses IP des routeurs traversés et des appareils du réseau local, pour obtenir leur nom</td><td>Pendant les requêtes DNS, les mesures de temps de réponse, les traceroutes, les MTR et l'analyse du Voisinage réseau</td></tr>
+        <tr><td>api.ipify.org, api6.ipify.org</td><td>Aucune donnée en plus de l'adresse IP</td><td>À chaque actualisation du Dashboard (5 à 60 s) ou des Détails réseau (5 s) tant que la fenêtre est ouverte, quand vous copiez votre adresse IP, et pour vérifier l'accès au Web quand les pings restent sans réponse. En arrière-plan, cette vérification n'a lieu que si vous affichez la latence dans la barre de menus ou activez les tests planifiés ; elle se répète environ chaque minute tant que dure une coupure, ou à chaque test planifié. L'adresse IP elle-même n'est demandée en arrière-plan que si vous activez la détection des changements d'IP publique : au lancement, quand vous modifiez ce réglage, toutes les 5 à 60 minutes et à chaque changement de réseau</td></tr>
+        <tr><td>8.8.8.8 (Google), 1.1.1.1 (Cloudflare) et la cible choisie</td><td>Requêtes de ping et connexions de test</td><td>Pendant les mesures de qualité, du Dashboard et des diagnostics « Cas d'usage » et « Ma visio coupe », ainsi que pendant le multi-ping, les micro-coupures, les statistiques de latence et les tests de stabilité. En arrière-plan, seulement si vous affichez la latence dans la barre de menus ou activez les tests planifiés</td></tr>
+        <tr><td>Serveurs DNS (ceux de votre connexion ou celui que vous choisissez et, pour le test de latence DNS, Google, Cloudflare, Quad9, OpenDNS, AdGuard et FDN)</td><td>Noms de domaine. Adresses IP des routeurs traversés et des appareils du réseau local, pour obtenir leur nom</td><td>Pendant les requêtes DNS, les mesures de temps de réponse, les traceroutes, les MTR et l'analyse du Voisinage réseau. En arrière-plan, pour les vérifications décrites ci-dessus et si votre cible de ping est un nom</td></tr>
         <tr><td>Serveurs WHOIS</td><td>Nom de domaine ou adresse IP saisis</td><td>Quand vous lancez une recherche WHOIS</td></tr>
         <tr><td>Sites et machines que vous indiquez</td><td>Requêtes de test</td><td>Quand vous testez un site, un certificat, un port ou une cible</td></tr>
     </tbody></table></div>
-    <p>NetDisco interroge aussi les appareils de votre réseau local quand vous ouvrez le Voisinage réseau ou réveillez un appareil, et votre box pendant « Ma visio coupe ». Le résultat de l'analyse reste sur votre Mac.</p>
+    <p>NetDisco interroge aussi les appareils de votre réseau local quand vous ouvrez le Voisinage réseau ou réveillez un appareil, et votre box pendant « Ma visio coupe », le multi-ping et la mesure de qualité du réseau local. Le résultat de l'analyse reste sur votre Mac.</p>
     <p><strong>Vincent Lauriat ne reçoit aucune de ces données.</strong> Les services contactés appliquent leurs propres politiques de confidentialité.</p>
     <h2>Localisation</h2>
     <p>macOS exige l'accès à la localisation pour donner le nom du réseau Wi-Fi. C'est pourquoi NetDisco le demande au premier lancement. Si vous l'autorisez, votre position sert aussi à noter la ville et le pays de vos tests de débit.</p>
@@ -304,7 +304,7 @@
     <p>Vous pouvez à tout moment :</p>
     <ul>
         <li><strong>Supprimer l'historique</strong> des tests de débit depuis l'application</li>
-        <li><strong>Effacer toutes les données locales</strong> : supprimez l'application, puis le dossier <code>~/Library/Containers/com.SmartColibri.NetDisco</code>, que macOS conserve</li>
+        <li><strong>Effacer toutes les données locales</strong> : supprimez l'application, puis le dossier <code>~/Library/Containers/com.SmartColibri.NetDisco</code>, que macOS conserve. Si vous avez utilisé la synchronisation iCloud, la copie présente dans votre compte iCloud n'est pas effacée</li>
         <li><strong>Révoquer l'accès à la localisation</strong> dans Réglages Système &gt; Confidentialité et sécurité</li>
     </ul>
     <h2>Modifications</h2>
@@ -339,7 +339,7 @@
         <li><strong>偏好設定</strong>：應用程式設定（外觀、通知等）</li>
     </ul>
     <h2>iCloud 同步（選用，預設關閉）</h2>
-    <p>若您在「設定」中開啟「iCloud 同步」，您的<strong>偏好設定</strong>（包括 ping 目標）以及 DNS、WHOIS 與 Traceroute 的<strong>我的最愛</strong>會複製到您的 iCloud 帳號（Apple 的鍵值儲存空間），以便在您的其他 Mac 上使用。這些我的最愛與 ping 目標可能包含您網路中的主機名稱或位址。絕不會傳送記錄、量測值、日誌、設定檔與 Wi-Fi 網路名稱。這些資料由 Apple 依其隱私權政策處理，Vincent Lauriat 無法存取。關閉此選項即停止同步；先前已傳送的副本會保留在您的 iCloud 帳號中。</p>
+    <p>若您在「設定」中開啟「iCloud 同步」，您的<strong>偏好設定</strong>（包括 ping 目標）以及 DNS、WHOIS 與 Traceroute 的<strong>我的最愛</strong>會複製到您的 iCloud 帳號（Apple 的鍵值儲存空間），以便在您的其他 Mac 上使用。這些我的最愛與 ping 目標可能包含您網路中的主機名稱或位址。絕不會傳送記錄、量測值、日誌、設定檔與 Wi-Fi 網路名稱。這些資料由 Apple 依其隱私權政策處理，Vincent Lauriat 無法存取。關閉此選項即停止同步；先前已傳送的副本會保留在您的 iCloud 帳號中。已同步的設定（例如排程測試）也會在您的其他 Mac 上生效。</p>
     <h2>與外部服務的通訊</h2>
     <p>如同任何網際網路連線，每個所連線的服務都會看到您的公開 IP 位址。</p>
     <div class="tablewrap"><table><thead><tr><th>服務</th><th>傳送的資料</th><th>時機</th></tr></thead><tbody>
@@ -348,13 +348,13 @@
         <tr><td>Apple（地理編碼）</td><td>您的位置</td><td>在上述相同時機，若您已允許位置存取，用以取得城市與國家</td></tr>
         <tr><td>Apple（地圖）</td><td>顯示的地圖區域</td><td>在 Traceroute 與 MTR 視窗中</td></tr>
         <tr><td>ipwho.is</td><td>路徑上各路由器及目標的公開 IP 位址</td><td>執行 traceroute 或 MTR 期間。絕不會傳送本機位址及電信業者內部網路的位址</td></tr>
-        <tr><td>api.ipify.org, api6.ipify.org</td><td>除 IP 位址外無其他資料</td><td>視窗開啟期間，每次重新整理「儀表板」（5 至 60 秒）或「網路詳細資訊」（5 秒）時；當您複製 IP 位址時；以及 ping 沒有回應而需確認能否存取網路時。僅在您於選單列顯示延遲或開啟排程測試後，才會在背景進行此確認；中斷期間約每分鐘重複一次。僅在您開啟公開 IP 變更偵測後，才會在背景查詢 IP 位址本身：啟動時、您變更此設定時、每 5 至 60 分鐘一次，以及每次網路變更時</td></tr>
-        <tr><td>8.8.8.8 (Google)、1.1.1.1 (Cloudflare) 或您選擇的目標</td><td>Ping 請求與測試連線</td><td>進行品質、「儀表板」、「使用情境」及「視訊通話中斷」量測期間，以及多目標 ping、微中斷、延遲統計與穩定性測試期間。僅在您於選單列顯示延遲或開啟排程測試後，才會在背景執行</td></tr>
-        <tr><td>DNS 伺服器（您連線所用或您選擇的伺服器；DNS 延遲測試則使用 Google、Cloudflare、Quad9、OpenDNS、AdGuard 與 FDN）</td><td>網域名稱。路徑上各路由器及區域網路裝置的 IP 位址，用以取得其名稱</td><td>進行 DNS 查詢、回應時間量測、traceroute、MTR 及區域網路掃描期間</td></tr>
+        <tr><td>api.ipify.org, api6.ipify.org</td><td>除 IP 位址外無其他資料</td><td>視窗開啟期間，每次重新整理「儀表板」（5 至 60 秒）或「網路詳細資訊」（5 秒）時；當您複製 IP 位址時；以及 ping 沒有回應而需確認能否存取網路時。僅在您於選單列顯示延遲或開啟排程測試後，才會在背景進行此確認；中斷期間約每分鐘重複一次，或於每次排程測試時進行。僅在您開啟公開 IP 變更偵測後，才會在背景查詢 IP 位址本身：啟動時、您變更此設定時、每 5 至 60 分鐘一次，以及每次網路變更時</td></tr>
+        <tr><td>8.8.8.8 (Google)、1.1.1.1 (Cloudflare) 與您選擇的目標</td><td>Ping 請求與測試連線</td><td>進行品質、「儀表板」、「使用情境」及「視訊通話中斷」量測期間，以及多目標 ping、微中斷、延遲統計與穩定性測試期間。僅在您於選單列顯示延遲或開啟排程測試後，才會在背景執行</td></tr>
+        <tr><td>DNS 伺服器（您連線所用或您選擇的伺服器；DNS 延遲測試則使用 Google、Cloudflare、Quad9、OpenDNS、AdGuard 與 FDN）</td><td>網域名稱。路徑上各路由器及區域網路裝置的 IP 位址，用以取得其名稱</td><td>進行 DNS 查詢、回應時間量測、traceroute、MTR 及區域網路掃描期間。在背景中，則用於上述確認，以及當您的 ping 目標為名稱時</td></tr>
         <tr><td>WHOIS 伺服器</td><td>您輸入的網域名稱或 IP 位址</td><td>當您執行 WHOIS 查詢時</td></tr>
         <tr><td>您指定的網站與機器</td><td>測試請求</td><td>當您測試網站、憑證、連接埠或目標時</td></tr>
     </tbody></table></div>
-    <p>當您開啟區域網路掃描或喚醒裝置時，NetDisco 也會查詢您區域網路上的裝置；進行「視訊通話中斷」量測時，則會查詢您的路由器。掃描結果會保留在您的 Mac 上。</p>
+    <p>當您開啟區域網路掃描或喚醒裝置時，NetDisco 也會查詢您區域網路上的裝置；進行「視訊通話中斷」、多目標 ping 及區域網路品質量測時，則會查詢您的路由器。掃描結果會保留在您的 Mac 上。</p>
     <p><strong>Vincent Lauriat 不會收到上述任何資料。</strong> 所連線的服務適用其各自的隱私權政策。</p>
     <h2>位置</h2>
     <p>macOS 要求取得位置存取權才能提供 Wi-Fi 網路名稱，因此 NetDisco 會在首次啟動時提出要求。若您允許，您的位置也會用來記錄速度測試所在的城市與國家。</p>
@@ -381,7 +381,7 @@
     <p>您可隨時：</p>
     <ul>
         <li>在應用程式中<strong>刪除速度測試記錄</strong></li>
-        <li><strong>清除所有本機資料</strong>：刪除應用程式，再刪除 macOS 保留的資料夾 <code>~/Library/Containers/com.SmartColibri.NetDisco</code></li>
+        <li><strong>清除所有本機資料</strong>：刪除應用程式，再刪除 macOS 保留的資料夾 <code>~/Library/Containers/com.SmartColibri.NetDisco</code>。若您使用過 iCloud 同步，您 iCloud 帳號中的副本不會因此刪除</li>
         <li>在「系統設定」&gt;「隱私權與安全性」中<strong>撤銷位置存取權限</strong></li>
     </ul>
     <h2>變更</h2>
