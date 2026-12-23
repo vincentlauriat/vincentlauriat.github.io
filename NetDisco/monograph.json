@@ -51,7 +51,7 @@
     "fr": "Version",
     "zh": "版本"
    },
-   "v": "1.1"
+   "v": "1.2"
   },
   {
    "k": {
@@ -120,7 +120,7 @@
    "fr": "shots/meeting-fr.webp",
    "zh": "shots/meeting-en.webp"
   },
-  "w": 1322,
+  "w": 1323,
   "h": 1280,
   "dark": true,
   "alt": {
@@ -178,9 +178,9 @@
     "zh": "網速測試"
    },
    "p": {
-    "en": "Download, upload and latency against Cloudflare, with history and CSV export. A failed phase is reported as a failure, not as a zero.",
-    "fr": "Téléchargement, envoi et latence face à Cloudflare, avec historique et export CSV. Une phase qui échoue est signalée comme un échec, pas comme un zéro.",
-    "zh": "以 Cloudflare 測量下載、上傳與延遲，附歷史紀錄與 CSV 匯出。某個階段失敗時會標示為失敗，而不是顯示零。"
+    "en": "Download, upload and latency against Cloudflare, at most 36 MB per test, with history and CSV export. A failed phase is reported as a failure, not as a zero.",
+    "fr": "Téléchargement, envoi et latence face à Cloudflare, 36 Mo au plus par test, avec historique et export CSV. Une phase qui échoue est signalée comme un échec, pas comme un zéro.",
+    "zh": "以 Cloudflare 測量下載、上傳與延遲，每次最多使用 36 MB，附歷史紀錄與 CSV 匯出。某個階段失敗時會標示為失敗，而不是顯示零。"
    }
   },
   {
@@ -209,6 +209,18 @@
   },
   {
    "h": {
+    "en": "Outage timeline",
+    "fr": "Chronologie des coupures",
+    "zh": "中斷時間軸"
+   },
+   "p": {
+    "en": "Outages, network changes and sleep over 7 or 30 days, each dated, with availability. Sleep and the time NetDisco was closed are left out of the count. Scheduled tests also produce weekly and monthly reports.",
+    "fr": "Coupures, changements de réseau et veilles sur 7 ou 30 jours, datés, avec la disponibilité. La veille et le temps où NetDisco était fermé ne comptent pas. Les tests planifiés donnent aussi des rapports hebdomadaires et mensuels.",
+    "zh": "7 或 30 天內的中斷、網路切換與睡眠，皆標明時間並計算可用率。睡眠與 NetDisco 關閉的時段不列入計算。排程測試也會產生每週與每月報告。"
+   }
+  },
+  {
+   "h": {
     "en": "Reports you can share",
     "fr": "Des rapports à partager",
     "zh": "可分享的報告"
@@ -217,6 +229,18 @@
     "en": "A preview, then text, PDF or CSV. IP addresses, machine name, Wi-Fi name and places are left out unless you tick them.",
     "fr": "Un aperçu, puis texte, PDF ou CSV. Adresses IP, nom du Mac, nom du Wi-Fi et lieux sont exclus, sauf si vous les cochez.",
     "zh": "先預覽，再輸出文字、PDF 或 CSV。除非你勾選，否則不含 IP 位址、電腦名稱、Wi-Fi 名稱與地點。"
+   }
+  },
+  {
+   "h": {
+    "en": "Several Macs, any app",
+    "fr": "Plusieurs Mac, toutes les apps",
+    "zh": "多台 Mac、任何應用程式"
+   },
+   "p": {
+    "en": "Optional iCloud sync of settings and favorites. Three optional shortcuts open the call check, the speed test and the dashboard from any app.",
+    "fr": "Synchronisation iCloud facultative des réglages et des favoris. Trois raccourcis facultatifs ouvrent « Ma visio coupe », le test de débit et le tableau de bord depuis toutes les apps.",
+    "zh": "可選用 iCloud 同步設定與我的最愛。另有三個可選用的快速鍵，可在任何應用程式中開啟通話檢查、網速測試與儀表板。"
    }
   }
  ],
@@ -244,7 +268,7 @@
         "zh": "shots/dashboard-en.webp"
        },
        "w": 1400,
-       "h": 972,
+       "h": 974,
        "dark": true,
        "alt": {
         "en": "Dashboard: connection, latency, speed, Wi-Fi, public IP and 24-hour quality, no alert.",
@@ -265,12 +289,12 @@
         "zh": "shots/quality-en.webp"
        },
        "w": 1400,
-       "h": 916,
+       "h": 917,
        "dark": true,
        "alt": {
-        "en": "Network quality graph: latency curve around 17 ms with a spike near 40 ms and one lost packet.",
-        "fr": "Graphe de qualité réseau : latence autour de 17 ms, un pic vers 40 ms et un paquet perdu.",
-        "zh": "網路品質圖：延遲約 17 毫秒，有一次接近 40 毫秒的尖峰與一個遺失封包。"
+        "en": "Network quality graph: latency around 17 ms, rising to about 27 ms for a few seconds, and one lost packet.",
+        "fr": "Graphe de qualité réseau : latence autour de 17 ms, une montée vers 27 ms pendant quelques secondes et un paquet perdu.",
+        "zh": "網路品質圖：延遲約 17 毫秒，有幾秒升至約 27 毫秒，並有一個遺失封包。"
        },
        "caption": {
         "en": "Latency, jitter and losses, live.",
@@ -281,11 +305,32 @@
       },
       {
        "src": {
+        "en": "shots/timeline-en.webp",
+        "fr": "shots/timeline-fr.webp",
+        "zh": "shots/timeline-en.webp"
+       },
+       "w": 1400,
+       "h": 1109,
+       "dark": true,
+       "alt": {
+        "en": "Timeline over 7 days: 99.2 % availability, two outages, then the dated list of incidents.",
+        "fr": "Chronologie sur 7 jours : 99,2 % de disponibilité, deux coupures, puis la liste datée des incidents.",
+        "zh": "7 天時間軸：可用率 99.2%，兩次中斷，下方為標明時間的事件清單。"
+       },
+       "caption": {
+        "en": "Outages told apart from sleep.",
+        "fr": "Les coupures, distinguées de la veille.",
+        "zh": "區分中斷與睡眠。"
+       },
+       "wide": true
+      },
+      {
+       "src": {
         "en": "shots/uses-en.webp",
         "fr": "shots/uses-fr.webp",
         "zh": "shots/uses-en.webp"
        },
-       "w": 1184,
+       "w": 1181,
        "h": 1280,
        "dark": true,
        "alt": {
@@ -305,7 +350,7 @@
         "fr": "shots/scanner-fr.webp",
         "zh": "shots/scanner-en.webp"
        },
-       "w": 1094,
+       "w": 1090,
        "h": 1280,
        "dark": true,
        "alt": {
@@ -478,9 +523,9 @@
        },
        "App Intents · netdisco://",
        {
-        "en": "Eight Shortcuts actions and deep links",
-        "fr": "Huit actions Raccourcis et des liens directs",
-        "zh": "八個捷徑動作與深層連結"
+        "en": "Nine Shortcuts actions and deep links",
+        "fr": "Neuf actions Raccourcis et des liens directs",
+        "zh": "九個捷徑動作與深層連結"
        }
       ],
       [
@@ -534,9 +579,9 @@
         "zh": "資料留在 Mac"
        },
        "p": {
-        "en": "History and settings are stored locally. No account, no ads, no tracking.",
-        "fr": "Historique et réglages sont stockés localement. Ni compte, ni publicité, ni suivi.",
-        "zh": "歷史紀錄與設定都儲存在本機。沒有帳號、廣告或追蹤。"
+        "en": "History and settings are stored locally. If you turn on iCloud sync, settings and favorites also go through your iCloud account; histories and network names never do. No account, no ads, no tracking.",
+        "fr": "Historique et réglages sont stockés localement. Si vous activez la synchronisation iCloud, réglages et favoris passent aussi par votre compte iCloud, jamais les historiques ni les noms de réseaux. Ni compte, ni publicité, ni suivi.",
+        "zh": "歷史紀錄與設定都儲存在本機。若啟用 iCloud 同步，設定與我的最愛也會經由你的 iCloud 帳號傳輸，歷史紀錄與網路名稱則不會。沒有帳號、廣告或追蹤。"
        }
       },
       {
@@ -590,6 +635,16 @@
        "en": "In Settings, choose what the menu bar shows (latency, throughput or signal), the alerts, and quality tests every 5 to 60 minutes.",
        "fr": "Dans les réglages, choisissez ce qu'affiche la barre de menus (latence, trafic ou signal), les alertes, et des tests de qualité toutes les 5 à 60 minutes.",
        "zh": "在 Settings 中選擇選單列顯示的內容（延遲、流量或訊號）、通知，以及每 5 至 60 分鐘一次的品質測試。"
+      },
+      {
+       "en": "To look back at outages, open <b>Reports</b>, <b>Timeline</b>. Show latency in the menu bar to also catch the times when the local network answers but the Internet does not. Weekly and monthly reports appear once the period is over, if scheduled tests were on.",
+       "fr": "Pour retrouver les coupures, ouvrez <b>Rapports</b>, <b>Chronologie</b>. Affichez la latence dans la barre de menus pour repérer aussi les moments où le réseau local répond mais pas Internet. Les rapports hebdomadaires et mensuels apparaissent une fois la période finie, si les tests planifiés étaient actifs.",
+       "zh": "要回顧中斷，請開啟<b>Reports</b>的<b>Timeline</b>。在選單列顯示延遲，還能找出區域網路正常但網際網路沒有回應的時段。若已啟用排程測試，每週與每月報告會在該期間結束後出現。"
+      },
+      {
+       "en": "Several Macs? In Settings, Advanced, turn on <b>iCloud Sync</b> first on the Mac whose settings you want to keep: they replace those of the next ones, and favorites are merged, up to 20.",
+       "fr": "Plusieurs Mac ? Dans Réglages, Avancé, activez la <b>synchronisation iCloud</b> d'abord sur le Mac dont vous voulez garder les réglages : ils remplacent ceux des suivants, et les favoris sont réunis, dans la limite de 20.",
+       "zh": "有多台 Mac？請先在要保留設定的 Mac 上，於 Settings 的 Advanced 分頁開啟<b>iCloud Sync</b>：這些設定會取代之後啟用的 Mac 上的設定，我的最愛則會合併，最多 20 個。"
       }
      ]
     }
@@ -624,9 +679,9 @@
         "zh": "測速會使用流量"
        },
        "p": {
-        "en": "It can use several tens of megabytes per test. It measures the path to Cloudflare at one moment.",
-        "fr": "Il peut consommer plusieurs dizaines de Mo. Il mesure le chemin vers Cloudflare à un instant donné.",
-        "zh": "每次可能使用數十 MB，測量的是當下到 Cloudflare 的路徑。"
+        "en": "At most 36 MB per test. It measures the path to Cloudflare at one moment.",
+        "fr": "36 Mo au plus par test. Il mesure le chemin vers Cloudflare à un instant donné.",
+        "zh": "每次最多使用 36 MB，測量的是當下到 Cloudflare 的路徑。"
        }
       },
       {
@@ -639,6 +694,18 @@
         "en": "It fills only while the Quality window is open.",
         "fr": "Il ne se remplit que lorsque la fenêtre Qualité est ouverte.",
         "zh": "只有在品質視窗開啟時才會記錄。"
+       }
+      },
+      {
+       "h": {
+        "en": "The timeline needs NetDisco running",
+        "fr": "La chronologie demande que NetDisco tourne",
+        "zh": "時間軸需要 NetDisco 保持執行"
+       },
+       "p": {
+        "en": "Nothing is recorded while the app is closed. That time is shown as not observed, not as an outage.",
+        "fr": "Rien n'est relevé quand l'app est fermée. Ce temps apparaît comme non observé, pas comme une coupure.",
+        "zh": "應用程式關閉時不會記錄，該時段會顯示為未觀察，而不是中斷。"
        }
       }
      ]
