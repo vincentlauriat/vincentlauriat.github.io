@@ -238,9 +238,9 @@
     "zh": "多台 Mac、任何應用程式"
    },
    "p": {
-    "en": "Optional iCloud sync of settings and favorites. Three optional shortcuts open the call check, the speed test and the dashboard from any app.",
-    "fr": "Synchronisation iCloud facultative des réglages et des favoris. Trois raccourcis facultatifs ouvrent « Ma visio coupe », le test de débit et le tableau de bord depuis toutes les apps.",
-    "zh": "可選用 iCloud 同步設定與我的最愛。另有三個可選用的快速鍵，可在任何應用程式中開啟通話檢查、網速測試與儀表板。"
+    "en": "Optional iCloud sync of most settings and of favorites. Three optional shortcuts open the call check, the speed test and the dashboard from any app.",
+    "fr": "Synchronisation iCloud facultative de la plupart des réglages et des favoris. Trois raccourcis facultatifs ouvrent « Ma visio coupe », le test de débit et le tableau de bord depuis toutes les apps.",
+    "zh": "可選用 iCloud 同步大部分設定與我的最愛。另有三個可選用的快速鍵，可在任何應用程式中開啟通話檢查、網速測試與儀表板。"
    }
   }
  ],
@@ -579,9 +579,9 @@
         "zh": "資料留在 Mac"
        },
        "p": {
-        "en": "History and settings are stored locally. If you turn on iCloud sync, settings and favorites also go through your iCloud account; histories and network names never do. No account, no ads, no tracking.",
-        "fr": "Historique et réglages sont stockés localement. Si vous activez la synchronisation iCloud, réglages et favoris passent aussi par votre compte iCloud, jamais les historiques ni les noms de réseaux. Ni compte, ni publicité, ni suivi.",
-        "zh": "歷史紀錄與設定都儲存在本機。若啟用 iCloud 同步，設定與我的最愛也會經由你的 iCloud 帳號傳輸，歷史紀錄與網路名稱則不會。沒有帳號、廣告或追蹤。"
+        "en": "History and settings are stored locally. If you turn on iCloud sync, settings and favorites also go through your iCloud account; histories and Wi-Fi network names never do. No account, no ads, no tracking.",
+        "fr": "Historique et réglages sont stockés localement. Si vous activez la synchronisation iCloud, réglages et favoris passent aussi par votre compte iCloud, jamais les historiques ni les noms de réseaux Wi-Fi. Ni compte, ni publicité, ni suivi.",
+        "zh": "歷史紀錄與設定都儲存在本機。若啟用 iCloud 同步，設定與我的最愛也會經由你的 iCloud 帳號傳輸，歷史紀錄與 Wi-Fi 網路名稱則不會。沒有帳號、廣告或追蹤。"
        }
       },
       {
@@ -629,7 +629,7 @@
       {
        "en": "Turn on <b>Geek Mode</b> in Settings, Advanced, to show the technical tools, Quality, Speed Test and Reports. In menu bar mode, Option-clicking the icon does the same.",
        "fr": "Activez le <b>mode Geek</b> dans Réglages, Avancé, pour afficher les outils techniques, Qualité, Test de débit et Rapports. En mode barre de menus, un Option-clic sur l'icône fait la même chose.",
-       "zh": "在 Settings 的 Advanced 分頁開啟<b>Geek Mode</b>，即可顯示技術工具、品質、測速與報告。在選單列模式下，按住 Option 點選圖示也有相同效果。"
+       "zh": "在 Settings 的 Advanced 分頁開啟<b>Geek Mode</b>，即可顯示技術工具、Network Quality、Speed Test 與 Reports。在選單列模式下，按住 Option 點選圖示也有相同效果。"
       },
       {
        "en": "In Settings, choose what the menu bar shows (latency, throughput or signal), the alerts, and quality tests every 5 to 60 minutes.",
@@ -637,14 +637,14 @@
        "zh": "在 Settings 中選擇選單列顯示的內容（延遲、流量或訊號）、通知，以及每 5 至 60 分鐘一次的品質測試。"
       },
       {
-       "en": "To look back at outages, open <b>Reports</b>, <b>Timeline</b>. Show latency in the menu bar to also catch the times when the local network answers but the Internet does not. Weekly and monthly reports appear once the period is over, if scheduled tests were on.",
-       "fr": "Pour retrouver les coupures, ouvrez <b>Rapports</b>, <b>Chronologie</b>. Affichez la latence dans la barre de menus pour repérer aussi les moments où le réseau local répond mais pas Internet. Les rapports hebdomadaires et mensuels apparaissent une fois la période finie, si les tests planifiés étaient actifs.",
-       "zh": "要回顧中斷，請開啟<b>Reports</b>的<b>Timeline</b>。在選單列顯示延遲，還能找出區域網路正常但網際網路沒有回應的時段。若已啟用排程測試，每週與每月報告會在該期間結束後出現。"
+       "en": "To look back at outages, open <b>Reports</b>, <b>Timeline</b>. In menu bar mode, show latency to also catch the times when the local network answers but the Internet does not (cuts longer than about 20 seconds). Weekly and monthly reports appear once the period is over, if scheduled tests were on.",
+       "fr": "Pour retrouver les coupures, ouvrez <b>Rapports</b>, <b>Chronologie</b>. En mode barre de menus, affichez la latence pour repérer aussi les moments où le réseau local répond mais pas Internet (coupures de plus de 20 secondes environ). Les rapports hebdomadaires et mensuels apparaissent une fois la période finie, si les tests planifiés étaient actifs.",
+       "zh": "要回顧中斷，請開啟<b>Reports</b>的<b>Timeline</b>。在選單列模式下顯示延遲，還能找出區域網路正常但網際網路沒有回應的時段（約 20 秒以上的中斷）。若已啟用排程測試，每週與每月報告會在該期間結束後出現。"
       },
       {
-       "en": "Several Macs? In Settings, Advanced, turn on <b>iCloud Sync</b> first on the Mac whose settings you want to keep: they replace those of the next ones, and favorites are merged, up to 20.",
-       "fr": "Plusieurs Mac ? Dans Réglages, Avancé, activez la <b>synchronisation iCloud</b> d'abord sur le Mac dont vous voulez garder les réglages : ils remplacent ceux des suivants, et les favoris sont réunis, dans la limite de 20.",
-       "zh": "有多台 Mac？請先在要保留設定的 Mac 上，於 Settings 的 Advanced 分頁開啟<b>iCloud Sync</b>：這些設定會取代之後啟用的 Mac 上的設定，我的最愛則會合併，最多 20 個。"
+       "en": "Several Macs? In Settings, Advanced, turn on <b>iCloud Sync</b> first on the Mac whose settings you want to keep: they replace those of the next ones, and favorites are merged, up to 20. Display mode, shortcuts from any app, launch at login and IP change detection are set on each Mac.",
+       "fr": "Plusieurs Mac ? Dans Réglages, Avancé, activez la <b>synchronisation iCloud</b> d'abord sur le Mac dont vous voulez garder les réglages : ils remplacent ceux des suivants, et les favoris sont réunis, dans la limite de 20. Le mode d'affichage, les raccourcis depuis toutes les apps, l'ouverture au démarrage et la détection des changements d'IP se règlent sur chaque Mac.",
+       "zh": "有多台 Mac？請先在要保留設定的 Mac 上，於 Settings 的 Advanced 分頁開啟<b>iCloud Sync</b>：這些設定會取代之後啟用的 Mac 上的設定，我的最愛則會合併，最多 20 個。顯示模式、可在任何應用程式中使用的快速鍵、登入時啟動與 IP 變更偵測，須在每台 Mac 上分別設定。"
       }
      ]
     }
@@ -693,7 +693,7 @@
        "p": {
         "en": "It fills only while the Quality window is open.",
         "fr": "Il ne se remplit que lorsque la fenêtre Qualité est ouverte.",
-        "zh": "只有在品質視窗開啟時才會記錄。"
+        "zh": "只有在 Network Quality 視窗開啟時才會記錄。"
        }
       },
       {
