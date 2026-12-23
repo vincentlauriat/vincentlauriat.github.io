@@ -239,8 +239,8 @@
    },
    "p": {
     "en": "Optional iCloud sync of most settings and of favorites. Three optional shortcuts open the call check, the speed test and the dashboard from any app.",
-    "fr": "Synchronisation iCloud facultative de la plupart des réglages et des favoris. Trois raccourcis facultatifs ouvrent « Ma visio coupe », le test de débit et le tableau de bord depuis toutes les apps.",
-    "zh": "可選用 iCloud 同步大部分設定與我的最愛。另有三個可選用的快速鍵，可在任何應用程式中開啟通話檢查、網速測試與儀表板。"
+    "fr": "Synchronisation iCloud facultative des favoris et de la plupart des réglages. Trois raccourcis facultatifs ouvrent « Ma visio coupe », le test de débit et le tableau de bord depuis toutes les apps.",
+    "zh": "可選用 iCloud 同步我的最愛與大部分設定。另有三個可選用的快速鍵，可在任何應用程式中開啟通話檢查、網速測試與儀表板。"
    }
   }
  ],
