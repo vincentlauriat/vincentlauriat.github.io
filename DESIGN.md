@@ -183,7 +183,7 @@ work in one jump. The plates and captions let a reader linger.
 - Cool light-grey paper, two inks, one cobalt; no gradients, shadows or tints.
 - Schibsted Grotesk only, sentence case throughout, tight negative tracking at display sizes.
 - Plates are line drawings on a construction grid, with a strict three-weight stroke hierarchy.
-- A 12-column grid; three alternating plate/caption layouts, plus the full-page plate for a few works.
+- A 12-column grid; full-page plates for the major works, a two-column catalogue for the tools.
 - Full-bleed cobalt chapter openers carrying a giant roman numeral.
 - One motion: the plotter pass, once per plate, absent under reduced motion and without JS.
 
@@ -241,7 +241,7 @@ from a second family, so the page looks set rather than styled. Display sizes tr
   in paper on cobalt, `aria-hidden`. The chapter heading carries the numeral again as
   screen-reader text.
 - **Headline** (500, clamp 2–3.4rem): the chapter titles on the openers.
-- **Section** (500, clamp 1.8–2.8rem): the "Index of works" heading. Its count (36) sits on the
+- **Section** (500, clamp 1.8–2.8rem): the "Index of works" heading. Its count (56) sits on the
   same baseline at body size in secondary ink, above a full ink rule.
 - **Work title** (500, clamp 1.9–2.75rem; 1.5rem at ≤600px): each work's name (h3). It is
   preceded inline by its two-digit number in weight 400 and secondary ink. Long CamelCase names
@@ -266,7 +266,7 @@ system Han stack and is never given a webfont.
 and navigation are set in sentence case, at the size their role needs.
 
 **The Tabular Number Rule.** Every work number, range and count uses tabular figures and
-two-digit numbering (01–40), so that columns of numbers align like a book's index.
+two-digit numbering (01–56), so that columns of numbers align like a book's index.
 
 > ZH-Hant: the floor's `body.lang-zh h1/h2` size clamps would shrink the book's headings in Chinese;
 > the hub restores its own scale for the title h1, the index heading, the chapter titles and the
@@ -343,8 +343,8 @@ element carries a full border.
   centre ticks on the top and left edges.
 - **Construction circle.** Radius 90, dashed 2 3, in construction grey, stroke 0.5.
 - **Dimension lines.** Secondary ink, stroke 0.5, each with a "24" label (500 weight, 8 units)
-  recording the 24-unit width and height of the source icon. They show on layouts A and B; on A
-  only at ≤600px; never on C.
+  recording the 24-unit width and height of the source icon. They show on
+  full-page plates only, never in the tools catalogue.
 - **The object.** The project's own 24-unit pictogram, scaled 7.5× into the central 180-unit
   field and stroked in ink with round caps and joins. Three pictograms are solid fills instead
   of strokes.
@@ -385,7 +385,7 @@ is rotated 90° to point down.
 A row at least 44px tall: two-digit number (secondary ink, tabular, spanning both lines), name
 (500), and role beneath it (caption size, secondary ink). Rows are separated by hairlines and
 never break across columns. On hover the name turns cobalt. Each entry links to its work's
-anchor (`#w01`–`#w40`). A work keeps its number for good, because its own project sheet prints it;
+anchor (`#w01`–`#w56`). A work keeps its number for good, because its own project sheet prints it;
 a new work takes the next free number, wherever its chapter stands. A project sheet that still carries an older number is caught by a small script:
 when the visitor arrives from a sheet whose URL matches a work's link, the hub lands on that work
 whatever the hash says.
@@ -437,7 +437,7 @@ and links are in ink, turning cobalt on hover.
 - **Do** set every new role in Schibsted Grotesk at weight 400, 500 or 600, in sentence case.
 - **Do** number works with two tabular digits and keep the index, the contents counts and the chapter count lines in agreement.
 - **Do** draw every new plate from the project's own 24-unit icon, scaled 7.5× into the 240 viewBox, with the object at 2.4px non-scaling stroke over the shared grid, crop marks and circle.
-- **Do** wrap each work's plate and caption in a single link, and place them on the 12-column grid using the A/B/C layouts in sequence.
+- **Do** wrap each work's plate and caption in a single link, and place them on the 12-column grid as a full-page plate (major work) or a catalogue entry (tool).
 - **Do** write every visible string three times (`.en`, `.fr`, `.zh`) and let the body class decide which one shows.
 - **Do** keep interactive rows at least 44px tall and the focus ring a square 2px cobalt outline.
 - **Do** keep plates fully visible without JavaScript and under reduced motion; the plotter pass is an enhancement.
