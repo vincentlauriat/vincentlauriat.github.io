@@ -126,7 +126,11 @@
   }
  ],
  "hero": {
-  "src": "shots/mac-session.webp",
+  "src": {
+   "en": "shots/mac-session.webp",
+   "fr": "shots/mac-session.webp",
+   "zh": "shots/mac-session.webp"
+  },
   "w": 1600,
   "h": 955,
   "alt": {
@@ -246,7 +250,11 @@
      "type": "plates",
      "items": [
       {
-       "src": "shots/terminal.webp",
+       "src": {
+        "en": "shots/terminal.webp",
+        "fr": "shots/terminal.webp",
+        "zh": "shots/terminal.webp"
+       },
        "w": 1600,
        "h": 1000,
        "alt": {
@@ -263,7 +271,11 @@
        "wide": true
       },
       {
-       "src": "shots/computer-use.webp",
+       "src": {
+        "en": "shots/computer-use.webp",
+        "fr": "shots/computer-use.webp",
+        "zh": "shots/computer-use.webp"
+       },
        "w": 1024,
        "h": 768,
        "alt": {
