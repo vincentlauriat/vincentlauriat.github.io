@@ -166,8 +166,8 @@ major apps") sit in a band at the top. A small uppercase kicker, the author's na
 scale and "Works" under a slow light sweep sit at the bottom (no date: the book is not framed by
 a starting year), followed by the thesis and an "Open the contents" button. A blueprint
 (construction circles, diagonals and a square on a grid) plots itself slowly in the background.
-The light book resumes at the contents: a one-line colophon of countable facts, and a contents
-list of seven chapters with roman numerals and work counts, in two groups. Next is an index of all
+The light book resumes at the contents: the seven major apps to open first, a one-line colophon
+of countable facts, and a contents list of seven chapters with roman numerals and work counts, in two groups. Next is an index of all
 56 works, in number order. Then
 the chapters follow: chapter I holds the **major works**, chapters II–VII hold the **tools, by
 category** (Claude Code and agents, the Mac, network and servers, home and energy, information
@@ -315,7 +315,8 @@ columns.
   1–5, fact right-aligned in 9–12. Bottom block: kicker, then the name spanning all 12 columns
   (clamp 3.2–12rem, line-height 0.85), then the thesis in columns 1–6 and the button right-aligned
   in 9–12. At ≤960px the button drops under the thesis; at ≤600px everything stacks.
-- **Contents section.** Right after the title page: the colophon line takes columns 1–6, and the
+- **Contents section.** Right after the title page: columns 1–6 list the seven major apps at
+  heading scale ("Open these first", each linking to its plate) above the colophon line; the
   contents occupy columns 8–12. At ≤960px both stack full width.
 - **Index of works.** A three-column list using CSS columns (minimum column width 18rem, so it
   can drop to two between breakpoints). Each entry shows number, name and role. At ≤600px it is

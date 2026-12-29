@@ -82,6 +82,12 @@
   .lede{margin-top:24px;max-width:46ch;color:var(--ink)}
   .colophon-line{margin-top:28px;color:var(--ink-2);max-width:52ch;font-size:.9375rem}
   .lbl{font-size:.9375rem;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--ink)}
+  /* les sept majeures, en grand : elles tiennent la page face au sommaire */
+  .firsts{list-style:none;padding-top:10px}
+  .firsts a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;min-height:44px;padding:5px 0;text-decoration:none}
+  .firsts .fn{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1;font-weight:500;letter-spacing:-.03em;transition:color .25s ease}
+  .firsts .fd{font-size:.9375rem;color:var(--ink-2);text-align:right}
+  .firsts a:hover .fn,.firsts a:focus-visible .fn{color:var(--cobalt)}
   .contents{list-style:none}
   .contents a{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;align-items:baseline;gap:12px;
     padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
@@ -246,6 +252,7 @@
   .cta:hover .arw,.cta:focus-visible .arw{transform:translateY(4px)}
   .contents-sec{padding:clamp(56px,9vh,104px) 0 clamp(56px,10vh,120px)}
   .contents-sec .t-left,.contents-sec .t-right{margin-top:0}
+  @media (max-width:960px){.contents-sec .t-right{margin-top:48px}}
 
   /* le reflet : background-clip:text sur un dégradé, sans bibliothèque */
   .shine{background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;
@@ -290,7 +297,7 @@
   .running{transition:background .3s ease,color .3s ease}
   @media (prefers-reduced-motion: reduce){
     .blueprint .tr{animation:none;stroke-dashoffset:0}
-    .shine{animation:none;background:none;-webkit-text-fill-color:var(--n-blue);color:var(--n-blue)}
+    .shine,.shine span{animation:none;background:none;-webkit-text-fill-color:var(--n-blue);color:var(--n-blue)}
   }
 </style>
 <script defer src="/vl.js"></script>
@@ -385,7 +392,19 @@
 
   <section class="contents-sec" id="contents" aria-labelledby="h-contents">
     <div class="wrap g12">
-      <div class="t-left"><p class="colophon-line"><span class="en">Seven major apps and a workshop of tools. Native macOS apps in Swift, no telemetry, most of it open source under MIT.</span><span class="fr">Sept apps majeures et un atelier d'outils. Des apps macOS natives en Swift, zéro télémétrie, l'essentiel en open source sous licence MIT.</span><span class="zh">七款主要應用程式與一整間工具工坊。以 Swift 撰寫的原生 macOS 應用程式，零遙測，多數以 MIT 授權開源。</span></p></div>
+      <div class="t-left">
+        <p class="lbl" id="h-first"><span class="en">Open these first</span><span class="fr">À ouvrir en premier</span><span class="zh">先看這些</span></p>
+        <ul class="firsts" aria-labelledby="h-first">
+          <li><a href="#w08"><span class="fn">Localia</span><span class="fd"><span class="en">Local AI for Claude Code</span><span class="fr">IA locale pour Claude Code</span><span class="zh">Claude Code 的本機 AI</span></span></a></li>
+          <li><a href="#w17"><span class="fn">Do It<wbr> Remotely</span><span class="fd"><span class="en">Screens &amp; SSH</span><span class="fr">Écrans &amp; SSH</span><span class="zh">遠端畫面與 SSH</span></span></a></li>
+          <li><a href="#w14"><span class="fn">Markdown<wbr>Viewer</span><span class="fd"><span class="en">Markdown</span><span class="fr">Markdown</span><span class="zh">Markdown 檢視</span></span></a></li>
+          <li><a href="#w01"><span class="fn">Cockpit for Claude</span><span class="fd"><span class="en">Usage &amp; skills</span><span class="fr">Usage &amp; skills</span><span class="zh">用量與技能</span></span></a></li>
+          <li><a href="#w33"><span class="fn">Az<wbr>Pim</span><span class="fd"><span class="en">Microsoft PIM roles</span><span class="fr">Rôles Microsoft PIM</span><span class="zh">Microsoft PIM 角色</span></span></a></li>
+          <li><a href="#w30"><span class="fn">The<wbr>News</span><span class="fd">macOS · iOS</span></a></li>
+          <li><a href="#w25"><span class="fn">Zendure<wbr>Monitor</span><span class="fd"><span class="en">Solar monitor</span><span class="fr">Suivi solaire</span><span class="zh">太陽能監控</span></span></a></li>
+        </ul>
+        <p class="colophon-line"><span class="en">Seven major apps and a workshop of tools. Native macOS apps in Swift, no telemetry, most of it open source under MIT.</span><span class="fr">Sept apps majeures et un atelier d'outils. Des apps macOS natives en Swift, zéro télémétrie, l'essentiel en open source sous licence MIT.</span><span class="zh">七款主要應用程式與一整間工具工坊。以 Swift 撰寫的原生 macOS 應用程式，零遙測，多數以 MIT 授權開源。</span></p>
+      </div>
       <nav class="t-right" aria-labelledby="h-contents">
         <p class="lbl" id="h-contents"><span class="en">Contents</span><span class="fr">Sommaire</span><span class="zh">目錄</span></p>
         <ul class="contents">
