@@ -114,7 +114,7 @@ b.append('<path class="s" d="M536 150H548V344H220V356M536 278H548M215 349l5 7 5-
 # Claude Code + barred cloud
 b.append('<rect x="24" y="364" width="408" height="92" class="box strong"/>')
 b.append(L(44, 394, "t", "Claude Code"))
-b.append(L(44, 418, "m", "ANTHROPIC_BASE_URL=http://127.0.0.1:…"))
+b.append(L(44, 418, "m", "Localia router · 127.0.0.1:11438"))
 b.append(L(44, 440, "c", {"en": "the model's real context window, up to 65,536",
                           "fr": "la vraie fenêtre du modèle, jusqu'à 65 536",
                           "zh": "模型的實際上下文視窗，最多 65,536"}))
@@ -126,7 +126,7 @@ b.append(arrow_down(220, 456, 500))
 # loopback boundary
 b.append('<rect x="24" y="500" width="512" height="132" class="bound"/>')
 b.append(L(44, 528, "t", {"en": "127.0.0.1 · this Mac only", "fr": "127.0.0.1 · ce Mac seulement", "zh": "127.0.0.1 · 僅限這台 Mac"}))
-for x, name, port in ((44, "Ollama", ":11434"), (220, "llama.cpp", ":11435"), (396, "MLX", ":11436")):
+for x, name, port in ((44, "Ollama", ":11434"), (206, "llama.cpp", ":11435"), (368, "MLX", ":11437")):
     b.append(f'<rect x="{x}" y="546" width="152" height="68" class="box"/>')
     b.append(L(x + 16, 574, "t", name))
     b.append(L(x + 16, 598, "m", port + (" 4-bit" if name == "MLX" else " Q4_K_M")))

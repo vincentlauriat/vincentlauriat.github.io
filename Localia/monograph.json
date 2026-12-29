@@ -9,7 +9,7 @@
     "description": "Localia is a free, open-source macOS menu-bar app that picks the AI models that really fit your Mac, installs Ollama, llama.cpp or MLX in one click, and points Claude Code, Codex, OpenCode or Pi at a local model with one switch. How it works, step by step.",
     "og_image": "https://vincentlauriat.github.io/Localia/og.png",
     "favicon": "favicon.svg",
-    "head_extra": "<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:image\" content=\"https://vincentlauriat.github.io/Localia/og.png\">\n<style>\n.t-right .plate .pl img{max-width:340px;margin-inline:auto}\n.plates .plate .pl img{max-width:300px;margin-inline:auto}\n.dg .pl{padding:clamp(18px,3vw,40px) clamp(12px,2.4vw,32px)}\n.dgm{display:block;width:100%;height:auto;max-width:620px;margin-inline:auto;overflow:visible}\n.dgm text{font-family:var(--sans);fill:var(--ink)}\n.dgm .t{font-size:21px;font-weight:500;letter-spacing:-.01em}\n.dgm .c{font-size:16px;fill:var(--ink-2)}\n.dgm .c.sm{font-size:14px}\n.dgm .c.it{font-size:15px}\n.dgm .m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;fill:var(--accent-ink)}\n.dgm .tn{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}\n.dgm .tn.on{fill:var(--on-accent)}\n.dgm .s,.dgm .s2,.dgm .ac,.dgm .loop,.dgm .loop-h{fill:none;stroke-linecap:round;stroke-linejoin:round}\n.dgm .s{stroke:var(--ink);stroke-width:1.6}\n.dgm .s2{stroke:var(--ink-2);stroke-width:1.2}\n.dgm .ac{stroke:var(--accent-ink);stroke-width:2}\n.dgm .dash{stroke-dasharray:4 4}\n.dgm .loop{stroke:var(--accent-ink);stroke-width:1.4;stroke-dasharray:4 4}\n.dgm .loop-h{stroke:var(--accent-ink);stroke-width:1.4}\n.dgm .node{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}\n.dgm .fa{fill:var(--accent)}\n.dgm .knob{fill:var(--on-accent)}\n.dgm .box{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.2}\n.dgm .box.strong{stroke:var(--ink);stroke-width:1.6}\n.dgm .bound{fill:none;stroke:var(--accent-ink);stroke-width:1.4;stroke-dasharray:6 5}\n.dgm .hatch{fill:url(#lc-hatch);stroke:var(--ink-2);stroke-width:1.2}\n.tbl td{font-variant-numeric:normal}\npre{white-space:pre-wrap;overflow-wrap:anywhere}\n.dgm .c{font-size:17px}\n@media (max-width:600px){.dg .pl{padding:16px 6px}}\n</style>\n<script defer src=\"/vl.js\"></script>"
+    "head_extra": "<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:image\" content=\"https://vincentlauriat.github.io/Localia/og.png\">\n<style>\n.t-right .plate .pl img{max-width:340px;margin-inline:auto}\n.plates .plate .pl img{max-width:300px;margin-inline:auto}\n.plates .plate.wide .pl img{max-width:none}\n.plate.wide .pl:has(>img){padding:clamp(10px,1.4vw,18px)}\n.dg .pl{padding:clamp(18px,3vw,40px) clamp(12px,2.4vw,32px)}\n.dgm{display:block;width:100%;height:auto;max-width:620px;margin-inline:auto;overflow:visible}\n.dgm text{font-family:var(--sans);fill:var(--ink)}\n.dgm .t{font-size:21px;font-weight:500;letter-spacing:-.01em}\n.dgm .c{font-size:16px;fill:var(--ink-2)}\n.dgm .c.sm{font-size:14px}\n.dgm .c.it{font-size:15px}\n.dgm .m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;fill:var(--accent-ink)}\n.dgm .tn{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}\n.dgm .tn.on{fill:var(--on-accent)}\n.dgm .s,.dgm .s2,.dgm .ac,.dgm .loop,.dgm .loop-h{fill:none;stroke-linecap:round;stroke-linejoin:round}\n.dgm .s{stroke:var(--ink);stroke-width:1.6}\n.dgm .s2{stroke:var(--ink-2);stroke-width:1.2}\n.dgm .ac{stroke:var(--accent-ink);stroke-width:2}\n.dgm .dash{stroke-dasharray:4 4}\n.dgm .loop{stroke:var(--accent-ink);stroke-width:1.4;stroke-dasharray:4 4}\n.dgm .loop-h{stroke:var(--accent-ink);stroke-width:1.4}\n.dgm .node{fill:var(--paper);stroke:var(--ink);stroke-width:1.4}\n.dgm .fa{fill:var(--accent)}\n.dgm .knob{fill:var(--on-accent)}\n.dgm .box{fill:var(--paper);stroke:var(--ink-2);stroke-width:1.2}\n.dgm .box.strong{stroke:var(--ink);stroke-width:1.6}\n.dgm .bound{fill:none;stroke:var(--accent-ink);stroke-width:1.4;stroke-dasharray:6 5}\n.dgm .hatch{fill:url(#lc-hatch);stroke:var(--ink-2);stroke-width:1.2}\n.tbl td{font-variant-numeric:normal}\npre{white-space:pre-wrap;overflow-wrap:anywhere}\n.dgm .c{font-size:17px}\n@media (max-width:600px){.dg .pl{padding:16px 6px}.ch-body,.plates .plate{min-width:0}.plates{grid-template-columns:minmax(0,1fr)}.plate.wide .pl:has(>img){overflow-x:auto}.plates .plate.wide .pl img{width:760px;max-width:none}}\n</style>\n<script defer src=\"/vl.js\"></script>"
   },
   "role": {
     "en": "Local AI models for Claude Code, from the macOS menu bar",
@@ -338,14 +338,14 @@
               "svg": "diagrams/localmode.svg",
               "wide": true,
               "alt": {
-                "en": "Diagram: the local-mode switch reaches Claude Code either through Localia's own sessions, with an isolated config, or through a shell shim for every claude command. Claude Code then talks to Ollama on port 11434, llama.cpp on port 11435 or MLX on port 11436, on 127.0.0.1, and never falls back silently to the cloud.",
-                "fr": "Schéma : l'interrupteur du mode local atteint Claude Code soit par les sessions de Localia, avec une configuration isolée, soit par un shim du shell pour chaque commande claude. Claude Code parle alors à Ollama sur le port 11434, à llama.cpp sur le port 11435 ou à MLX sur le port 11436, sur 127.0.0.1, sans jamais se rabattre en silence sur le cloud.",
-                "zh": "圖示：本機模式開關透過兩種方式作用於 Claude Code：Localia 自己的工作階段（使用獨立設定），或為每個 claude 指令加上的 shell shim。Claude Code 接著連到 127.0.0.1 上的 Ollama（連接埠 11434）、llama.cpp（連接埠 11435）或 MLX（連接埠 11436），絕不會悄悄改用雲端。"
+                "en": "Diagram: the local-mode switch reaches Claude Code either through Localia's own sessions, with an isolated config, or through a shell shim for every claude command. Claude Code then talks to the Localia router on 127.0.0.1, which reaches Ollama on port 11434, llama.cpp on port 11435 or MLX on port 11437, and never falls back silently to the cloud.",
+                "fr": "Schéma : l'interrupteur du mode local atteint Claude Code soit par les sessions de Localia, avec une configuration isolée, soit par un shim du shell pour chaque commande claude. Claude Code parle alors au routeur de Localia sur 127.0.0.1, qui joint Ollama sur le port 11434, llama.cpp sur le port 11435 ou MLX sur le port 11437, sans jamais se rabattre en silence sur le cloud.",
+                "zh": "圖示：本機模式開關透過兩種方式作用於 Claude Code：Localia 自己的工作階段（使用獨立設定），或為每個 claude 指令加上的 shell shim。Claude Code 接著連到 127.0.0.1 上的 Localia 路由器，再由它連到 Ollama（連接埠 11434）、llama.cpp（連接埠 11435）或 MLX（連接埠 11437），絕不會悄悄改用雲端。"
               },
               "caption": {
-                "en": "Two scopes, one destination. Both engines listen on the loopback address only.",
-                "fr": "Deux portées, une seule destination. Les deux moteurs n'écoutent que sur l'adresse de bouclage.",
-                "zh": "兩種範圍，同一個目的地。兩個引擎都只在迴路位址上監聽。"
+                "en": "Two scopes, one destination. The router and the engines listen on the loopback address only.",
+                "fr": "Deux portées, une seule destination. Le routeur et les moteurs n'écoutent que sur l'adresse de bouclage.",
+                "zh": "兩種範圍，同一個目的地。路由器與引擎都只在迴路位址上監聽。"
               }
             }
           ]
@@ -390,6 +390,201 @@
         {
           "type": "pre",
           "code": "# >>> localia >>>\n[ -f \"$HOME/Library/Application Support/Localia/shell/claude.zsh\" ] && source \"$HOME/Library/Application Support/Localia/shell/claude.zsh\"\n# <<< localia <<<"
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "h": {
+        "en": "Behind the switch, a router",
+        "fr": "Derrière l'interrupteur, un routeur",
+        "zh": "開關背後的路由器"
+      },
+      "p": {
+        "en": "The tools talk to one local address. The router picks the engine.",
+        "fr": "Les outils parlent à une seule adresse locale. Le routeur choisit le moteur.",
+        "zh": "各工具只連到一個本機位址，由路由器選擇引擎。"
+      },
+      "blocks": [
+        {
+          "type": "plates",
+          "items": [
+            {
+              "src": {
+                "en": "diagrams/architecture-en.svg",
+                "fr": "diagrams/architecture-fr.svg",
+                "zh": "diagrams/architecture-zh.svg"
+              },
+              "wide": true,
+              "w": 1030,
+              "h": 592,
+              "alt": {
+                "en": "Diagram: the coding tools send requests to the Localia router on 127.0.0.1:11438. It passes them to Ollama or llama.cpp, translates them for MLX, and writes each request to usage.sqlite. The app launches the tools and configures the router.",
+                "fr": "Schéma : les outils de code envoient leurs requêtes au routeur de Localia sur 127.0.0.1:11438. Il les transmet à Ollama ou à llama.cpp, les traduit pour MLX, et inscrit chaque requête dans usage.sqlite. L'app lance les outils et configure le routeur.",
+                "zh": "圖示：程式開發工具把請求送到 127.0.0.1:11438 的 Localia 路由器。路由器直接轉送給 Ollama 或 llama.cpp，為 MLX 轉譯，並把每個請求寫入 usage.sqlite。App 負責啟動工具並設定路由器。"
+              },
+              "caption": {
+                "en": "The whole of Localia. The router is a small Rust service started by macOS. <a href=\"diagrams/architecture-en.svg\">Open full size</a>",
+                "fr": "Tout Localia. Le routeur est un petit service en Rust lancé par macOS. <a href=\"diagrams/architecture-fr.svg\">Ouvrir en grand</a>",
+                "zh": "Localia 全貌。路由器是由 macOS 啟動的小型 Rust 服務。 <a href=\"diagrams/architecture-zh.svg\">開啟原尺寸</a>"
+              }
+            }
+          ]
+        },
+        {
+          "type": "specs",
+          "items": [
+            {
+              "h": {
+                "en": "Every tool, every engine",
+                "fr": "Tous les outils, tous les moteurs",
+                "zh": "所有工具，所有引擎"
+              },
+              "p": {
+                "en": "The router speaks the Anthropic, OpenAI Responses and Chat Completions formats, and translates for MLX. So Codex works on MLX too.",
+                "fr": "Le routeur parle les formats Anthropic, OpenAI Responses et Chat Completions, et traduit pour MLX. Codex fonctionne donc aussi avec MLX.",
+                "zh": "路由器支援 Anthropic、OpenAI Responses 與 Chat Completions 格式，並為 MLX 轉譯，因此 Codex 也能搭配 MLX。"
+              }
+            },
+            {
+              "h": {
+                "en": "If an engine stops",
+                "fr": "Si un moteur s'arrête",
+                "zh": "引擎停止時"
+              },
+              "p": {
+                "en": "The request goes to the same model on another enabled engine, if one is running and has it. The router never starts an engine itself.",
+                "fr": "La requête part vers le même modèle sur un autre moteur autorisé, s'il tourne et s'il a ce modèle. Le routeur ne démarre jamais un moteur lui-même.",
+                "zh": "若另一個已啟用的引擎正在執行並擁有同一模型，請求就會改送過去。路由器本身絕不啟動引擎。"
+              }
+            },
+            {
+              "h": {
+                "en": "Direct, if you prefer",
+                "fr": "En direct, si vous préférez",
+                "zh": "也可以直接連線"
+              },
+              "p": {
+                "en": "Ollama and llama.cpp can each be set to Direct: no router, so no fallback and no statistics.",
+                "fr": "Ollama et llama.cpp peuvent chacun passer en direct : sans routeur, donc sans repli ni statistiques.",
+                "zh": "Ollama 與 llama.cpp 可各自設為直接連線：不經路由器，也就沒有備援與統計。"
+              }
+            }
+          ]
+        },
+        {
+          "type": "plates",
+          "items": [
+            {
+              "src": {
+                "en": "diagrams/sequence-en.svg",
+                "fr": "diagrams/sequence-fr.svg",
+                "zh": "diagrams/sequence-zh.svg"
+              },
+              "wide": true,
+              "w": 920,
+              "h": 822,
+              "alt": {
+                "en": "Sequence: Claude Code asks for the model localia. The router finds Ollama unreachable and llama.cpp available, sends it the same request, returns the stream, then records the request with the reason engine-down.",
+                "fr": "Séquence : Claude Code demande le modèle localia. Le routeur trouve Ollama injoignable et llama.cpp disponible, lui envoie la même requête, renvoie le flux, puis enregistre la requête avec la raison engine-down.",
+                "zh": "時序圖：Claude Code 請求模型 localia。路由器發現 Ollama 無法連線而 llama.cpp 可用，便送出相同請求、回傳串流，最後以 engine-down 為原因記錄該請求。"
+              },
+              "caption": {
+                "en": "Ollama has stopped, llama.cpp takes over. Claude Code notices nothing. <a href=\"diagrams/sequence-en.svg\">Open full size</a>",
+                "fr": "Ollama est arrêté, llama.cpp prend le relais. Claude Code ne voit rien. <a href=\"diagrams/sequence-fr.svg\">Ouvrir en grand</a>",
+                "zh": "Ollama 停止，由 llama.cpp 接手，Claude Code 毫無察覺。 <a href=\"diagrams/sequence-zh.svg\">開啟原尺寸</a>"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "h": {
+        "en": "What is recorded",
+        "fr": "Ce qui est enregistré",
+        "zh": "記錄哪些內容"
+      },
+      "p": {
+        "en": "Measures, kept on this Mac. The text of your exchanges only if you ask for it.",
+        "fr": "Des mesures, gardées sur ce Mac. Le texte de vos échanges, seulement si vous le demandez.",
+        "zh": "只有量測值，並保存在這台 Mac 上。只有在你要求時才會記錄對話內容。"
+      },
+      "blocks": [
+        {
+          "type": "plates",
+          "items": [
+            {
+              "src": {
+                "en": "diagrams/dataflow-en.svg",
+                "fr": "diagrams/dataflow-fr.svg",
+                "zh": "diagrams/dataflow-zh.svg"
+              },
+              "wide": true,
+              "w": 1133,
+              "h": 512,
+              "alt": {
+                "en": "Data flow: requests and answers cross the relay, which measures them. One row per request goes to the requests table and to the daily totals; the exchange bodies go to the content table only when that option is on. The Log, Sessions and Usage pages read them.",
+                "fr": "Flux de données : requêtes et réponses traversent le relais, qui les mesure. Une ligne par requête va dans la table requests et dans les cumuls quotidiens ; le corps des échanges ne va dans la table content que si l'option est activée. Les pages Journal, Sessions et Usage les lisent.",
+                "zh": "資料流程圖：請求與回應經過轉送層並在此量測。每個請求寫入 requests 資料表一列並計入每日累計；只有開啟選項時，對話原文才會寫入 content 資料表。記錄、工作階段與用量頁面再讀取這些資料。"
+              },
+              "caption": {
+                "en": "From the request to the app's pages. In red, the optional part. <a href=\"diagrams/dataflow-en.svg\">Open full size</a>",
+                "fr": "De la requête aux pages de l'app. En rouge, la partie facultative. <a href=\"diagrams/dataflow-fr.svg\">Ouvrir en grand</a>",
+                "zh": "從請求到 App 頁面。紅色為選用部分。 <a href=\"diagrams/dataflow-zh.svg\">開啟原尺寸</a>"
+              }
+            },
+            {
+              "src": {
+                "en": "diagrams/erd-en.svg",
+                "fr": "diagrams/erd-fr.svg",
+                "zh": "diagrams/erd-zh.svg"
+              },
+              "wide": true,
+              "w": 1132,
+              "h": 454,
+              "alt": {
+                "en": "Database schema: tables requests, content and daily with their columns; content has at most one row per request.",
+                "fr": "Schéma de la base : tables requests, content et daily avec leurs colonnes ; content a au plus une ligne par requête.",
+                "zh": "資料庫結構：requests、content 與 daily 資料表及其欄位；每個請求在 content 中最多一列。"
+              },
+              "caption": {
+                "en": "The three tables of <code>usage.sqlite</code>. <a href=\"diagrams/erd-en.svg\">Open full size</a>",
+                "fr": "Les trois tables de <code>usage.sqlite</code>. <a href=\"diagrams/erd-fr.svg\">Ouvrir en grand</a>",
+                "zh": "<code>usage.sqlite</code> 的三個資料表。 <a href=\"diagrams/erd-zh.svg\">開啟原尺寸</a>"
+              }
+            }
+          ]
+        },
+        {
+          "type": "specs",
+          "items": [
+            {
+              "h": {
+                "en": "How long",
+                "fr": "Combien de temps",
+                "zh": "保存多久"
+              },
+              "p": {
+                "en": "The log is kept 1 to 90 days, 7 by default; daily totals, one year.",
+                "fr": "Le journal est gardé de 1 à 90 jours, 7 par défaut ; les cumuls quotidiens, un an.",
+                "zh": "記錄保存 1 到 90 天，預設 7 天；每日累計保存一年。"
+              }
+            },
+            {
+              "h": {
+                "en": "Erase",
+                "fr": "Effacer",
+                "zh": "清除"
+              },
+              "p": {
+                "en": "One button in the settings erases the log, the statistics or both.",
+                "fr": "Un bouton des réglages efface le journal, les statistiques ou les deux.",
+                "zh": "設定中的一個按鈕即可清除記錄、統計資料，或兩者。"
+              }
+            }
+          ]
         }
       ]
     },
@@ -439,7 +634,7 @@
                 "fr": "Points d'accès locaux",
                 "zh": "本機端點"
               },
-              "<code>127.0.0.1:11434</code> Ollama · <code>127.0.0.1:11435</code> llama.cpp · <code>127.0.0.1:11436</code> MLX"
+              "<code>127.0.0.1:11438</code> Localia · <code>127.0.0.1:11434</code> Ollama · <code>127.0.0.1:11435</code> llama.cpp · <code>127.0.0.1:11437</code> MLX"
             ],
             [
               {
@@ -512,9 +707,9 @@
                 "zh": "本機啟動器"
               },
               {
-                "en": "Claude Code · Codex (Ollama or llama.cpp, not MLX) · OpenCode · Pi; a gateway built into the app lets Claude Code talk to MLX",
-                "fr": "Claude Code · Codex (Ollama ou llama.cpp, pas MLX) · OpenCode · Pi ; une passerelle intégrée à l'app permet à Claude Code de parler à MLX",
-                "zh": "Claude Code · Codex（Ollama 或 llama.cpp，不支援 MLX）· OpenCode · Pi；App 內建的閘道讓 Claude Code 能與 MLX 通訊"
+                "en": "Claude Code · Codex · OpenCode · Pi, on all three engines",
+                "fr": "Claude Code · Codex · OpenCode · Pi, sur les trois moteurs",
+                "zh": "Claude Code · Codex · OpenCode · Pi，三個引擎皆可使用"
               }
             ],
             [
