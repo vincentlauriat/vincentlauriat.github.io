@@ -76,10 +76,9 @@
   .gh{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 
   /* ── Sommaire (sous la page de titre) ── */
-  .t-left{grid-column:1/7;margin-top:clamp(40px,7vh,88px)}
-  .t-right{grid-column:8/-1;margin-top:clamp(40px,7vh,88px)}
+  .t-left{grid-column:1/7}
+  .t-right{grid-column:8/-1}
   .thesis{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.12;font-weight:500;letter-spacing:-.02em;max-width:20ch}
-  .lede{margin-top:24px;max-width:46ch;color:var(--ink)}
   .colophon-line{margin-top:28px;color:var(--ink-2);max-width:52ch;font-size:.9375rem}
   .lbl{font-size:.9375rem;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--ink)}
   /* les sept majeures, en grand : elles tiennent la page face au sommaire */
@@ -249,13 +248,12 @@
   .cta{grid-column:9/-1;justify-self:end;display:inline-flex;align-items:center;gap:12px;min-height:44px;
     font-weight:600;text-decoration:none;transition:color .25s ease}
   .cta .arw{transition:transform .3s cubic-bezier(.3,.7,.2,1)}
-  .cta:hover .arw,.cta:focus-visible .arw{transform:translateY(4px)}
   .contents-sec{padding:clamp(56px,9vh,104px) 0 clamp(56px,10vh,120px)}
-  .contents-sec .t-left,.contents-sec .t-right{margin-top:0}
-  @media (max-width:960px){.contents-sec .t-right{margin-top:48px}}
+  /* le titre courant fait 57px, scroll-padding-top 72 : sans ce décalage, une bande de nuit reste visible */
+  .contents-sec{scroll-margin-top:-15px}
 
   /* le reflet : background-clip:text sur un dégradé, sans bibliothèque */
-  .shine{background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;
+  .shine{-webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent}
   .shine span{-webkit-text-fill-color:transparent}
 
@@ -271,7 +269,14 @@
     .kicker{font-size:.75rem}
   }
 
-  .hero{--n-bg:#101317;--n-ink:#eef0f2;--n-ink2:#a9b0b8;--n-line:#262b31;--n-blue:#8ea0ff;
+  /* écrans courts : le bouton doit rester dans le premier écran */
+  @media (min-width:601px) and (max-height:640px){
+    .hero-in{gap:20px;padding-top:20px;padding-bottom:20px}
+    .hero h1,html body.lang-zh .hero h1{font-size:clamp(3rem,18vh,7rem)}
+    .kicker{margin-bottom:12px} .h-foot{margin-top:20px}
+  }
+
+  .hero{--n-bg:#101317;--n-ink:#eef0f2;--n-ink2:#a9b0b8;--n-blue:#8ea0ff;
     background:var(--n-bg);color:var(--n-ink)}
   .hero .kicker,.hero .h-fact .fig-l{color:var(--n-ink2)}
   .hero .h-lede{color:var(--n-ink2)}
@@ -293,6 +298,7 @@
   .cta:hover .arw,.cta:focus-visible .arw{transform:translateY(3px)}
   /* le titre courant passe en nuit tant que la page de titre est à l'écran */
   body.on-hero .running{background:var(--n-bg,#101317);color:#eef0f2;border-color:#262b31;transition:background .3s ease,color .3s ease}
+  body.on-hero .running :focus-visible{outline-color:#8ea0ff}
   body.on-hero .langs button{color:#a9b0b8} body.on-hero .langs button.on,body.on-hero .langs button:hover{color:#eef0f2}
   .running{transition:background .3s ease,color .3s ease}
   @media (prefers-reduced-motion: reduce){
