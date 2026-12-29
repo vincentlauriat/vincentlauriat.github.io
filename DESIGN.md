@@ -10,13 +10,18 @@ colors:
   grid: "#cfd3d6"
   cobalt: "#2340c8"
   on-cobalt: "#eff1f2"
+  night: "#101317"
+  night-ink: "#eef0f2"
+  night-ink-2: "#a9b0b8"
+  night-line: "#262b31"
+  night-blue: "#8ea0ff"
 typography:
   display:
     fontFamily: "Schibsted Grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, PingFang TC, Noto Sans TC, Microsoft JhengHei, sans-serif"
-    fontSize: "clamp(3.4rem, 11.2vw, 11.5rem)"
+    fontSize: "clamp(3.2rem, 11.6vw, 12rem)"
     fontWeight: 500
-    lineHeight: 0.88
-    letterSpacing: "-0.04em"
+    lineHeight: 0.85
+    letterSpacing: "-0.045em"
   numeral:
     fontFamily: "Schibsted Grotesk, sans-serif"
     fontSize: "clamp(7rem, 24vw, 22rem)"
@@ -155,11 +160,15 @@ components:
 
 **Creative North Star: "The Architect's Monograph"**
 
-The hub reads as one author's book of works. It opens on a title page: the author's name set
-across the full measure at display scale, with "Works" beneath it in the secondary ink (no
-date: the book is not framed by a starting year). Below that come a thesis, a lede, a one-line
-colophon of countable facts, and a contents list of seven chapters with roman
-numerals and work counts, in two groups. Next is an index of all 56 works, in number order. Then
+The hub reads as one author's book of works. It opens on a **night title page**, the one dark
+sheet of the book. It fills the first screen: the lede and a countable fact ("56 works, 7 of them
+major apps") sit in a band at the top. A small uppercase kicker, the author's name at display
+scale and "Works" under a slow light sweep sit at the bottom (no date: the book is not framed by
+a starting year), followed by the thesis and an "Open the contents" button. A blueprint
+(construction circles, diagonals and a square on a grid) plots itself slowly in the background.
+The light book resumes at the contents: the seven major apps to open first, a one-line colophon
+of countable facts, and a contents list of seven chapters with roman numerals and work counts, in two groups. Next is an index of all
+56 works, in number order. Then
 the chapters follow: chapter I holds the **major works**, chapters II–VII hold the **tools, by
 category** (Claude Code and agents, the Mac, network and servers, home and energy, information
 and work, games and leisure). Each chapter opens on a
@@ -170,9 +179,10 @@ construction grid, framed by crop marks. Pictogram and caption are wrapped toget
 The register is daylight desk reading: cool light-grey paper, near-black ink, a secondary ink
 for captions, hairline rules, and a single cobalt. Hierarchy comes from scale, weight and
 position on a 12-column grid, never from ornament. There is one face, Schibsted Grotesk. It
-reaches from an 11.5rem title down to 0.875rem figure captions, using weights 400, 500 and 600
+reaches from a 12rem title down to 0.875rem figure captions, using weights 400, 500 and 600
 only. Depth is flat. The only colour field is the cobalt chapter opener. The only motion is one
-left-to-right plotter pass over each plate, the first time it enters the screen.
+left-to-right plotter pass over each plate, the first time it enters the screen, plus the two
+loops of the night title page (the blueprint and the sweep on "Works").
 
 Density is that of a well-set book: generous margins, long vertical rests between works, and
 captions held to a reading measure. The index and contents exist so that a visitor can reach a
@@ -180,12 +190,13 @@ work in one jump. The plates and captions let a reader linger.
 
 **Key Characteristics:**
 - A book structure: title page, contents, index, chapters, plates, colophon.
-- Cool light-grey paper, two inks, one cobalt; no gradients, shadows or tints.
+- One dark sheet: the full-screen night title page, with a blueprint drawn in SVG (~1 KB, no video).
+- Cool light-grey paper, two inks, one cobalt; no gradients, shadows or tints outside the night title page.
 - Schibsted Grotesk only, sentence case throughout, tight negative tracking at display sizes.
 - Plates are line drawings on a construction grid, with a strict three-weight stroke hierarchy.
 - A 12-column grid; full-page plates for the major works, a two-column catalogue for the tools.
 - Full-bleed cobalt chapter openers carrying a giant roman numeral.
-- One motion: the plotter pass, once per plate, absent under reduced motion and without JS.
+- One motion in the light book: the plotter pass, once per plate, absent under reduced motion and without JS.
 
 ## Colors
 
@@ -200,7 +211,7 @@ A near-monochrome paper-and-ink palette with exactly one chromatic voice.
 
 ### Neutral
 - **Cool Paper** (`paper`): the page itself and the background of the sticky running head. It is
-  a cool light grey, neither cream nor pure white. It also serves as `theme-color`.
+  a cool light grey, neither cream nor pure white.
 - **Plate Grey** (`plate`): the ground of every plate, one step darker than the paper, so that a
   plate reads as a sheet laid on the page without needing a border.
 - **Ink** (`ink`): text, the object stroke of every pictogram, and the full-strength rules under
@@ -215,7 +226,25 @@ A near-monochrome paper-and-ink palette with exactly one chromatic voice.
 - **Paper on Cobalt** (`on-cobalt`): text on the chapter openers. It has the same value as the
   paper, so the opener reads as the page inverted.
 
+### Night (title page only)
+- **Night** (`night`, #101317): the title page ground and, while that page is on screen, the
+  running head (`body.on-hero`, set by an IntersectionObserver). It is also `theme-color`, since
+  it is what the browser chrome meets first.
+- **Night Ink / Night Ink 2** (`night-ink`, `night-ink-2`): name and thesis / lede, kicker and
+  fact label. Night Ink 2 reaches about 8:1 on Night.
+- **Night Line** (`night-line`): the running head hairline at night; the blueprint grid is one
+  step darker (#1c2126).
+- **Night Blue** (`night-blue`, #8ea0ff): cobalt lifted for a dark ground (about 7.5:1). It is
+  the base of the "Works" sweep (a white highlight crosses it every 6 s) and the blueprint
+  strokes at 38% opacity. It appears nowhere else.
+
 ### Named Rules
+**The Night Exception.** The night title page is the only place where the One Cobalt Rule
+bends: Night Blue and its white sweep are resting colour there. Under reduced motion the sweep
+stops on plain Night Blue and the blueprint shows fully drawn. The same page is also the only
+place allowed an uppercase, letter-spaced kicker, a gradient (the sweep and the fade over the
+blueprint) and looping motion.
+
 **The One Cobalt Rule.** Cobalt is the only hue on the page. It appears as a full-bleed field in
 exactly one place, the chapter opener. Everywhere else it appears only as a *response*: hover,
 focus or selection. No resting text, rule or plate uses it.
@@ -234,9 +263,11 @@ from a second family, so the page looks set rather than styled. Display sizes tr
 (−0.02 to −0.06em) and set solid; captions and body run at normal tracking.
 
 ### Hierarchy
-- **Display** (500, clamp 3.4–11.5rem, line-height 0.88): the author's name on the title page
-  only, spanning all 12 columns. The subtitle "Works, since 2023" sits on its own line beneath
-  the name at the same size, in weight 400 and secondary ink.
+- **Display** (500, clamp 3.2–12rem, line-height 0.85): the author's name on the title page
+  only, spanning all 12 columns. The subtitle "Works" sits on its own line beneath the name at
+  the same size, in weight 400 and Night Blue. On short screens (≤640px high) it follows the
+  height instead, so the button stays in the first screen.
+- **Major app name** (500, clamp 1.7–2.6rem): the seven names under "Open these first".
 - **Numeral** (400, clamp 7–22rem, line-height 0.78): the roman numeral on each chapter opener,
   in paper on cobalt, `aria-hidden`. The chapter heading carries the numeral again as
   screen-reader text.
@@ -246,12 +277,12 @@ from a second family, so the page looks set rather than styled. Display sizes tr
 - **Work title** (500, clamp 1.9–2.75rem; 1.5rem at ≤600px): each work's name (h3). It is
   preceded inline by its two-digit number in weight 400 and secondary ink. Long CamelCase names
   carry `<wbr>` break points.
-- **Thesis** (500, clamp 1.6–2.4rem, max 20ch): the one-line thesis on the title page.
+- **Thesis** (500, clamp 1.6–2.4rem, max 22ch): the one-line thesis on the title page.
 - **Entry** (500, 1.25rem): contents lines.
 - **Body** (400, 1.0625rem / 1.55; 1rem at ≤600px): the lede, descriptions (max 52ch), index
   names and chapter intros (1.125rem, max 38ch). Emphasis inside descriptions uses weight 600.
-- **Small** (400, 0.9375rem): the running head, the "Contents" label, the colophon line under
-  the lede, and the colophon body.
+- **Small** (400, 0.9375rem): the running head, the "Contents" and "Open these first" labels, the colophon line
+  under the major apps, and the colophon body.
 - **Caption** (400, 0.875rem, tabular figures): the "Fig. N" captions under plates and the roles
   in the index.
 - **Link weight** (600): the author name in the running head, "View the project", and the link
@@ -262,7 +293,7 @@ from a second family, so the page looks set rather than styled. Display sizes tr
 choosing a size and one of the weights 400/500/600, never by adding a family. CJK uses the
 system Han stack and is never given a webfont.
 
-**The Sentence Case Rule.** Nothing is uppercased or letter-spaced open. Labels, chapter titles
+**The Sentence Case Rule.** Nothing is uppercased or letter-spaced open, except the night kicker. Labels, chapter titles
 and navigation are set in sentence case, at the size their role needs.
 
 **The Tabular Number Rule.** Every work number, range and count uses tabular figures and
@@ -284,8 +315,13 @@ columns.
   `requestAnimationFrame` sets it to the section whose top has passed mid-viewport), "Index",
   the EN/FR/中文 buttons and GitHub. `scroll-padding-top: 72px` keeps anchored targets clear of
   it.
-- **Title page.** The name spans all 12 columns. Below it, the thesis, lede and colophon line
-  take columns 1–6, and the contents occupy columns 8–12. At ≤960px both stack full width.
+- **Night title page.** At least `100svh` minus the running head. Top band: lede in columns
+  1–5, fact right-aligned in 9–12. Bottom block: kicker, then the name spanning all 12 columns
+  (clamp 3.2–12rem, line-height 0.85), then the thesis in columns 1–6 and the button right-aligned
+  in 9–12. At ≤960px the button drops under the thesis; at ≤600px everything stacks.
+- **Contents section.** Right after the title page: columns 1–6 list the seven major apps at
+  heading scale ("Open these first", each linking to its plate) above the colophon line; the
+  contents occupy columns 8–12. At ≤960px both stack full width.
 - **Index of works.** A three-column list using CSS columns (minimum column width 18rem, so it
   can drop to two between breakpoints). Each entry shows number, name and role. At ≤600px it is
   forced to two columns, roles are hidden and the number column narrows.
@@ -417,7 +453,7 @@ cobalt, no screenshot, no extra rule weight. Currently: 08 Localia,
 25 ZendureMonitor.
 
 ### Plotter pass (motion)
-This is the only motion in the system. When a plate first comes within 85% of the viewport
+This is the only motion in the light book (the night title page has its own two loops). When a plate first comes within 85% of the viewport
 height, its pictogram is revealed left to right by a `clip-path` inset sweep (1.3s,
 cubic-bezier(.65, 0, .35, 1)), as if a plotter head drew it once. Only the object is clipped;
 grid, marks and dimensions are already on the sheet. The pass is applied only to plates that are
@@ -444,9 +480,9 @@ and links are in ink, turning cobalt on hover.
 
 ### Don't:
 - **Don't** add a second typeface, a monospace face, or a webfont for CJK.
-- **Don't** introduce shadows, gradients, translucent overlays or rounded corners.
+- **Don't** introduce shadows, gradients, translucent overlays or rounded corners (gradients: night title page only).
 - **Don't** add a second accent or per-project colours on the hub.
-- **Don't** uppercase or letter-space labels, or place small category labels (kickers) above headings; the one label on the page is the "Contents" heading of the contents list.
+- **Don't** uppercase or letter-space labels, or place small category labels (kickers) above headings, except the night kicker; the only other labels are "Contents" and "Open these first", which head their lists.
 - **Don't** use glyph or emoji arrows; arrows are authored SVG paths that inherit `currentColor`.
 - **Don't** add a fourth stroke weight to the plates or fill their grid with decoration.
 - **Don't** animate anything other than the plotter pass, and never replay it.
