@@ -6,7 +6,7 @@
 <title>Vincent Lauriat — Native macOS instruments, open source</title>
 <meta name="description" content="Native, notarized macOS &amp; iOS apps and open-source AI tools by Vincent Lauriat: MacInside, TheNews, StartAlice, OpenAlice, MarkdownViewer, Do It Remotely, AppsSwitch, StarlinkInfos, iPhoneStatus, RTKInfos, ClaudeCodeUsage, ClaudeSessionView, ClaudeMenu, Cockpit for Claude, MailClassification, AuditViewer, NetCheck, WifiManager, BmadBrowser, Plaud Companion, Looki pour Mac, 3D Scanner, Gym Matinale, MoveApps, OSINT-index, HomebrewConfig, Toolkit, ZendureMonitor, HaywardMonitor, MeteoStation, EufyGuard, Solitaire, Space Invaders, Pac-Man, Sudoku, VisualRami, Barrel Climb, AzPim, Localia, Tether, myBrief, NetDisco, Marcel, Vibe Factory, ModsTools, ClaudeView, DotSync, Homeport, HomePortManager, ServersMonitor, Azure Sandbox Manager, ZendureCloud, ClimCorse, NotionDoc, HealthCheck.">
 <meta property="og:title" content="Vincent Lauriat — Native macOS instruments, open source">
-<meta property="og:description" content="Seven major apps — Localia, Do It Remotely, MarkdownViewer and more — and a workshop of native macOS tools, sorted by category. No telemetry, mostly open source.">
+<meta property="og:description" content="Six applications — Localia, Do It Remotely, MarkdownViewer and more — and a workshop of native macOS tools, sorted by category. No telemetry, mostly open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vincentlauriat.github.io/">
 <meta property="og:image" content="https://vincentlauriat.github.io/assets/og.png">
@@ -22,7 +22,7 @@
 <style>
   /* ══ LA MONOGRAPHIE ═══════════════════════════════════════════════════
      Le hub est le livre d'agence d'un seul auteur : page de titre, sommaire,
-     index des réalisations, quatre chapitres ouverts par une pleine page cobalt,
+     index des réalisations, deux parties ouverts par une pleine page cobalt,
      chaque réalisation présentée comme une planche dessinée — son pictogramme
      retracé au trait sur une trame de construction — et une légende.
      Papier gris clair, encre, un seul bleu. Grille de 12 colonnes.
@@ -38,7 +38,7 @@
     --ink-2:#4d5155;    /* légendes, rôles : 7.1:1 sur le papier, 6.4:1 sur les planches */
     --rule:#c2c6c9;
     --grid:#cfd3d6;     /* trame de construction */
-    --cobalt:#2340c8;   /* l'unique couleur : ouvertures de chapitre, survol */
+    --cobalt:#2340c8;   /* l'unique couleur : ouvertures de partie, survol */
     --on-cobalt:#eff1f2;
     --accent:var(--cobalt); --on-accent:var(--on-cobalt);
     --sans:"Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
@@ -54,7 +54,7 @@
   html body.lang-zh .index h2{font-size:clamp(1.8rem,3.2vw,2.8rem)}
   html body.lang-zh .op-text h2{font-size:clamp(2rem,3.6vw,3.4rem)}
   html body.lang-zh .colophon h2{font-size:1.25rem}
-  h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.05}
+  h1,h2,h3,h4{font-weight:500;letter-spacing:-.02em;line-height:1.05}
   ::selection{background:var(--cobalt);color:var(--on-cobalt)}
   a{color:inherit}
   :focus-visible{outline:2px solid var(--cobalt);outline-offset:4px;border-radius:0}
@@ -81,7 +81,7 @@
   .thesis{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.12;font-weight:500;letter-spacing:-.02em;max-width:20ch}
   .colophon-line{margin-top:28px;color:var(--ink-2);max-width:52ch;font-size:.9375rem}
   .lbl{font-size:.9375rem;color:var(--ink-2);padding-bottom:10px;border-bottom:1px solid var(--ink)}
-  /* les sept majeures, en grand : elles tiennent la page face au sommaire */
+  /* les six applications, en grand : elles tiennent la page face au sommaire */
   .firsts{list-style:none;padding-top:10px}
   .firsts a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;min-height:44px;padding:5px 0;text-decoration:none}
   .firsts .fn{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1;font-weight:500;letter-spacing:-.03em;transition:color .25s ease}
@@ -90,6 +90,9 @@
   .contents{list-style:none}
   .contents a{display:grid;grid-template-columns:3.2rem minmax(0,1fr) auto;align-items:baseline;gap:12px;
     padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.25rem;font-weight:500;letter-spacing:-.01em}
+  .contents ul{list-style:none;padding-left:calc(3.2rem + 12px)}
+  .contents ul a{grid-template-columns:minmax(0,1fr) auto;padding:10px 0;min-height:44px;font-size:1.0625rem;font-weight:400;letter-spacing:0}
+  .contents .part{font-size:1.5rem}
   .contents .cn{color:var(--ink-2);font-weight:400}
   .contents .cr{color:var(--ink-2);font-weight:400;font-size:1rem;font-variant-numeric:tabular-nums}
   .contents a:hover .ct{color:var(--cobalt)}
@@ -111,7 +114,7 @@
   .irl{grid-column:2;color:var(--ink-2);font-size:.875rem;line-height:1.35}
   .ilist a:hover .inm{color:var(--cobalt)}
 
-  /* ── Ouvertures de chapitre : la pleine page cobalt ── */
+  /* ── Ouvertures de partie : la pleine page cobalt ── */
   .opener{background:var(--cobalt);color:var(--on-cobalt);padding:clamp(56px,10vh,120px) 0 clamp(48px,8vh,96px)}
   .op-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);align-items:end}
   .numeral{grid-column:1/7;font-size:clamp(7rem,24vw,22rem);line-height:.78;letter-spacing:-.06em;font-weight:400;margin-left:-.04em}
@@ -150,7 +153,7 @@
   .wc .plate{grid-column:3/5}  .wc .cap{grid-column:6/11}
   .wc .dims{display:none}
 
-  /* ── Planche hors-texte : une réalisation en double page, en tête de son chapitre ── */
+  /* ── Planche hors-texte : une réalisation en double page, dans la première partie ── */
   .ht{padding-bottom:clamp(48px,7vh,88px);border-bottom:1px solid var(--ink)}
   .ht .plate{grid-column:1/7}
   .ht .cap{grid-column:8/-1}
@@ -171,7 +174,15 @@
   .wt .role{margin-top:4px;font-size:.9375rem}
   .wt .desc{margin-top:12px;font-size:.9375rem}
   .wt .go{margin-top:12px;font-size:.9375rem}
-  .cgroup{padding:22px 0 8px;color:var(--ink-2);font-size:.9375rem;border-bottom:1px solid var(--rule)}
+  /* une catégorie : une tête sur papier, le cobalt reste aux deux parties */
+  .cat{padding-top:clamp(56px,9vh,104px)}
+  #ch-claude{scroll-margin-top:-15px} /* colle au titre courant, sans bande cobalt */
+  .cat-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:baseline}
+  .cat-head h3,html body.lang-zh .cat-head h3{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+  body.lang-zh .cat-head h3{word-break:keep-all}
+  .cat-count{color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .cat-intro{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--ink);color:var(--ink-2)}
+  .cat .works{padding-top:clamp(36px,5vh,56px)}
 
   /* le traceur : la tête passe une fois de gauche à droite quand la planche entre à l'écran */
   .dwg.pending .ic{clip-path:inset(0 100% 0 0) view-box}
@@ -310,15 +321,15 @@
 </head>
 <body class="lang-en">
 <!-- THESIS: the hub is one author's monograph — a title page, a contents list, an index of
-     works, seven themed chapters, every project a numbered plate (a few as full-page plates); it refuses the dev-portfolio grid,
+     works, two parts (applications as full-page plates, tools by category), every project a numbered plate; it refuses the dev-portfolio grid,
      the costume of the old case and the decoration of the teletext round.
      OWN-WORLD: cool light-grey paper, ink, one cobalt; Schibsted Grotesk only; a 12-column
      grid with generous margins; each work drawn as its own pictogram on a construction-grid
-     plate with crop marks; full-bleed cobalt chapter openers with a large roman numeral.
+     plate with crop marks; full-bleed cobalt part openers with a large roman numeral.
      STORY: the visitor reads the author's name and thesis, finds a work in the contents or
      the index, reads its plate and caption, opens its project page; peers read the rigour.
      FIRST VIEWPORT: a full-screen night title page — running head in night; lede left and the
-     countable fact (56 works, 7 major apps) right; a blueprint plotted in the background;
+     countable fact (56 works: 6 applications, 50 tools) right; a blueprint plotted in the background;
      kicker, author name at display scale, "Works" under a slow light sweep; thesis left and the
      "Open the contents" button right. The light book resumes at the contents.
      FORM: architect's monograph — pinned by Vincent on 2026-10-12 after the teletext build,
@@ -383,7 +394,7 @@
              HomebrewConfig (TUI Rust), Toolkit (plugins) et MailClassification (.NET) exclus.
              À CHAQUE AJOUT DE PROJET : vérifier le total (h-fact), le chapitre, l'index, la meta description
              et og:description. -->
-        <p class="h-fact"><span class="fig num">56</span><span class="fig-l"><span class="en">works, 7 of them<br>major apps</span><span class="fr">réalisations, dont 7 apps<br>majeures</span><span class="zh">件作品，其中 7 款<br>為主要應用程式</span></span></p>
+        <p class="h-fact"><span class="fig num">56</span><span class="fig-l"><span class="en">works: 6 applications<br>and 50 tools</span><span class="fr">réalisations : 6 applications<br>et 50 outils</span><span class="zh">件作品：6 款應用程式<br>與 50 件工具</span></span></p>
       </div>
       <div class="h-main">
         <p class="kicker"><span class="en">Native <span class="br">macOS</span> apps · Swift · no telemetry</span><span class="fr">Apps <span class="br">macOS</span> natives · Swift · zéro télémétrie</span><span class="zh">原生 <span class="br">macOS</span> 應用程式 · Swift · 零遙測</span></p>
@@ -404,24 +415,25 @@
           <li><a href="#w08"><span class="fn">Localia</span><span class="fd"><span class="en">Local AI for Claude Code</span><span class="fr">IA locale pour Claude Code</span><span class="zh">Claude Code 的本機 AI</span></span></a></li>
           <li><a href="#w17"><span class="fn">Do It<wbr> Remotely</span><span class="fd"><span class="en">Screens &amp; SSH</span><span class="fr">Écrans &amp; SSH</span><span class="zh">遠端畫面與 SSH</span></span></a></li>
           <li><a href="#w14"><span class="fn">Markdown<wbr>Viewer</span><span class="fd"><span class="en">Markdown</span><span class="fr">Markdown</span><span class="zh">Markdown 檢視</span></span></a></li>
-          <li><a href="#w01"><span class="fn">Cockpit for Claude</span><span class="fd"><span class="en">Usage &amp; skills</span><span class="fr">Usage &amp; skills</span><span class="zh">用量與技能</span></span></a></li>
           <li><a href="#w33"><span class="fn">Az<wbr>Pim</span><span class="fd"><span class="en">Microsoft PIM roles</span><span class="fr">Rôles Microsoft PIM</span><span class="zh">Microsoft PIM 角色</span></span></a></li>
           <li><a href="#w30"><span class="fn">The<wbr>News</span><span class="fd">macOS · iOS</span></a></li>
           <li><a href="#w25"><span class="fn">Zendure<wbr>Monitor</span><span class="fd"><span class="en">Solar monitor</span><span class="fr">Suivi solaire</span><span class="zh">太陽能監控</span></span></a></li>
         </ul>
-        <p class="colophon-line"><span class="en">Seven major apps and a workshop of tools. Native macOS apps in Swift, no telemetry, most of it open source under MIT.</span><span class="fr">Sept apps majeures et un atelier d'outils. Des apps macOS natives en Swift, zéro télémétrie, l'essentiel en open source sous licence MIT.</span><span class="zh">七款主要應用程式與一整間工具工坊。以 Swift 撰寫的原生 macOS 應用程式，零遙測，多數以 MIT 授權開源。</span></p>
+        <p class="colophon-line"><span class="en">Six applications and a workshop of tools. Native macOS apps in Swift, no telemetry, most of it open source under MIT.</span><span class="fr">Six applications et un atelier d'outils. Des apps macOS natives en Swift, zéro télémétrie, l'essentiel en open source sous licence MIT.</span><span class="zh">六款應用程式與一整間工具工坊。以 Swift 撰寫的原生 macOS 應用程式，零遙測，多數以 MIT 授權開源。</span></p>
       </div>
       <nav class="t-right" aria-labelledby="h-contents">
         <p class="lbl" id="h-contents"><span class="en">Contents</span><span class="fr">Sommaire</span><span class="zh">目錄</span></p>
         <ul class="contents">
-          <li><a href="#ch-major"><span class="cn">I</span><span class="ct"><span class="en">Major works</span><span class="fr">Réalisations majeures</span><span class="zh">主要作品</span></span><span class="cr">7</span></a></li>
-          <li class="cgroup"><span class="en">Tools, by category</span><span class="fr">Outils, par catégorie</span><span class="zh">工具，依類別</span></li>
-          <li><a href="#ch-claude"><span class="cn">II</span><span class="ct"><span class="en">Claude Code &amp; agents</span><span class="fr">Claude Code &amp; agents</span><span class="zh">Claude Code 與代理</span></span><span class="cr">14</span></a></li>
-          <li><a href="#ch-mac"><span class="cn">III</span><span class="ct"><span class="en">The Mac, from the inside</span><span class="fr">Le Mac, de l'intérieur</span><span class="zh">Mac 的內部</span></span><span class="cr">5</span></a></li>
-          <li><a href="#ch-net"><span class="cn">IV</span><span class="ct"><span class="en">Network, servers &amp; devices</span><span class="fr">Réseau, serveurs &amp; appareils</span><span class="zh">網路、伺服器與裝置</span></span><span class="cr">12</span></a></li>
-          <li><a href="#ch-home"><span class="cn">V</span><span class="ct"><span class="en">Home &amp; energy</span><span class="fr">Maison &amp; énergie</span><span class="zh">住家與能源</span></span><span class="cr">6</span></a></li>
-          <li><a href="#ch-info"><span class="cn">VI</span><span class="ct"><span class="en">Information &amp; work</span><span class="fr">Information &amp; travail</span><span class="zh">資訊與工作</span></span><span class="cr">5</span></a></li>
-          <li><a href="#ch-games"><span class="cn">VII</span><span class="ct"><span class="en">Games &amp; leisure</span><span class="fr">Jeux &amp; loisirs</span><span class="zh">遊戲與休閒</span></span><span class="cr">7</span></a></li>
+          <li><a class="part" href="#ch-apps"><span class="cn">I</span><span class="ct"><span class="en">Applications</span><span class="fr">Applications</span><span class="zh">應用程式</span></span><span class="cr">6</span></a></li>
+          <li><a class="part" href="#ch-tools"><span class="cn">II</span><span class="ct"><span class="en">Tools</span><span class="fr">Outils</span><span class="zh">工具</span></span><span class="cr">50</span></a>
+          <ul>
+            <li><a href="#ch-claude"><span class="ct"><span class="en">Claude Code &amp; agents</span><span class="fr">Claude Code &amp; agents</span><span class="zh">Claude Code 與代理</span></span><span class="cr">15</span></a></li>
+            <li><a href="#ch-mac"><span class="ct"><span class="en">The Mac, from the inside</span><span class="fr">Le Mac, de l'intérieur</span><span class="zh">Mac 的內部</span></span><span class="cr">5</span></a></li>
+            <li><a href="#ch-net"><span class="ct"><span class="en">Network, servers &amp; devices</span><span class="fr">Réseau, serveurs &amp; appareils</span><span class="zh">網路、伺服器與裝置</span></span><span class="cr">12</span></a></li>
+            <li><a href="#ch-home"><span class="ct"><span class="en">Home &amp; energy</span><span class="fr">Maison &amp; énergie</span><span class="zh">住家與能源</span></span><span class="cr">6</span></a></li>
+            <li><a href="#ch-info"><span class="ct"><span class="en">Information &amp; work</span><span class="fr">Information &amp; travail</span><span class="zh">資訊與工作</span></span><span class="cr">5</span></a></li>
+            <li><a href="#ch-games"><span class="ct"><span class="en">Games &amp; leisure</span><span class="fr">Jeux &amp; loisirs</span><span class="zh">遊戲與休閒</span></span><span class="cr">7</span></a></li>
+          </ul></li>
         </ul>
         <a class="to-index" href="#index"><span class="en">Index of all 56 works</span><span class="fr">Index des 56 réalisations</span><span class="zh">全部 56 件作品索引</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </nav>
@@ -492,14 +504,14 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-major" aria-labelledby="h-major" data-chapter="major">
+  <section class="chapter" id="ch-apps" aria-labelledby="h-apps" data-chapter="apps">
     <header class="opener">
       <div class="wrap op-grid">
         <p class="numeral" aria-hidden="true">I</p>
         <div class="op-text">
-          <h2 id="h-major"><span class="vh">I. </span><span class="en">Major works</span><span class="fr">Réalisations majeures</span><span class="zh">主要作品</span></h2>
-          <p class="op-count">7 <span class="en">works</span><span class="fr">réalisations</span><span class="zh">件作品</span></p>
-          <p class="op-intro"><span class="en">The works to open first: seven apps, each given a full page.</span><span class="fr">Celles à ouvrir en premier : sept apps, chacune en pleine page.</span><span class="zh">最值得先看的作品：七款應用程式，各佔一整頁。</span></p>
+          <h2 id="h-apps"><span class="vh">I. </span><span class="en">Applications</span><span class="fr">Applications</span><span class="zh">應用程式</span></h2>
+          <p class="op-count">6 <span class="en">applications</span><span class="fr">applications</span><span class="zh">款應用程式</span></p>
+          <p class="op-intro"><span class="en">The works to open first: six applications, each given a full page.</span><span class="fr">Celles à ouvrir en premier : six applications, chacune en pleine page.</span><span class="zh">最值得先看的作品：六款應用程式，各佔一整頁。</span></p>
         </div>
       </div>
     </header>
@@ -539,19 +551,6 @@
           <p class="ht-thesis"><span class="en">Double-click a .md, and read it the way GitHub renders it.</span><span class="fr">Double-cliquez un .md, et lisez-le comme GitHub l'affiche.</span><span class="zh">按兩下 .md 檔，就像在 GitHub 上一樣閱讀。</span></p>
           <p class="desc"><span class="en">macOS ships no real Markdown previewer: TextEdit shows raw text, and Electron apps take seconds to launch. MarkdownViewer is a true document app, with tables, highlighted code, <b>KaTeX</b> math and <b>Mermaid</b> diagrams, Quick Look from the Finder, and a preview that reloads as you edit elsewhere. A built-in editor when you need one.</span><span class="fr">macOS n'a pas de vrai lecteur Markdown : TextEdit montre le texte brut, et les apps Electron mettent des secondes à démarrer. MarkdownViewer est une vraie app de documents, avec tableaux, code coloré, formules <b>KaTeX</b> et diagrammes <b>Mermaid</b>, Quick Look depuis le Finder, et un aperçu qui se recharge pendant que vous éditez ailleurs. Un éditeur intégré quand il en faut un.</span><span class="zh">macOS 沒有真正的 Markdown 檢視器：TextEdit 只顯示原始文字，Electron 應用程式要數秒才能啟動。MarkdownViewer 是真正的文件型應用程式，支援表格、程式碼上色、<b>KaTeX</b> 數學式與 <b>Mermaid</b> 圖表，可在 Finder 使用快速查看，並在你於其他編輯器修改時即時重新載入。需要時也有內建編輯器。</span></p>
           <dl class="facts"><div><dt><span class="en">Requires</span><span class="fr">Configuration</span><span class="zh">需求</span></dt><dd><span class="en">macOS 13 or later</span><span class="fr">macOS 13 ou ultérieur</span><span class="zh">macOS 13 以上</span></dd></div><div><dt><span class="en">Distribution</span><span class="fr">Distribution</span><span class="zh">發行</span></dt><dd><span class="en">Signed &amp; notarized DMG, automatic updates</span><span class="fr">DMG signé et notarisé, mises à jour automatiques</span><span class="zh">已簽章與公證的 DMG，自動更新</span></dd></div><div><dt><span class="en">Privacy</span><span class="fr">Confidentialité</span><span class="zh">隱私</span></dt><dd><span class="en">Works offline; remote images blocked until you allow them</span><span class="fr">Fonctionne hors ligne ; images distantes bloquées jusqu'à votre accord</span><span class="zh">可離線運作；遠端圖片需經你允許才會載入</span></dd></div><div><dt><span class="en">Licence</span><span class="fr">Licence</span><span class="zh">授權</span></dt><dd><span class="en">Free &amp; open source (MIT)</span><span class="fr">Gratuit et open source (MIT)</span><span class="zh">免費開源（MIT）</span></dd></div></dl>
-          <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
-        </div>
-      </a>
-    </article>
-    <article class="work ht" id="w01">
-      <a class="wl" href="https://smartcolibri.github.io/ClaudeCockpit/" target="_blank" rel="noopener">
-        <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><circle cx="8" cy="12" r="3"/><path d="M8 12l2-2"/><path d="M14 10h5M14 13h5M14 16h3"/></g></svg><figcaption>Fig. 1 · <span class="en">full-page plate</span><span class="fr">planche hors-texte</span><span class="zh">整頁圖版</span></figcaption></figure>
-        <div class="cap">
-          <h3 class="wn"><span class="wno">01</span>Cockpit for Claude</h3>
-          <p class="role"><span class="en">Usage &amp; skills</span><span class="fr">Usage &amp; skills</span><span class="zh">用量與技能</span></p>
-          <p class="ht-thesis"><span class="en">Every session. Every cost. One cockpit.</span><span class="fr">Chaque session. Chaque coût. Un seul cockpit.</span><span class="zh">每一次工作階段。每一筆成本。一個座艙。</span></p>
-          <p class="desc"><span class="en">Today's estimated cost in the menu bar, with its 14-day trend and the month's projection; exact token counts read from your own transcripts, sliced by model, project, agent and skill; full-text search across every session; RTK savings; and your skills, agents and commands across Library, Global and Project.</span><span class="fr">Le coût estimé du jour en barre de menus, avec sa tendance sur 14 jours et la projection du mois ; le nombre exact de jetons lu dans vos propres transcripts, réparti par modèle, projet, agent et skill ; la recherche plein texte dans toutes les sessions ; les économies RTK ; et vos skills, agents et commandes sur les niveaux Bibliothèque, Global et Projet.</span><span class="zh">選單列顯示今日估算成本，附 14 天趨勢與本月推算；從你自己的記錄讀出精確 token 數，依模型、專案、代理與技能切分；所有工作階段全文搜尋；RTK 節省；以及函式庫、全域與專案三層的 skills、agents 與指令。</span></p>
-          <dl class="facts"><div><dt><span class="en">Distribution</span><span class="fr">Distribution</span><span class="zh">發行</span></dt><dd><span class="en">Free on the Mac App Store</span><span class="fr">Gratuit sur le Mac App Store</span><span class="zh">Mac App Store 免費下載</span></dd></div><div><dt><span class="en">Requires</span><span class="fr">Configuration</span><span class="zh">需求</span></dt><dd><span class="en">macOS 14 or later · Apple silicon and Intel</span><span class="fr">macOS 14 ou ultérieur · Apple silicon et Intel</span><span class="zh">macOS 14 以上 · Apple silicon 與 Intel</span></dd></div><div><dt><span class="en">Network</span><span class="fr">Réseau</span><span class="zh">網路</span></dt><dd><span class="en">None: the app has no network access</span><span class="fr">Aucun : l'app n'a pas accès au réseau</span><span class="zh">無：應用程式完全沒有網路存取權限</span></dd></div><div><dt><span class="en">Brings together</span><span class="fr">Réunit</span><span class="zh">整合</span></dt><dd>ClaudeCodeUsage · RTKInfos · SkillManager</dd></div></dl>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
         </div>
       </a>
@@ -598,23 +597,41 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-claude" aria-labelledby="h-claude" data-chapter="claude">
+  <section class="chapter" id="ch-tools" aria-labelledby="h-tools" data-chapter="tools">
     <header class="opener">
       <div class="wrap op-grid">
         <p class="numeral" aria-hidden="true">II</p>
         <div class="op-text">
-          <h2 id="h-claude"><span class="vh">II. </span><span class="en">Claude Code &amp; agents</span><span class="fr">Claude Code &amp; agents</span><span class="zh">Claude Code 與代理</span></h2>
-          <p class="op-count">14 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
-          <p class="op-intro"><span class="en">Tools that read back what Claude Code spends, extend it, or put agents to work.</span><span class="fr">Des outils qui donnent à lire ce que Claude Code dépense, l'étendent, ou mettent des agents au travail.</span><span class="zh">讀回 Claude Code 的花費、擴充它，或讓代理為你工作的工具。</span></p>
+          <h2 id="h-tools"><span class="vh">II. </span><span class="en">Tools</span><span class="fr">Outils</span><span class="zh">工具</span></h2>
+          <p class="op-count">50 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+          <p class="op-intro"><span class="en">The workshop: smaller works, each built for one job, in six categories.</span><span class="fr">L'atelier : des réalisations plus petites, chacune faite pour une tâche, en six catégories.</span><span class="zh">工坊：較小的作品，各為一件事而做，分為六類。</span></p>
         </div>
       </div>
     </header>
+
+  <section class="cat" id="ch-claude" aria-labelledby="h-claude" data-chapter="claude">
+    <header class="wrap cat-head">
+      <h3 id="h-claude"><span class="en">Claude Code &amp; agents</span><span class="fr">Claude Code &amp; agents</span><span class="zh">Claude Code 與代理</span></h3>
+      <p class="cat-count">15 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+      <p class="cat-intro"><span class="en">Tools that read back what Claude Code spends, extend it, or put agents to work.</span><span class="fr">Des outils qui donnent à lire ce que Claude Code dépense, l'étendent, ou mettent des agents au travail.</span><span class="zh">讀回 Claude Code 的花費、擴充它，或讓代理為你工作的工具。</span></p>
+    </header>
     <div class="wrap works tools">
+    <article class="work wt" id="w01">
+      <a class="wl" href="https://smartcolibri.github.io/ClaudeCockpit/" target="_blank" rel="noopener">
+        <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><circle cx="8" cy="12" r="3"/><path d="M8 12l2-2"/><path d="M14 10h5M14 13h5M14 16h3"/></g></svg><figcaption>Fig. 1</figcaption></figure>
+        <div class="cap">
+          <h4 class="wn"><span class="wno">01</span>Cockpit for Claude</h4>
+          <p class="role"><span class="en">Usage &amp; skills</span><span class="fr">Usage &amp; skills</span><span class="zh">用量與技能</span></p>
+          <p class="desc"><span class="en">Today's estimated cost in the menu bar, tokens by model, project, agent and skill, search across every session, and your skills in one place. Free on the Mac App Store, no network access.</span><span class="fr">Le coût estimé du jour en barre de menus, les tokens par modèle, projet, agent et skill, la recherche dans toutes les sessions, et vos skills réunis. Gratuit sur le Mac App Store, sans accès au réseau.</span><span class="zh">選單列顯示今日估算成本，token 依模型、專案、代理與技能切分，可搜尋所有工作階段，並集中管理你的 skills。Mac App Store 免費下載，無網路存取。</span></p>
+          <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
+        </div>
+      </a>
+    </article>
     <article class="work wt" id="w02">
       <a class="wl" href="https://vincentlauriat.github.io/ClaudeCodeUsage/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 20V12M9.3 20V6M14.7 20v-5M20 20V9"/></g></svg><figcaption>Fig. 2</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">02</span>Claude<wbr>Code<wbr>Usage</h3>
+          <h4 class="wn"><span class="wno">02</span>Claude<wbr>Code<wbr>Usage</h4>
           <p class="role"><span class="en">Usage dashboard</span><span class="fr">Tableau d'usage</span><span class="zh">用量儀表板</span></p>
           <p class="desc"><span class="en">Sessions, tokens, cache and cost with editable rates — filtered by project, broken down by agent and skill.</span><span class="fr">Sessions, tokens, cache et coût à tarifs éditables — filtrés par projet, répartis par agent et skill.</span><span class="zh">工作階段、token、快取與成本，費率可編輯——依專案篩選，按 agent 與 skill 拆解。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -625,7 +642,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/ClaudeSessionView/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g></svg><figcaption>Fig. 3</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">03</span>Claude<wbr>Session<wbr>View</h3>
+          <h4 class="wn"><span class="wno">03</span>Claude<wbr>Session<wbr>View</h4>
           <p class="role"><span class="en">Account usage · build from source</span><span class="fr">Usage du compte · à compiler</span><span class="zh">帳戶用量 · 需自行建置</span></p>
           <p class="desc"><span class="en">Your real Anthropic account usage in the menu bar — 5-hour and 7-day windows with exact reset countdowns, straight from the official API.</span><span class="fr">Votre usage réel de compte Anthropic en menu bar — fenêtres 5 h et 7 jours avec compte à rebours exact, via l'API officielle.</span><span class="zh">選單列即時顯示你真實的 Anthropic 帳戶用量——5 小時與 7 天視窗，附精確重置倒數，直接來自官方 API。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -636,7 +653,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/ClaudeMenu/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4.5-5.5"/><path d="M3 20h18"/></g></svg><figcaption>Fig. 4</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">04</span>Claude<wbr>Menu</h3>
+          <h4 class="wn"><span class="wno">04</span>Claude<wbr>Menu</h4>
           <p class="role"><span class="en">Usage pace</span><span class="fr">Rythme d'usage</span><span class="zh">用量節奏</span></p>
           <p class="desc"><span class="en">The same Anthropic gauge, plus the pace that gets you to the reset — and the exact tokens spent, counted off your Claude Code transcripts.</span><span class="fr">La même jauge Anthropic, plus le rythme qui tient jusqu'à la réinitialisation — et les tokens réellement dépensés, comptés sur vos transcripts Claude Code.</span><span class="zh">同一份 Anthropic 計量，再加上能撐到重置的節奏——以及從 Claude Code 記錄中精確算出的實際 token 花費。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -647,7 +664,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/ClaudeView" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="12" cy="12" r="1.500"/><path d="M8.800 8.800a4.500 4.500 0 0 0 0 6.400M15.200 8.800a4.500 4.500 0 0 1 0 6.400M5.800 5.800a8.800 8.800 0 0 0 0 12.400M18.200 5.800a8.800 8.800 0 0 1 0 12.400"/></g></svg><figcaption>Fig. 47</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">47</span>Claude<wbr>View</h3>
+          <h4 class="wn"><span class="wno">47</span>Claude<wbr>View</h4>
           <p class="role"><span class="en">Session browser</span><span class="fr">Navigateur de sessions</span><span class="zh">工作階段瀏覽器</span></p>
           <p class="desc"><span class="en">Browse, search and analyze your Claude Code sessions: full transcripts, full-text search, costs, customizable dashboards and a live view.</span><span class="fr">Parcourir, chercher et analyser vos sessions Claude Code : transcripts complets, recherche plein texte, coûts, tableaux de bord modulables et vue en direct.</span><span class="zh">瀏覽、搜尋並分析你的 Claude Code 工作階段：完整記錄、全文搜尋、成本、可自訂儀表板與即時檢視。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -658,7 +675,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/RTKInfos/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 15.5 7 9l3.5 4L14 6.5 17 11l4-6.5"/><path d="M3 20h18"/></g></svg><figcaption>Fig. 5</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">05</span>RTKInfos</h3>
+          <h4 class="wn"><span class="wno">05</span>RTKInfos</h4>
           <p class="role"><span class="en">Token savings</span><span class="fr">Économies de tokens</span><span class="zh">token 節省</span></p>
           <p class="desc"><span class="en">Visualize token savings from RTK — daily KPIs, 7-day chart, live history.</span><span class="fr">Visualise les économies de tokens de RTK — KPIs, graphique 7 jours, historique.</span><span class="zh">視覺化 RTK 節省的 token——每日 KPI、7 天圖表、即時歷史。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -669,7 +686,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/toolkit/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></g></svg><figcaption>Fig. 6</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">06</span>Toolkit</h3>
+          <h4 class="wn"><span class="wno">06</span>Toolkit</h4>
           <p class="role"><span class="en">Claude Code plugins</span><span class="fr">Plugins Claude Code</span><span class="zh">CC 外掛</span></p>
           <p class="desc"><span class="en">A Claude Code plugin marketplace (<b>/audit-report</b>).</span><span class="fr">Un marketplace de plugins Claude Code (<b>/audit-report</b>).</span><span class="zh">Claude Code 外掛市集（<b>/audit-report</b>）。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -680,7 +697,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/marcel/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 7l5 5-5 5"/><path d="M12 18h8"/></g></svg><figcaption>Fig. 44</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">44</span>Marcel</h3>
+          <h4 class="wn"><span class="wno">44</span>Marcel</h4>
           <p class="role"><span class="en">App framing · Claude Code plugin</span><span class="fr">Cadrage d'app · plugin Claude Code</span><span class="zh">應用程式規劃 · Claude Code 外掛</span></p>
           <p class="desc"><span class="en">Frame an app before you code it: Marcel interviews you about the idea, writes the specs, and shows the whole run live in your browser.</span><span class="fr">Cadrer une app avant de la coder : Marcel vous interroge sur l'idée, rédige les specs et montre tout le déroulé en direct dans le navigateur.</span><span class="zh">先規劃，再寫程式：Marcel 就你的構想進行訪談、撰寫規格，並在瀏覽器中即時呈現整個過程。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -691,7 +708,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/ModsTools" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3.5" y="4.500" width="17" height="15"/><path d="M3.500 8.500h17M14.500 8.500v11"/><path d="M6.500 12l2 2-2 2"/></g></svg><figcaption>Fig. 46</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">46</span>Mods<wbr>Tools</h3>
+          <h4 class="wn"><span class="wno">46</span>Mods<wbr>Tools</h4>
           <p class="role"><span class="en">Claude Code mods</span><span class="fr">Mods Claude Code</span><span class="zh">Claude Code 模組</span></p>
           <p class="desc"><span class="en">A collection of small Claude Code mods: guards that refuse or ask before risky actions, panes, status-line entries, toasts and slash commands.</span><span class="fr">Une collection de petits mods Claude Code : garde-fous qui refusent ou demandent avant une action risquée, panneaux, entrées de barre d'état, notifications et commandes.</span><span class="zh">一系列 Claude Code 小型模組：在高風險操作前拒絕或詢問的防護、面板、狀態列項目、通知與斜線指令。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -702,7 +719,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/BmadBrowser/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></g></svg><figcaption>Fig. 7</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">07</span>Bmad<wbr>Browser</h3>
+          <h4 class="wn"><span class="wno">07</span>Bmad<wbr>Browser</h4>
           <p class="role"><span class="en">BMad artifacts</span><span class="fr">Artefacts BMad</span><span class="zh">BMad 產出物</span></p>
           <p class="desc"><span class="en">Native browser and editor for BMad method markdown artifacts — multi-project workspace, three-column UI.</span><span class="fr">Navigateur et éditeur natif pour les artefacts markdown BMad — workspace multi-projets, UI trois colonnes.</span><span class="zh">BMad 方法 markdown 產出物的原生瀏覽與編輯工具——多專案工作區、三欄式介面。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -713,7 +730,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/tether/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M9.5 9l2.5 2.5-2.5 2.5"/><path d="M13 15h2"/></g></svg><figcaption>Fig. 41</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">41</span>Tether</h3>
+          <h4 class="wn"><span class="wno">41</span>Tether</h4>
           <p class="role"><span class="en">Coding agents from your phone · in development</span><span class="fr">Agents de code depuis le téléphone · en développement</span><span class="zh">從手機掌握程式代理 · 開發中</span></p>
           <p class="desc"><span class="en">Claude Code sessions kept alive on the Mac without tmux, resumed losslessly on <b>iPhone, iPad and Mac</b>, a multi-agent cockpit and approvals from the phone — over LAN or Tailscale, mutual TLS, no server in between. Open source, build from source.</span><span class="fr">Des sessions Claude Code gardées vivantes sur le Mac sans tmux, reprises sans perte sur <b>iPhone, iPad et Mac</b>, un cockpit multi-agents et les autorisations depuis le téléphone — en réseau local ou Tailscale, TLS mutuel, sans serveur intermédiaire. Open source, à compiler.</span><span class="zh">在 Mac 上不靠 tmux 保持 Claude Code 工作階段持續運作，在 <b>iPhone、iPad 與 Mac</b> 上無損接續，提供多代理駕駛艙，並可從手機核准——透過區域網路或 Tailscale、雙向 TLS，中間沒有伺服器。開放原始碼，需自行建置。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -724,7 +741,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/vibe-factory/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 20.5h18"/><path d="M4 20.5v-8l4-3v3l4-3v3l3-2.2V7h2.5v13.500"/><path d="M7 16h1.500M11 16h1.500M15 16h1"/><path d="M15 4c1-.9 2 .9 3 0s2 .9 3 0"/></g></svg><figcaption>Fig. 45</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">45</span>Vibe Factory</h3>
+          <h4 class="wn"><span class="wno">45</span>Vibe Factory</h4>
           <p class="role"><span class="en">Multi-agent framework · Rust</span><span class="fr">Framework multi-agent · Rust</span><span class="zh">多代理框架 · Rust</span></p>
           <p class="desc"><span class="en">An open framework for autonomous multi-agent software development. You describe a task; agents assess, specify, plan, build in an isolated git worktree and review, then hand you a branch ready to merge.</span><span class="fr">Un framework ouvert de développement logiciel autonome multi-agent. Vous décrivez une tâche ; les agents évaluent, spécifient, planifient, codent dans un worktree git isolé et relisent, puis vous remettent une branche prête à fusionner.</span><span class="zh">開放的自主多代理軟體開發框架。你描述任務，代理負責評估、撰寫規格、規劃、在隔離的 git worktree 中實作並審查，最後交付可合併的分支。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -735,7 +752,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/AuditViewer/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/><path d="M8 12v-2M10.8 12V8.4M13.5 12v-3"/></g></svg><figcaption>Fig. 11</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">11</span>Audit<wbr>Viewer</h3>
+          <h4 class="wn"><span class="wno">11</span>Audit<wbr>Viewer</h4>
           <p class="role"><span class="en">Research</span><span class="fr">Recherche</span><span class="zh">研究</span></p>
           <p class="desc"><span class="en">Turn any company, product or market into a complete, sourced strategic dossier.</span><span class="fr">Transforme une entreprise, un produit ou un marché en dossier stratégique sourcé.</span><span class="zh">把任何公司、產品或市場，變成一份完整且有出處的策略檔案。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -746,7 +763,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/StartAlice/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 17.5 8 11l4 3.5L21 5"/><path d="M15 5h6v6"/></g></svg><figcaption>Fig. 9</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">09</span>Start<wbr>Alice</h3>
+          <h4 class="wn"><span class="wno">09</span>Start<wbr>Alice</h4>
           <p class="role"><span class="en">One-click AI trading agent launcher</span><span class="fr">Lanceur one-click de l'agent de trading IA</span><span class="zh">AI 交易代理一鍵啟動器</span></p>
           <p class="desc"><span class="en">The one-click macOS app that installs, updates and launches <b>OpenAlice</b>, the open-source AI trading agent.</span><span class="fr">L'app macOS en un clic qui installe, met à jour et lance <b>OpenAlice</b>, l'agent de trading IA open-source.</span><span class="zh">一鍵安裝、更新並啟動開源 AI 交易代理 <b>OpenAlice</b> 的 macOS 應用程式。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -757,7 +774,7 @@
       <a class="wl" href="https://openalice.ai" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M8 6.5 2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5"/><path d="M12 8.5v7M8.5 12h7"/></g></svg><figcaption>Fig. 10</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">10</span>Open<wbr>Alice</h3>
+          <h4 class="wn"><span class="wno">10</span>Open<wbr>Alice</h4>
           <p class="role"><span class="en">Open source</span><span class="fr">Open source</span><span class="zh">開源</span></p>
           <p class="desc"><span class="en">An open-source AI trading agent — the engine that <b>StartAlice</b> installs and launches.</span><span class="fr">Un agent de trading IA open-source — le moteur que <b>StartAlice</b> installe et lance.</span><span class="zh">開源 AI 交易代理——<b>StartAlice</b> 負責安裝與啟動的引擎。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -767,23 +784,18 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-mac" aria-labelledby="h-mac" data-chapter="mac">
-    <header class="opener">
-      <div class="wrap op-grid">
-        <p class="numeral" aria-hidden="true">III</p>
-        <div class="op-text">
-          <h2 id="h-mac"><span class="vh">III. </span><span class="en">The Mac, from the inside</span><span class="fr">Le Mac, de l'intérieur</span><span class="zh">Mac 的內部</span></h2>
-          <p class="op-count">5 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
-          <p class="op-intro"><span class="en">Sensors, windows, files and packages: what the system keeps to itself, made readable.</span><span class="fr">Capteurs, fenêtres, fichiers et paquets : ce que le système garde pour lui, rendu lisible.</span><span class="zh">感測器、視窗、檔案與套件：系統藏起來的，變得可讀。</span></p>
-        </div>
-      </div>
+  <section class="cat" id="ch-mac" aria-labelledby="h-mac" data-chapter="mac">
+    <header class="wrap cat-head">
+      <h3 id="h-mac"><span class="en">The Mac, from the inside</span><span class="fr">Le Mac, de l'intérieur</span><span class="zh">Mac 的內部</span></h3>
+      <p class="cat-count">5 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+      <p class="cat-intro"><span class="en">Sensors, windows, files and packages: what the system keeps to itself, made readable.</span><span class="fr">Capteurs, fenêtres, fichiers et paquets : ce que le système garde pour lui, rendu lisible.</span><span class="zh">感測器、視窗、檔案與套件：系統藏起來的，變得可讀。</span></p>
     </header>
     <div class="wrap works tools">
     <article class="work wt" id="w12">
       <a class="wl" href="https://smartcolibri.github.io/MacInside/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4.2 17a9 9 0 1 1 15.6 0"/><path d="m12 13 4-3.4"/><circle cx="12" cy="17" r="1.4"/></g></svg><figcaption>Fig. 12</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">12</span>Mac<wbr>Inside</h3>
+          <h4 class="wn"><span class="wno">12</span>Mac<wbr>Inside</h4>
           <p class="role"><span class="en">System sensors</span><span class="fr">Capteurs système</span><span class="zh">系統感測器</span></p>
           <p class="desc"><span class="en">CPU load, real SMC temperatures, fan RPM, GPU, battery and network — one native dashboard, from the Dock to the menu bar.</span><span class="fr">Charge CPU, températures SMC réelles, RPM des ventilateurs, GPU, batterie et réseau — un tableau de bord natif, du Dock à la barre de menus.</span><span class="zh">CPU 負載、真實 SMC 溫度、風扇轉速、GPU、電池與網路——一個原生儀表板，從 Dock 到選單列。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -794,7 +806,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/AppsSwitch/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3" y="6" width="13" height="10" rx="1.6"/><path d="M8 19h11a2 2 0 0 0 2-2V9"/></g></svg><figcaption>Fig. 13</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">13</span>Apps<wbr>Switch</h3>
+          <h4 class="wn"><span class="wno">13</span>Apps<wbr>Switch</h4>
           <p class="role"><span class="en">Window switcher</span><span class="fr">Sélecteur de fenêtres</span><span class="zh">視窗切換器</span></p>
           <p class="desc"><span class="en">Alt-Tab style switching for macOS — cycles through every open window, not just apps, with live thumbnails.</span><span class="fr">Alt-Tab façon Windows pour macOS — cycle entre toutes les fenêtres ouvertes, pas seulement les apps, avec miniatures live.</span><span class="zh">macOS 上的 Alt-Tab 式切換——在每一個開啟的視窗之間循環，而不只是應用程式，並附即時縮圖。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -805,7 +817,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/homebrewconfig/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></g></svg><figcaption>Fig. 15</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">15</span>Homebrew<wbr>Config</h3>
+          <h4 class="wn"><span class="wno">15</span>Homebrew<wbr>Config</h4>
           <p class="role"><span class="en">Homebrew TUI</span><span class="fr">TUI Homebrew</span><span class="zh">Brew 終端介面</span></p>
           <p class="desc"><span class="en">A Rust terminal UI for Homebrew's 20+ environment variables.</span><span class="fr">Un TUI Rust pour les 20+ variables d'environnement de Homebrew.</span><span class="zh">管理 Homebrew 20+ 環境變數的 Rust 終端介面。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -816,7 +828,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/MoveApps/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 8h13M13 4l4 4-4 4"/><path d="M21 16H8M11 12l-4 4 4 4"/></g></svg><figcaption>Fig. 16</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">16</span>Move<wbr>Apps</h3>
+          <h4 class="wn"><span class="wno">16</span>Move<wbr>Apps</h4>
           <p class="role"><span class="en">Project mover</span><span class="fr">Déménageur de projets</span><span class="zh">專案搬移</span></p>
           <p class="desc"><span class="en">Moves whole dev projects between an iCloud archive and a local active root without breaking git, venvs or Xcode — with a multi-Mac checkout lock.</span><span class="fr">Déplace des projets de dev entiers entre archive iCloud et racine active locale sans casser git, venvs ni Xcode — avec verrou de prise multi-Mac.</span><span class="zh">在 iCloud 封存區與本機工作區之間搬移整個開發專案，不破壞 git、venv 或 Xcode——附多 Mac 取出鎖。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -827,7 +839,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/DotSync" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="12" cy="12" r="2"/><path d="M4.500 13a7.500 7.500 0 0 1 12.800-6.300M19.500 11a7.500 7.500 0 0 1-12.800 6.300"/><path d="M17.800 3v4h-4M6.200 21v-4h4"/></g></svg><figcaption>Fig. 48</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">48</span>Dot<wbr>Sync</h3>
+          <h4 class="wn"><span class="wno">48</span>Dot<wbr>Sync</h4>
           <p class="role"><span class="en">Dotfiles sync</span><span class="fr">Synchro des dotfiles</span><span class="zh">Dotfiles 同步</span></p>
           <p class="desc"><span class="en">Watches the sync of my <b>~/.dotfiles</b> between Macs from the menu bar: last result, pending changes, conflicts, one button to sync.</span><span class="fr">Surveille depuis la barre de menus la synchronisation de mes <b>~/.dotfiles</b> entre Macs : dernier résultat, changements en attente, conflits, un bouton pour synchroniser.</span><span class="zh">從選單列監看我的 <b>~/.dotfiles</b> 在多台 Mac 之間的同步：上次結果、待處理變更、衝突，一鍵同步。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -837,23 +849,18 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-net" aria-labelledby="h-net" data-chapter="net">
-    <header class="opener">
-      <div class="wrap op-grid">
-        <p class="numeral" aria-hidden="true">IV</p>
-        <div class="op-text">
-          <h2 id="h-net"><span class="vh">IV. </span><span class="en">Network, servers &amp; devices</span><span class="fr">Réseau, serveurs &amp; appareils</span><span class="zh">網路、伺服器與裝置</span></h2>
-          <p class="op-count">12 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
-          <p class="op-intro"><span class="en">The Wi-Fi, the dish on the roof, the servers at home and in the cloud — and the devices you carry.</span><span class="fr">Le Wi-Fi, l'antenne sur le toit, les serveurs à la maison et dans le cloud — et les appareils qu'on porte.</span><span class="zh">Wi-Fi、屋頂上的天線、家中與雲端的伺服器——以及隨身的裝置。</span></p>
-        </div>
-      </div>
+  <section class="cat" id="ch-net" aria-labelledby="h-net" data-chapter="net">
+    <header class="wrap cat-head">
+      <h3 id="h-net"><span class="en">Network, servers &amp; devices</span><span class="fr">Réseau, serveurs &amp; appareils</span><span class="zh">網路、伺服器與裝置</span></h3>
+      <p class="cat-count">12 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+      <p class="cat-intro"><span class="en">The Wi-Fi, the dish on the roof, the servers at home and in the cloud — and the devices you carry.</span><span class="fr">Le Wi-Fi, l'antenne sur le toit, les serveurs à la maison et dans le cloud — et les appareils qu'on porte.</span><span class="zh">Wi-Fi、屋頂上的天線、家中與雲端的伺服器——以及隨身的裝置。</span></p>
     </header>
     <div class="wrap works tools">
     <article class="work wt" id="w18">
       <a class="wl" href="https://vincentlauriat.github.io/WifiManager/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M2.5 9a15 15 0 0 1 19 0"/><path d="M5.8 12.5a10 10 0 0 1 12.4 0"/><path d="M9 15.9a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.1"/></g></svg><figcaption>Fig. 18</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">18</span>Wifi<wbr>Manager</h3>
+          <h4 class="wn"><span class="wno">18</span>Wifi<wbr>Manager</h4>
           <p class="role"><span class="en">Wi-Fi quality</span><span class="fr">Qualité Wi-Fi</span><span class="zh">Wi-Fi 品質</span></p>
           <p class="desc"><span class="en">Menu-bar app that scores your WiFi quality in real time and flags hotspots.</span><span class="fr">App menu bar qui note la qualité WiFi en temps réel et repère les hotspots.</span><span class="zh">選單列應用程式，即時為你的 WiFi 品質評分並標出熱點。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -864,7 +871,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/NetCheck/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M2 12h4l2.5-6 3.5 12 3-8 2 2h5"/></g></svg><figcaption>Fig. 19</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">19</span>Net<wbr>Check</h3>
+          <h4 class="wn"><span class="wno">19</span>Net<wbr>Check</h4>
           <p class="role"><span class="en">Network diag</span><span class="fr">Diag réseau</span><span class="zh">網路診斷</span></p>
           <p class="desc"><span class="en">Menu-bar network diagnostics — WiFi finder, speed test, traceroute and usage.</span><span class="fr">Diagnostic réseau en menu bar — WiFi finder, speed test, traceroute et usages.</span><span class="zh">選單列網路診斷——WiFi 搜尋、速度測試、traceroute 與用量。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -875,7 +882,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/NetDisco/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 8.5a14 14 0 0 1 18 0"/><path d="M2.5 15.5h4l2-4 3.5 8 2.5-6 1.5 2h5.5"/></g></svg><figcaption>Fig. 43</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">43</span>Net<wbr>Disco</h3>
+          <h4 class="wn"><span class="wno">43</span>Net<wbr>Disco</h4>
           <p class="role"><span class="en">Network diagnostics · Mac App Store</span><span class="fr">Diagnostic réseau · Mac App Store</span><span class="zh">網路診斷 · Mac App Store</span></p>
           <p class="desc"><span class="en">When a video call breaks up, measures for one minute, names the likely cause and suggests something to try. Dashboard, speed test, traceroute on a map, MTR, DNS, Wi-Fi finder, stability tests up to 6 hours. Free, sandboxed, no account; private source.</span><span class="fr">Quand une visio coupe, mesure pendant une minute, indique la cause probable et propose une action. Tableau de bord, test de débit, traceroute sur carte, MTR, DNS, chercheur de signal Wi-Fi, tests de stabilité jusqu'à 6 heures. Gratuit, en bac à sable, sans compte ; source privée.</span><span class="zh">視訊通話斷斷續續時，測量一分鐘，指出可能的原因並建議做法。儀表板、網速測試、地圖 traceroute、MTR、DNS、Wi-Fi 訊號搜尋、長達 6 小時的穩定性測試。免費、沙盒化、不需帳號；原始碼不公開。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -886,7 +893,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/StarlinkInfos/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></g></svg><figcaption>Fig. 20</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">20</span>Starlink<wbr>Infos</h3>
+          <h4 class="wn"><span class="wno">20</span>Starlink<wbr>Infos</h4>
           <p class="role"><span class="en">Dish telemetry</span><span class="fr">Télémétrie antenne</span><span class="zh">天線遙測</span></p>
           <p class="desc"><span class="en">Talks straight to your Starlink dish — live status, latency and throughput charts, obstruction map, reboot and stow.</span><span class="fr">Parle directement à votre antenne Starlink — statut en direct, graphes de latence et de débit, carte d'obstruction, redémarrage et repli.</span><span class="zh">直接與你的 Starlink 天線通訊——即時狀態、延遲與吞吐量圖表、遮蔽圖、重新啟動與收合。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -897,7 +904,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/homeport/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="12" cy="5" r="2"/><path d="M12 7v13.500M8.500 10h7"/><path d="M4 13c0 4.500 3.500 7.500 8 7.500s8-3 8-7.500M4 13l-1.500 2M4 13l2 1.500M20 13l1.500 2M20 13l-2 1.500"/></g></svg><figcaption>Fig. 49</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">49</span>Homeport</h3>
+          <h4 class="wn"><span class="wno">49</span>Homeport</h4>
           <p class="role"><span class="en">Home server dashboard</span><span class="fr">Tableau de bord de serveur</span><span class="zh">家用伺服器儀表板</span></p>
           <p class="desc"><span class="en">A home server dashboard that reads what the machine already knows: services, health, local network. One Python service, one SQLite file, no agents.</span><span class="fr">Un tableau de bord de serveur domestique qui lit ce que la machine sait déjà : services, santé, réseau local. Un service Python, un fichier SQLite, aucun agent.</span><span class="zh">讀取機器本來就知道的資訊的家用伺服器儀表板：服務、健康度、區域網路。一個 Python 服務、一個 SQLite 檔案、無需代理程式。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -908,7 +915,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/HomePortManager" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="4" y="4" width="7" height="7" rx="1.200"/><rect x="13" y="4" width="7" height="7" rx="1.200"/><rect x="4" y="13" width="7" height="7" rx="1.200"/><rect x="13" y="13" width="7" height="7" rx="1.200"/></g></svg><figcaption>Fig. 50</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">50</span>Home<wbr>Port<wbr>Manager</h3>
+          <h4 class="wn"><span class="wno">50</span>Home<wbr>Port<wbr>Manager</h4>
           <p class="role"><span class="en">Homeport fleet</span><span class="fr">Parc Homeport</span><span class="zh">Homeport 機群</span></p>
           <p class="desc"><span class="en">Installs, updates, backs up and restores Homeport on several machines from a Mac, over plain SSH. Nothing to install on the servers.</span><span class="fr">Installe, met à jour, sauvegarde et restaure Homeport sur plusieurs machines depuis un Mac, en simple SSH. Rien à installer sur les serveurs.</span><span class="zh">從 Mac 透過純 SSH 在多台機器上安裝、更新、備份與還原 Homeport。伺服器端無需安裝任何東西。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -919,7 +926,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/serversmonitor" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="8" y="3.500" width="8" height="5"/><path d="M12 8.500v4M5.500 15.500v-3h13v3M12 12.500v3"/><rect x="3" y="15.500" width="5" height="5"/><rect x="9.500" y="15.500" width="5" height="5"/><rect x="16" y="15.500" width="5" height="5"/></g></svg><figcaption>Fig. 51</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">51</span>Servers<wbr>Monitor</h3>
+          <h4 class="wn"><span class="wno">51</span>Servers<wbr>Monitor</h4>
           <p class="role"><span class="en">Server monitoring · Go</span><span class="fr">Supervision de serveurs · Go</span><span class="zh">伺服器監控 · Go</span></p>
           <p class="desc"><span class="en">A self-hosted monitoring hub: one small agent per machine, one hub that stores, charts and alerts. Two Go binaries, no runtime dependency.</span><span class="fr">Une supervision auto-hébergée : un petit agent par machine, un hub qui stocke, trace et alerte. Deux binaires Go, aucune dépendance à l'exécution.</span><span class="zh">自架監控中樞：每台機器一個小型代理程式，一個中樞負責儲存、繪圖與警示。兩個 Go 執行檔，無執行期相依。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -930,7 +937,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/AzureSandboxManager" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.800"/><circle cx="10.800" cy="10.800" r=".600"/></g></svg><figcaption>Fig. 52</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">52</span>Azure Sandbox<wbr> Manager</h3>
+          <h4 class="wn"><span class="wno">52</span>Azure Sandbox<wbr> Manager</h4>
           <p class="role"><span class="en">Azure change log · web + Mac</span><span class="fr">Journal Azure · web + Mac</span><span class="zh">Azure 變更記錄 · 網頁＋Mac</span></p>
           <p class="desc"><span class="en">Reports the full state of an Azure resource group and tells you what changed without anyone telling you. <b>SandboxWatch</b> reads it from the Mac menu bar.</span><span class="fr">Donne l'état complet d'un groupe de ressources Azure et signale ce qui a changé sans que personne ne vous prévienne. <b>SandboxWatch</b> le lit depuis la barre de menus du Mac.</span><span class="zh">回報 Azure 資源群組的完整狀態，並告訴你有哪些沒人通知你的變更。<b>SandboxWatch</b> 可從 Mac 選單列讀取。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -941,7 +948,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/iPhoneStatus/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M9.5 6.5h5"/><path d="M9.5 12h5v4h-5z"/></g></svg><figcaption>Fig. 21</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">21</span>i<wbr>Phone<wbr>Status</h3>
+          <h4 class="wn"><span class="wno">21</span>i<wbr>Phone<wbr>Status</h4>
           <p class="role"><span class="en">iPhone health</span><span class="fr">Santé de l'iPhone</span><span class="zh">iPhone 健康度</span></p>
           <p class="desc"><span class="en">Your connected iPhone's full status in the menu bar — battery health, storage, hardware, cellular. Sensitive identifiers masked by default.</span><span class="fr">Le statut complet de votre iPhone connecté en menu bar — batterie, stockage, matériel, cellulaire. Identifiants sensibles masqués par défaut.</span><span class="zh">在選單列查看已連接 iPhone 的完整狀態——電池健康度、儲存空間、硬體、行動網路。敏感識別碼預設遮蔽。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -952,7 +959,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/plaud-companion/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10.5v3"/></g></svg><figcaption>Fig. 22</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">22</span>Plaud Companion</h3>
+          <h4 class="wn"><span class="wno">22</span>Plaud Companion</h4>
           <p class="role"><span class="en">Voice notes</span><span class="fr">Notes vocales</span><span class="zh">語音筆記</span></p>
           <p class="desc"><span class="en">Browse, read and sync your Plaud voice-recording notes — now by person too — and push everything to Notion.</span><span class="fr">Parcours, lis et synchronise tes notes vocales Plaud — désormais par personne — et pousse tout vers Notion.</span><span class="zh">瀏覽、閱讀並同步你的 Plaud 錄音筆記——現在也能依人物分類——並將全部推送到 Notion。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -963,7 +970,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/LookiMac/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M8.5 7.5 10 5h4l1.5 2.5"/><circle cx="12" cy="13.5" r="3.2"/></g></svg><figcaption>Fig. 23</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">23</span>Looki pour Mac</h3>
+          <h4 class="wn"><span class="wno">23</span>Looki pour Mac</h4>
           <p class="role"><span class="en">Life-log camera viewer</span><span class="fr">Visionneuse de caméra life-log</span><span class="zh">生活紀錄相機檢視器</span></p>
           <p class="desc"><span class="en">Review, search and archive the moments of a Looki L1 wearable camera — calendar, timeline with thumbnails, video playback, a gallery of every clip per moment, the Looki journal feed (diary, comic, vlog, health, recap), semantic search, one-click archive of a day (all clips) to Markdown + media. Read-only on Looki.</span><span class="fr">Revoir, chercher et archiver les moments d'une caméra portable Looki L1 — calendrier, timeline avec vignettes, lecture vidéo, galerie de tous les clips d'un moment, fil Journal de Looki (journal, BD, vlog, santé, récap), recherche sémantique, archive complète d'une journée en un clic en Markdown + médias. Lecture seule sur Looki.</span><span class="zh">回顧、搜尋並封存 Looki L1 穿戴式相機的時刻——日曆、附縮圖的時間線、影片播放、每個時刻的所有片段畫廊、Looki 日誌動態（日記、漫畫、vlog、健康、回顧）、語意搜尋、一鍵把一天（所有片段）封存為 Markdown 與媒體。對 Looki 唯讀。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -974,7 +981,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/3DScanner/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M12 3.2 20 7.6v8.8L12 20.8 4 16.4V7.6L12 3.2Z"/><path d="M12 12.2 20 7.6M12 12.2 4 7.6M12 12.2v8.6"/></g></svg><figcaption>Fig. 24</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">24</span>3D Scanner</h3>
+          <h4 class="wn"><span class="wno">24</span>3D Scanner</h4>
           <p class="role"><span class="en">LiDAR room scans · iPhone + Mac</span><span class="fr">Scans LiDAR · iPhone + Mac</span><span class="zh">LiDAR 房間掃描 · iPhone＋Mac</span></p>
           <p class="desc"><span class="en">Scan a room with the iPhone LiDAR — dimensioned 2D plan, 3D model, PDF/DXF/SVG/USDZ/OBJ exports, Mac companion, iCloud Drive sharing. Signed Mac app to download; the iPhone app is built from source.</span><span class="fr">Scanne une pièce au LiDAR de l'iPhone — plan 2D coté, modèle 3D, exports PDF/DXF/SVG/USDZ/OBJ, compagnon Mac, partage iCloud Drive. App Mac signée à télécharger ; l'app iPhone se compile depuis les sources.</span><span class="zh">用 iPhone LiDAR 掃描房間——帶尺寸的 2D 平面圖、3D 模型、PDF／DXF／SVG／USDZ／OBJ 匯出、Mac 伴侶程式、iCloud Drive 分享。Mac 版已簽章可下載；iPhone 版需自行建置。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -984,23 +991,18 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-home" aria-labelledby="h-home" data-chapter="home">
-    <header class="opener">
-      <div class="wrap op-grid">
-        <p class="numeral" aria-hidden="true">V</p>
-        <div class="op-text">
-          <h2 id="h-home"><span class="vh">V. </span><span class="en">Home &amp; energy</span><span class="fr">Maison &amp; énergie</span><span class="zh">住家與能源</span></h2>
-          <p class="op-count">6 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
-          <p class="op-intro"><span class="en">The pool, the weather station, the cameras, the air conditioning — and a whole fleet of solar plants.</span><span class="fr">La piscine, la station météo, les caméras, la climatisation — et tout un parc de centrales solaires.</span><span class="zh">泳池、氣象站、攝影機、空調——還有一整個太陽能電廠群。</span></p>
-        </div>
-      </div>
+  <section class="cat" id="ch-home" aria-labelledby="h-home" data-chapter="home">
+    <header class="wrap cat-head">
+      <h3 id="h-home"><span class="en">Home &amp; energy</span><span class="fr">Maison &amp; énergie</span><span class="zh">住家與能源</span></h3>
+      <p class="cat-count">6 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+      <p class="cat-intro"><span class="en">The pool, the weather station, the cameras, the air conditioning — and a whole fleet of solar plants.</span><span class="fr">La piscine, la station météo, les caméras, la climatisation — et tout un parc de centrales solaires.</span><span class="zh">泳池、氣象站、攝影機、空調——還有一整個太陽能電廠群。</span></p>
     </header>
     <div class="wrap works tools">
     <article class="work wt" id="w26">
       <a class="wl" href="https://vincentlauriat.github.io/HaywardMonitor/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M6.34 17.66A8 8 0 1 1 17.66 17.66"/><path d="M7.4 13.4c1.53-1.1 3.07-1.1 4.6 0s3.07 1.1 4.6 0"/><path d="M9.2 16.1c1-0.8 2-0.8 3 0s2 0.8 3 0"/></g></svg><figcaption>Fig. 26</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">26</span>Hayward<wbr>Monitor</h3>
+          <h4 class="wn"><span class="wno">26</span>Hayward<wbr>Monitor</h4>
           <p class="role"><span class="en">Pool control</span><span class="fr">Pilotage piscine</span><span class="zh">泳池控制</span></p>
           <p class="desc"><span class="en">Monitor and control a Hayward AquaRite / NeoPool swimming pool from the Mac — live pH, redox &amp; temperature, filtration, light schedule, relays, setpoints.</span><span class="fr">Surveille et pilote une piscine Hayward AquaRite / NeoPool depuis le Mac — pH, redox &amp; température en direct, filtration, éclairage, relais, consignes.</span><span class="zh">在 Mac 上監控並控制 Hayward AquaRite / NeoPool 泳池——即時 pH、氧化還原與水溫、過濾、照明排程、繼電器、設定值。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1011,7 +1013,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/MeteoStation/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="9" cy="9" r="3.4"/><path d="M9 2.2v1.6M9 14.2v1.6M2.2 9h1.6M14.2 9h1.6M4.2 4.2l1.1 1.1M12.7 12.7l1.1 1.1M13.8 4.2l-1.1 1.1"/><path d="M18.5 6.5v9.2a2.3 2.3 0 1 1-2-.1"/></g></svg><figcaption>Fig. 27</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">27</span>Meteo<wbr>Station</h3>
+          <h4 class="wn"><span class="wno">27</span>Meteo<wbr>Station</h4>
           <p class="role"><span class="en">Weather station</span><span class="fr">Station météo</span><span class="zh">氣象站</span></p>
           <p class="desc"><span class="en">Mirror a Bresser Weather Center 7-in-1 console on the Mac — every reading over your LAN every ~5 s, console-style 7-segment UI, wind compass, pressure graph. Away from home through a Pi relay over Tailscale; iPhone Duo companion.</span><span class="fr">Reproduit la console d'une Bresser Weather Center 7-in-1 sur le Mac — chaque mesure via le réseau local toutes les ~5 s, UI 7 segments, boussole de vent, graphe de pression. À distance via un relais Pi sur Tailscale ; compagnon iPhone Duo.</span><span class="zh">在 Mac 上復刻 Bresser Weather Center 7-in-1 控制台——每約 5 秒經區域網路推送讀數、七段顯示介面、風向羅盤、氣壓曲線。透過 Tailscale 上的 Pi 中繼遠端存取；附 iPhone Duo 配套應用。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1022,7 +1024,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/EufyGuard/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M12 2.6l7.2 3v5.8c0 4.6-3 7.8-7.2 9.6-4.2-1.8-7.2-5-7.2-9.6V5.6l7.2-3z"/><circle cx="12" cy="10.8" r="3.1"/><circle cx="12" cy="10.8" r=".6" fill="currentColor"/></g></svg><figcaption>Fig. 28</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">28</span>Eufy<wbr>Guard</h3>
+          <h4 class="wn"><span class="wno">28</span>Eufy<wbr>Guard</h4>
           <p class="role"><span class="en">Camera watch</span><span class="fr">Veille caméras</span><span class="zh">攝影機監看</span></p>
           <p class="desc"><span class="en">Watch and drive Eufy cameras natively — live H.264/H.265 streaming, PTZ control, guard modes, event timeline with snapshots, optional Claude AI activity summaries.</span><span class="fr">Surveille et pilote des caméras Eufy en natif — direct H.264/H.265, PTZ, modes de garde, timeline d'événements avec snapshots, résumés IA Claude optionnels.</span><span class="zh">原生監看並操控 Eufy 攝影機——H.264/H.265 即時串流、PTZ、布防模式、含快照的事件時間線，可選 Claude AI 活動摘要。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1033,7 +1035,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/ClimCorse" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3.500 8h11a2.300 2.300 0 1 0-2.200-3"/><path d="M3.500 12h15a2.300 2.300 0 1 1-2.200 3"/><path d="M3.500 16h7.500a2 2 0 1 1-1.900 2.700"/></g></svg><figcaption>Fig. 54</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">54</span>Clim<wbr>Corse</h3>
+          <h4 class="wn"><span class="wno">54</span>Clim<wbr>Corse</h4>
           <p class="role"><span class="en">Air conditioning · build from source</span><span class="fr">Climatisation · à compiler</span><span class="zh">空調 · 需自行建置</span></p>
           <p class="desc"><span class="en">Controls Panasonic air conditioners from the menu bar or a full window, through Comfort Cloud: power, mode, temperature, fan, louvres.</span><span class="fr">Pilote des climatiseurs Panasonic depuis la barre de menus ou une fenêtre, via Comfort Cloud : marche, mode, température, ventilation, volets.</span><span class="zh">透過 Comfort Cloud，從選單列或完整視窗控制 Panasonic 空調：電源、模式、溫度、風速與導風板。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1044,7 +1046,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/ZendureCloud" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M7 16.500H6.500a4 4 0 0 1-.4-8A6 6 0 0 1 17.600 8a4.300 4.300 0 0 1 .4 8.500h-1"/><path d="M12.800 10.500L9.500 15.500h3.500l-1.500 5 4-6h-3.300z"/></g></svg><figcaption>Fig. 53</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">53</span>Zendure<wbr>Cloud</h3>
+          <h4 class="wn"><span class="wno">53</span>Zendure<wbr>Cloud</h4>
           <p class="role"><span class="en">Zendure Cloud explorer</span><span class="fr">Explorateur Zendure Cloud</span><span class="zh">Zendure Cloud 探索工具</span></p>
           <p class="desc"><span class="en">An exploratory dashboard for the Zendure Cloud API: SolarFlow, Hyper and AIO devices, live values, up to a year of energy history, raw MQTT console. Unofficial.</span><span class="fr">Un tableau de bord exploratoire pour l'API Zendure Cloud : appareils SolarFlow, Hyper et AIO, valeurs en direct, jusqu'à un an d'historique, console MQTT brute. Non officiel.</span><span class="zh">Zendure Cloud API 的探索性儀表板：SolarFlow、Hyper 與 AIO 裝置、即時數值、最長一年的能源歷史、原始 MQTT 主控台。非官方。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1055,7 +1057,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/SolarPulse/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-3.2 2.6-3.2 14.4 0 17M12 3.5c3.2 2.6 3.2 14.4 0 17"/><circle cx="15.5" cy="8.5" r="1.6"/></g></svg><figcaption>Fig. 29</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">29</span>Solar<wbr>Pulse</h3>
+          <h4 class="wn"><span class="wno">29</span>Solar<wbr>Pulse</h4>
           <p class="role"><span class="en">Web · internal tool</span><span class="fr">Web · outil interne</span><span class="zh">網頁 · 內部工具</span></p>
           <p class="desc"><span class="en">Replays a day of a solar fleet's measured output on a 3D globe, then colours each plant by its performance ratio against its own usual level — by day, week, fortnight or month. Behind company sign-on; the page shows how to read it, with illustrative data only.</span><span class="fr">Rejoue sur un globe 3D une journée de production mesurée d'un parc solaire, puis colore chaque centrale selon son performance ratio comparé à son niveau habituel — par jour, semaine, quinzaine ou mois. Derrière l'authentification de l'entreprise ; la page explique comment le lire, avec des données illustratives seulement.</span><span class="zh">在 3D 地球儀上重播太陽能電廠群一天的實測發電，再依每座電廠相對自身平常水準的性能比著色——可按日、週、半月或月檢視。位於公司登入之後；本頁以示意資料說明如何解讀。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1065,23 +1067,18 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-info" aria-labelledby="h-info" data-chapter="info">
-    <header class="opener">
-      <div class="wrap op-grid">
-        <p class="numeral" aria-hidden="true">VI</p>
-        <div class="op-text">
-          <h2 id="h-info"><span class="vh">VI. </span><span class="en">Information &amp; work</span><span class="fr">Information &amp; travail</span><span class="zh">資訊與工作</span></h2>
-          <p class="op-count">5 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
-          <p class="op-intro"><span class="en">The inbox, the day's meetings, open sources, documents and health data — gathered and sorted.</span><span class="fr">La boîte mail, les réunions du jour, les sources ouvertes, les documents et les données de santé — rassemblés et triés.</span><span class="zh">收件匣、當天的會議、開放來源、文件與健康資料——匯集並分類。</span></p>
-        </div>
-      </div>
+  <section class="cat" id="ch-info" aria-labelledby="h-info" data-chapter="info">
+    <header class="wrap cat-head">
+      <h3 id="h-info"><span class="en">Information &amp; work</span><span class="fr">Information &amp; travail</span><span class="zh">資訊與工作</span></h3>
+      <p class="cat-count">5 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+      <p class="cat-intro"><span class="en">The inbox, the day's meetings, open sources, documents and health data — gathered and sorted.</span><span class="fr">La boîte mail, les réunions du jour, les sources ouvertes, les documents et les données de santé — rassemblés et triés.</span><span class="zh">收件匣、當天的會議、開放來源、文件與健康資料——匯集並分類。</span></p>
     </header>
     <div class="wrap works tools">
     <article class="work wt" id="w31">
       <a class="wl" href="https://vincentlauriat.github.io/MailClassification.jev/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5V11"/><path d="M3 7.5v9A2.5 2.5 0 0 0 5.5 19H11"/><path d="m3.5 7 8.5 6 9-6"/><path d="M14 16.5 17.5 13H21v3.5L17.5 20l-3.5-3.5Z"/><circle cx="19" cy="15" r=".6" fill="currentColor"/></g></svg><figcaption>Fig. 31</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">31</span>Mail<wbr>Classification</h3>
+          <h4 class="wn"><span class="wno">31</span>Mail<wbr>Classification</h4>
           <p class="role"><span class="en">Mail + add-in</span><span class="fr">Mail + complément</span><span class="zh">郵件＋增益集</span></p>
           <p class="desc"><span class="en">Semantic classification of your Outlook, Gmail and IMAP mailboxes with Jev (TypeSafe) — a web dashboard, a CLI and an Outlook add-in, one category per message, preview by default, cost-capped, local.</span><span class="fr">Classement sémantique de vos boîtes Outlook, Gmail et IMAP avec Jev (TypeSafe) — dashboard web, CLI et add-in Outlook, une catégorie par message, aperçu par défaut, budget plafonné, en local.</span><span class="zh">以 Jev（TypeSafe）對 Outlook、Gmail 與 IMAP 信箱做語意分類——網頁控制面板、CLI 與 Outlook 加載項，每封郵件一個類別，預設預覽，成本封頂，全程本機。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1092,7 +1089,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/myBrief/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h-.5A2.5 2.5 0 0 1 4 13.5Z"/><path d="M8 8.5h8M8 12h5"/></g></svg><figcaption>Fig. 42</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">42</span>my<wbr>Brief</h3>
+          <h4 class="wn"><span class="wno">42</span>my<wbr>Brief</h4>
           <p class="role"><span class="en">iPhone · Apple Watch · Mac · personal project</span><span class="fr">iPhone · Apple Watch · Mac · projet personnel</span><span class="zh">iPhone · Apple Watch · Mac · 個人專案</span></p>
           <p class="desc"><span class="en">A one-person assistant for private and professional life. A Mac mini at home runs Claude Code with read-only access to Gmail, Google Calendar and Microsoft 365: it answers from the <b>iPhone, Apple Watch or Mac</b>, writes briefs at fixed times and a sheet before each meeting, with a Live Activity on the Lock Screen. Private source, not on the App Store.</span><span class="fr">Un assistant pour une seule personne, vie privée et professionnelle. Un Mac mini à la maison fait tourner Claude Code avec un accès en lecture seule à Gmail, Google Agenda et Microsoft 365 : il répond depuis l'<b>iPhone, l'Apple Watch ou le Mac</b>, écrit des briefs à heure fixe et une fiche avant chaque réunion, avec une Live Activity sur l'écran verrouillé. Source privée, pas sur l'App Store.</span><span class="zh">為一個人打造的助理，兼顧私人生活與工作。家中的 Mac mini 執行 Claude Code，以唯讀方式存取 Gmail、Google 日曆與 Microsoft 365：可從 <b>iPhone、Apple Watch 或 Mac</b> 提問，在固定時間撰寫簡報、每場會議前準備資料卡，並在鎖定畫面顯示即時動態。原始碼不公開，未上架 App Store。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1103,7 +1100,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/OSINT-index/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/><circle cx="10.5" cy="10.5" r="2.6"/></g></svg><figcaption>Fig. 32</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">32</span>OSINT-index</h3>
+          <h4 class="wn"><span class="wno">32</span>OSINT-index</h4>
           <p class="role"><span class="en">OSINT catalog</span><span class="fr">Catalogue OSINT</span><span class="zh">OSINT 目錄</span></p>
           <p class="desc"><span class="en">Thousands of OSINT tools and resources, categorized and searchable — favorites, offline cache, macOS and iOS/iPadOS.</span><span class="fr">Des milliers d'outils et ressources OSINT, classés et cherchables — favoris, cache hors-ligne, macOS et iOS/iPadOS.</span><span class="zh">數千個 OSINT 工具與資源，分類且可搜尋——收藏、離線快取，支援 macOS 與 iOS/iPadOS。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1114,7 +1111,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/NotionDoc" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M6 3.500h8l4 4v13H6z"/><path d="M14 3.500v4h4"/><path d="M12 17.500v-6M9.500 14l2.500-2.500 2.500 2.500"/></g></svg><figcaption>Fig. 55</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">55</span>Notion<wbr>Doc</h3>
+          <h4 class="wn"><span class="wno">55</span>Notion<wbr>Doc</h4>
           <p class="role"><span class="en">Files to Notion · CLI</span><span class="fr">Fichiers vers Notion · CLI</span><span class="zh">檔案同步至 Notion · CLI</span></p>
           <p class="desc"><span class="en">A TypeScript command line that syncs local Markdown, text, JSON, Excel and PDF files to organized Notion pages.</span><span class="fr">Une ligne de commande TypeScript qui synchronise des fichiers locaux Markdown, texte, JSON, Excel et PDF vers des pages Notion organisées.</span><span class="zh">TypeScript 命令列工具，將本機 Markdown、文字、JSON、Excel 與 PDF 檔案同步為井然有序的 Notion 頁面。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1125,7 +1122,7 @@
       <a class="wl" href="https://github.com/vincentlauriat/HealthCheck" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M12 19.500S4.500 15 4.500 9.800A3.900 3.900 0 0 1 12 8.200a3.900 3.900 0 0 1 7.500 1.600C19.500 15 12 19.500 12 19.500Z"/><path d="M4.500 12h4l1.500-2.500 2.500 4.500 1.500-2h5.500"/></g></svg><figcaption>Fig. 56</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">56</span>Health<wbr>Check</h3>
+          <h4 class="wn"><span class="wno">56</span>Health<wbr>Check</h4>
           <p class="role"><span class="en">Apple Health analysis</span><span class="fr">Analyse Apple Santé</span><span class="zh">Apple 健康資料分析</span></p>
           <p class="desc"><span class="en">Reads your Apple Health export and computes, on the Mac, scores for sleep, effort, body and training, and how they relate. Withings optional.</span><span class="fr">Lit votre export Apple Santé et calcule, sur le Mac, des scores de sommeil, d'effort, de corps et d'entraînement, et leurs corrélations. Withings en option.</span><span class="zh">讀取你的 Apple 健康匯出資料，在 Mac 上計算睡眠、負荷、身體與訓練分數及其關聯。可選用 Withings。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1135,23 +1132,18 @@
     </div>
   </section>
 
-  <section class="chapter" id="ch-games" aria-labelledby="h-games" data-chapter="games">
-    <header class="opener">
-      <div class="wrap op-grid">
-        <p class="numeral" aria-hidden="true">VII</p>
-        <div class="op-text">
-          <h2 id="h-games"><span class="vh">VII. </span><span class="en">Games &amp; leisure</span><span class="fr">Jeux &amp; loisirs</span><span class="zh">遊戲與休閒</span></h2>
-          <p class="op-count">7 <span class="en">works</span><span class="fr">réalisations</span><span class="zh">件作品</span></p>
-          <p class="op-intro"><span class="en">Six games, rebuilt natively or played together on the web — and a morning routine to start the day.</span><span class="fr">Six jeux, reconstruits en natif ou joués ensemble sur le web — et une routine pour commencer la journée.</span><span class="zh">六款遊戲，原生重製或在網頁上同樂——再加一套開啟一天的晨間例行運動。</span></p>
-        </div>
-      </div>
+  <section class="cat" id="ch-games" aria-labelledby="h-games" data-chapter="games">
+    <header class="wrap cat-head">
+      <h3 id="h-games"><span class="en">Games &amp; leisure</span><span class="fr">Jeux &amp; loisirs</span><span class="zh">遊戲與休閒</span></h3>
+      <p class="cat-count">7 <span class="en">tools</span><span class="fr">outils</span><span class="zh">件工具</span></p>
+      <p class="cat-intro"><span class="en">Six games, rebuilt natively or played together on the web — and a morning routine to start the day.</span><span class="fr">Six jeux, reconstruits en natif ou joués ensemble sur le web — et une routine pour commencer la journée.</span><span class="zh">六款遊戲，原生重製或在網頁上同樂——再加一套開啟一天的晨間例行運動。</span></p>
     </header>
     <div class="wrap works tools">
     <article class="work wt" id="w34">
       <a class="wl" href="https://vincentlauriat.github.io/Solitaire/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M12 2.5C8.6 7 5 9.3 5 12.6a3.3 3.3 0 0 0 5.7 2.3L12 13.5l1.3 1.4a3.3 3.3 0 0 0 5.7-2.3c0-3.3-3.6-5.6-7-10.1Z"/><path d="M12 15v4.5M9 21.5h6"/></g></svg><figcaption>Fig. 34</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">34</span>Solitaire</h3>
+          <h4 class="wn"><span class="wno">34</span>Solitaire</h4>
           <p class="role"><span class="en">Klondike</span><span class="fr">Klondike</span><span class="zh">克朗代克</span></p>
           <p class="desc"><span class="en">A native Klondike where every card is drawn in code — classic pips, ornate face cards, lattice backs. Zero image assets, 100% SwiftUI.</span><span class="fr">Un Klondike natif où chaque carte est dessinée en code — pips classiques, figures ornées, dos à croisillons. Zéro asset image, 100 % SwiftUI.</span><span class="zh">原生 Klondike 接龍，每張牌都以程式碼繪成——經典牌點、華麗人頭牌、格紋牌背。零圖片素材，100% SwiftUI。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1162,7 +1154,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/SpaceInvaders/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic filled" transform="translate(30 30) scale(7.5)"><path d="M6 4h2v2H6zM16 4h2v2h-2zM8 6h2v2H8zM14 6h2v2h-2zM6 8h12v2H6zM4 10h6v2H4zM10 10h4v2h-4zM14 10h6v2h-6zM2 12h20v2H2zM2 14h2v4H2zM20 14h2v4h-2zM6 16h2v2H6zM16 16h2v2h-2zM9 18h2v2H9zM13 18h2v2h-2z"/></g></svg><figcaption>Fig. 35</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">35</span>Space Invaders</h3>
+          <h4 class="wn"><span class="wno">35</span>Space Invaders</h4>
           <p class="role"><span class="en">Arcade 1978</span><span class="fr">Arcade 1978</span><span class="zh">街機 1978</span></p>
           <p class="desc"><span class="en">The 1978 arcade classic reborn native — original 224×256 resolution, CRT scanlines, 8-bit square-wave sounds, one shot on screen at a time.</span><span class="fr">Le classique d'arcade de 1978 renaît en natif — résolution d'origine 224×256, scanlines CRT, sons 8-bit, un seul tir à l'écran à la fois.</span><span class="zh">1978 年的街機經典以原生方式重生——原始 224×256 解析度、CRT 掃描線、8 位元方波音效、螢幕上同時僅一發子彈。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1173,7 +1165,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/PacMan/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic filled" transform="translate(30 30) scale(7.5)"><path d="M12 12 21.1 6.75A10.5 10.5 0 1 0 21.1 17.25Z"/><circle cx="11.4" cy="6.6" r="1.35" style="fill:var(--plate)"/></g></svg><figcaption>Fig. 36</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">36</span>Pac-Man</h3>
+          <h4 class="wn"><span class="wno">36</span>Pac-Man</h4>
           <p class="role"><span class="en">Arcade 1980</span><span class="fr">Arcade 1980</span><span class="zh">街機 1980</span></p>
           <p class="desc"><span class="en">The 1980 arcade classic rebuilt native — the original 28×31 maze, the four ghosts' real target-tile personalities, scatter-chase waves and Pinky's overflow bug.</span><span class="fr">Le classique d'arcade de 1980 rebâti en natif — le labyrinthe 28×31 d'origine, les vraies personnalités de ciblage des quatre fantômes, les vagues scatter-chase et le bug de débordement de Pinky.</span><span class="zh">1980 年的街機經典以原生方式重建——原始 28×31 迷宮、四隻幽靈真實的目標格性格、散開與追逐波次，以及 Pinky 著名的溢位錯誤。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1184,7 +1176,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/Sudoku/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M3.5 9.2h17M3.5 14.8h17M9.2 3.5v17M14.8 3.5v17"/></g></svg><figcaption>Fig. 37</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">37</span>Sudoku</h3>
+          <h4 class="wn"><span class="wno">37</span>Sudoku</h4>
           <p class="role"><span class="en">Logic</span><span class="fr">Logique</span><span class="zh">邏輯</span></p>
           <p class="desc"><span class="en">Four difficulty levels, guaranteed-unique puzzles — and an auto-play mode that solves the board by itself, cell by cell, like a human would.</span><span class="fr">Quatre niveaux, grilles à solution unique garantie — et un mode auto-play qui résout la grille tout seul, case par case, comme un humain.</span><span class="zh">四種難度、保證唯一解的謎題——還有自動遊玩模式，像人類一樣逐格自行解盤。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1195,7 +1187,7 @@
       <a class="wl" href="https://lauriat.fr/outils/visualrami/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><rect x="3.5" y="5" width="9" height="13" rx="1.6" transform="rotate(-10 8 11.5)"/><rect x="9" y="4.5" width="9" height="13" rx="1.6"/><path d="M13.5 8.6c-.9-1-2.3-.2-1.9 1 .3.9 1.5 1.6 1.9 2.1.4-.5 1.6-1.2 1.9-2.1.4-1.2-1-2-1.9-1Z" fill="currentColor" stroke="none"/><rect x="15" y="14.5" width="5" height="4" rx="1"/><path d="M20 15.8l2-1v3.4l-2-1"/></g></svg><figcaption>Fig. 38</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">38</span>Visual<wbr>Rami</h3>
+          <h4 class="wn"><span class="wno">38</span>Visual<wbr>Rami</h4>
           <p class="role"><span class="en">Rummy with video · web</span><span class="fr">Rami en visio · web</span><span class="zh">視訊拉米牌 · 網頁</span></p>
           <p class="desc"><span class="en">Online French Rummy (Rami 51) for 2–6 players who see and hear each other at the table — WebRTC mesh, five-letter table code, games kept for a week. Web app, nothing to install, open source.</span><span class="fr">Le Rami 51 en ligne pour 2 à 6 joueurs qui se voient et s'entendent autour de la table — maillage WebRTC, code de table à cinq lettres, parties conservées une semaine. Application web, rien à installer, open source.</span><span class="zh">線上法式拉米牌（Rami 51），2–6 位玩家在牌桌上互相看見、聽見——WebRTC 網狀連線、五字母牌桌代碼、牌局保留一週。網頁應用，無需安裝，開源。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1206,7 +1198,7 @@
       <a class="wl" href="https://vincentlauriat.github.io/barrel-climb/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic filled" transform="translate(30 30) scale(7.5)"><path d="M8 3h8v2H8zM6 5h12v2H6zM4 7h16v2H4zM4 9h4v6H4zM10 9h4v6h-4zM16 9h4v6h-4zM4 15h16v2H4zM6 17h12v2H6zM8 19h8v2H8z"/></g></svg><figcaption>Fig. 39</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">39</span>Barrel Climb</h3>
+          <h4 class="wn"><span class="wno">39</span>Barrel Climb</h4>
           <p class="role"><span class="en">Arcade 1981</span><span class="fr">Arcade 1981</span><span class="zh">街機 1981</span></p>
           <p class="desc"><span class="en">The 1981 arcade climb rebuilt native — six sloping girders, barrels that pick their ladder at random, two hammers, and a simulation core pinned by 76 deterministic tests. Ready for the iPhone Duo.</span><span class="fr">L'ascension d'arcade de 1981 rebâtie en natif — six poutrelles inclinées, des tonneaux qui choisissent leur échelle au hasard, deux marteaux, et un cœur de simulation tenu par 76 tests déterministes. Prêt pour l'iPhone Duo.</span><span class="zh">1981 年的街機攀爬經典以原生方式重建——六道傾斜鋼樑、隨機挑選梯子的木桶、兩把鐵鎚，以及由 76 個確定性測試固定的模擬核心。已為 iPhone Duo 準備就緒。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1217,7 +1209,7 @@
       <a class="wl" href="https://smartcolibri.github.io/GymMatinale/" target="_blank" rel="noopener">
         <figure class="plate"><svg class="dwg" viewBox="0 0 240 240" aria-hidden="true" focusable="false"><rect width="240" height="240" fill="url(#grid)"/><use href="#marks"/><use class="dims" href="#dims"/><g class="ic" transform="translate(30 30) scale(7.5)"><path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6v3M5.6 9.6l2 2M18.4 9.6l-2 2"/></g></svg><figcaption>Fig. 40</figcaption></figure>
         <div class="cap">
-          <h3 class="wn"><span class="wno">40</span>Gym Matinale</h3>
+          <h4 class="wn"><span class="wno">40</span>Gym Matinale</h4>
           <p class="role"><span class="en">Morning mobility</span><span class="fr">Mobilité du matin</span><span class="zh">晨間活動</span></p>
           <p class="desc"><span class="en">The morning mobility routine, guided by a voice coach — on iPhone, Apple Watch, Mac and Apple TV. A Smart Colibri app.</span><span class="fr">La routine de mobilité du matin, guidée par un coach vocal — sur iPhone, Apple Watch, Mac et Apple TV. Une app Smart Colibri.</span><span class="zh">由語音教練引導的晨間活動例行程序——支援 iPhone、Apple Watch、Mac 與 Apple TV。Smart Colibri 出品。</span></p>
           <span class="go"><span class="en">View the project</span><span class="fr">Voir le projet</span><span class="zh">查看專案</span><svg class="arw" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>
@@ -1225,6 +1217,7 @@
       </a>
     </article>
     </div>
+  </section>
   </section>
 
 </main>
@@ -1252,7 +1245,7 @@
   /* zh-Hant et non zh : sur un système en chinois simplifié, un simple `zh`
      laisserait le navigateur choisir une fonte Han simplifiée. */
   var LANG_TAG={en:'en',fr:'fr',zh:'zh-Hant'};
-  var HEADS={"major": {"en": "Major works", "fr": "Réalisations majeures", "zh": "主要作品"}, "claude": {"en": "Claude Code & agents", "fr": "Claude Code & agents", "zh": "Claude Code 與代理"}, "mac": {"en": "The Mac, from the inside", "fr": "Le Mac, de l'intérieur", "zh": "Mac 的內部"}, "net": {"en": "Network, servers & devices", "fr": "Réseau, serveurs & appareils", "zh": "網路、伺服器與裝置"}, "home": {"en": "Home & energy", "fr": "Maison & énergie", "zh": "住家與能源"}, "info": {"en": "Information & work", "fr": "Information & travail", "zh": "資訊與工作"}, "games": {"en": "Games & leisure", "fr": "Jeux & loisirs", "zh": "遊戲與休閒"}};
+  var HEADS={"apps": {"en": "Applications", "fr": "Applications", "zh": "應用程式"}, "tools": {"en": "Tools", "fr": "Outils", "zh": "工具"}, "claude": {"en": "Claude Code & agents", "fr": "Claude Code & agents", "zh": "Claude Code 與代理"}, "mac": {"en": "The Mac, from the inside", "fr": "Le Mac, de l'intérieur", "zh": "Mac 的內部"}, "net": {"en": "Network, servers & devices", "fr": "Réseau, serveurs & appareils", "zh": "網路、伺服器與裝置"}, "home": {"en": "Home & energy", "fr": "Maison & énergie", "zh": "住家與能源"}, "info": {"en": "Information & work", "fr": "Information & travail", "zh": "資訊與工作"}, "games": {"en": "Games & leisure", "fr": "Jeux & loisirs", "zh": "遊戲與休閒"}};
   HEADS.index={en:'Index of works',fr:'Index des réalisations',zh:'作品索引'};
   var cur='en',curChap='';
   function paintChap(){ var c=document.getElementById('chap'); c.textContent=curChap&&HEADS[curChap]?HEADS[curChap][cur]:''; }

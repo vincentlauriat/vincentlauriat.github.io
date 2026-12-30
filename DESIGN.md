@@ -1,6 +1,6 @@
 ---
 name: Vincent Lauriat — hub
-description: One author's monograph of works — title page, contents, index, one chapter of major works shown as full-page plates, then six chapters of tools by category set as a two-column catalogue of small plates.
+description: One author's monograph of works — title page, contents, index, then two parts: applications shown as full-page plates, and tools in six categories set as a two-column catalogue of small plates.
 colors:
   paper: "#eff1f2"
   plate: "#e4e7e9"
@@ -109,7 +109,7 @@ components:
     height: "{spacing.touch}"
   index-entry-hover:
     textColor: "{colors.cobalt}"
-  chapter-opener:
+  part-opener:
     backgroundColor: "{colors.cobalt}"
     textColor: "{colors.on-cobalt}"
     padding: "clamp(56px, 10vh, 120px) 0 clamp(48px, 8vh, 96px)"
@@ -161,18 +161,18 @@ components:
 **Creative North Star: "The Architect's Monograph"**
 
 The hub reads as one author's book of works. It opens on a **night title page**, the one dark
-sheet of the book. It fills the first screen: the lede and a countable fact ("56 works, 7 of them
-major apps") sit in a band at the top. A small uppercase kicker, the author's name at display
+sheet of the book. It fills the first screen: the lede and a countable fact ("56 works: 6 applications
+and 50 tools") sit in a band at the top. A small uppercase kicker, the author's name at display
 scale and "Works" under a slow light sweep sit at the bottom (no date: the book is not framed by
 a starting year), followed by the thesis and an "Open the contents" button. A blueprint
 (construction circles, diagonals and a square on a grid) plots itself slowly in the background.
-The light book resumes at the contents: the seven major apps to open first, a one-line colophon
-of countable facts, and a contents list of seven chapters with roman numerals and work counts, in two groups. Next is an index of all
+The light book resumes at the contents: the six applications to open first, a one-line colophon
+of countable facts, and a contents list of two numbered parts, the second listing its six categories, each with its work count. Next is an index of all
 56 works, in number order. Then
-the chapters follow: chapter I holds the **major works**, chapters II–VII hold the **tools, by
-category** (Claude Code and agents, the Mac, network and servers, home and energy, information
-and work, games and leisure). Each chapter opens on a
-full-bleed cobalt page holding a huge roman numeral. Each major work is a **full-page plate** (*planche hors-texte*);
+the two parts follow: part I holds the **applications**, part II holds the **tools**, in six
+categories (Claude Code and agents, the Mac, network and servers, home and energy, information
+and work, games and leisure). Each part opens on a
+full-bleed cobalt page holding a huge roman numeral; a category opens with a plain heading on paper. Each application is a **full-page plate** (*planche hors-texte*);
 each tool is a small plate with a short caption, two per row. The plate is the project's own pictogram redrawn in ink on a
 construction grid, framed by crop marks. Pictogram and caption are wrapped together in one link.
 
@@ -180,7 +180,7 @@ The register is daylight desk reading: cool light-grey paper, near-black ink, a 
 for captions, hairline rules, and a single cobalt. Hierarchy comes from scale, weight and
 position on a 12-column grid, never from ornament. There is one face, Schibsted Grotesk. It
 reaches from a 12rem title down to 0.875rem figure captions, using weights 400, 500 and 600
-only. Depth is flat. The only colour field is the cobalt chapter opener. The only motion is one
+only. Depth is flat. The only colour field is the cobalt part opener. The only motion is one
 left-to-right plotter pass over each plate, the first time it enters the screen, plus the two
 loops of the night title page (the blueprint and the sweep on "Works").
 
@@ -189,13 +189,13 @@ captions held to a reading measure. The index and contents exist so that a visit
 work in one jump. The plates and captions let a reader linger.
 
 **Key Characteristics:**
-- A book structure: title page, contents, index, chapters, plates, colophon.
+- A book structure: title page, contents, index, two parts, plates, colophon.
 - One dark sheet: the full-screen night title page, with a blueprint drawn in SVG (~1 KB, no video).
 - Cool light-grey paper, two inks, one cobalt; no gradients, shadows or tints outside the night title page.
 - Schibsted Grotesk only, sentence case throughout, tight negative tracking at display sizes.
 - Plates are line drawings on a construction grid, with a strict three-weight stroke hierarchy.
-- A 12-column grid; full-page plates for the major works, a two-column catalogue for the tools.
-- Full-bleed cobalt chapter openers carrying a giant roman numeral.
+- A 12-column grid; full-page plates for the applications, a two-column catalogue for the tools.
+- Two full-bleed cobalt part openers, each carrying a giant roman numeral.
 - One motion in the light book: the plotter pass, once per plate, absent under reduced motion and without JS.
 
 ## Colors
@@ -203,7 +203,7 @@ work in one jump. The plates and captions let a reader linger.
 A near-monochrome paper-and-ink palette with exactly one chromatic voice.
 
 ### Primary
-- **Cobalt** (`cobalt`): the only colour in the system. It fills the chapter openers edge to
+- **Cobalt** (`cobalt`): the only colour in the system. It fills the part openers edge to
   edge. It is also the hover state of every link (work name, "View the project", plate strokes,
   contents and index entries, colophon links), the focus ring, the text-selection background and
   the favicon field. On paper and under paper-coloured text it reaches 7.0:1, so it is safe as
@@ -223,7 +223,7 @@ A near-monochrome paper-and-ink palette with exactly one chromatic voice.
   head. It is a decorative separator only (1.5:1), so it never carries meaning alone.
 - **Construction Grey** (`grid`): the 10-unit construction grid inside plates and the dashed
   construction circle.
-- **Paper on Cobalt** (`on-cobalt`): text on the chapter openers. It has the same value as the
+- **Paper on Cobalt** (`on-cobalt`): text on the part openers. It has the same value as the
   paper, so the opener reads as the page inverted.
 
 ### Night (title page only)
@@ -246,7 +246,7 @@ place allowed an uppercase, letter-spaced kicker, a gradient (the sweep and the 
 blueprint) and looping motion.
 
 **The One Cobalt Rule.** Cobalt is the only hue on the page. It appears as a full-bleed field in
-exactly one place, the chapter opener. Everywhere else it appears only as a *response*: hover,
+exactly one place, the part opener. Everywhere else it appears only as a *response*: hover,
 focus or selection. No resting text, rule or plate uses it.
 
 **The Two Inks Rule.** Text is either ink or secondary ink, and nothing else. Meaning steps down
@@ -267,22 +267,22 @@ from a second family, so the page looks set rather than styled. Display sizes tr
   only, spanning all 12 columns. The subtitle "Works" sits on its own line beneath the name at
   the same size, in weight 400 and Night Blue. On short screens (≤640px high) it follows the
   height instead, so the button stays in the first screen.
-- **Major app name** (500, clamp 1.7–2.6rem): the seven names under "Open these first".
-- **Numeral** (400, clamp 7–22rem, line-height 0.78): the roman numeral on each chapter opener,
-  in paper on cobalt, `aria-hidden`. The chapter heading carries the numeral again as
+- **Application name** (500, clamp 1.7–2.6rem): the six names under "Open these first".
+- **Numeral** (400, clamp 7–22rem, line-height 0.78): the roman numeral on each part opener,
+  in paper on cobalt, `aria-hidden`. The part heading carries the numeral again as
   screen-reader text.
-- **Headline** (500, clamp 2–3.4rem): the chapter titles on the openers.
-- **Section** (500, clamp 1.8–2.8rem): the "Index of works" heading. Its count (56) sits on the
+- **Headline** (500, clamp 2–3.4rem): the part titles on the openers.
+- **Section** (500, clamp 1.8–2.8rem): the six category headings and the "Index of works" heading. The count sits on the
   same baseline at body size in secondary ink, above a full ink rule.
-- **Work title** (500, clamp 1.9–2.75rem; 1.5rem at ≤600px): each work's name (h3). It is
+- **Work title** (500, clamp 1.9–2.75rem; 1.5rem at ≤600px): each work's name (h3 for an application, h4 for a tool, under its category's h3). It is
   preceded inline by its two-digit number in weight 400 and secondary ink. Long CamelCase names
   carry `<wbr>` break points.
 - **Thesis** (500, clamp 1.6–2.4rem, max 22ch): the one-line thesis on the title page.
-- **Entry** (500, 1.25rem): contents lines.
+- **Entry** (500, 1.5rem for a part; 400, 1.0625rem for a category): contents lines.
 - **Body** (400, 1.0625rem / 1.55; 1rem at ≤600px): the lede, descriptions (max 52ch), index
-  names and chapter intros (1.125rem, max 38ch). Emphasis inside descriptions uses weight 600.
+  names and part intros (1.125rem, max 38ch). Emphasis inside descriptions uses weight 600.
 - **Small** (400, 0.9375rem): the running head, the "Contents" and "Open these first" labels, the colophon line
-  under the major apps, and the colophon body.
+  under the applications, and the colophon body.
 - **Caption** (400, 0.875rem, tabular figures): the "Fig. N" captions under plates and the roles
   in the index.
 - **Link weight** (600): the author name in the running head, "View the project", and the link
@@ -293,25 +293,25 @@ from a second family, so the page looks set rather than styled. Display sizes tr
 choosing a size and one of the weights 400/500/600, never by adding a family. CJK uses the
 system Han stack and is never given a webfont.
 
-**The Sentence Case Rule.** Nothing is uppercased or letter-spaced open, except the night kicker. Labels, chapter titles
+**The Sentence Case Rule.** Nothing is uppercased or letter-spaced open, except the night kicker. Labels, part and category titles
 and navigation are set in sentence case, at the size their role needs.
 
 **The Tabular Number Rule.** Every work number, range and count uses tabular figures and
 two-digit numbering (01–56), so that columns of numbers align like a book's index.
 
 > ZH-Hant: the floor's `body.lang-zh h1/h2` size clamps would shrink the book's headings in Chinese;
-> the hub restores its own scale for the title h1, the index heading, the chapter titles and the
+> the hub restores its own scale for the title h1, the index heading, the part and category titles and the
 > colophon headings (`html body.lang-zh …` overrides).
 
 ## Layout
 
 The page is a single column of book sections inside a 1440px measure, with fluid side margins
 of clamp(20px, 5vw, 72px). Inside each section a 12-column grid with a 24px column gap places
-everything. Chapter openers break out to full bleed; their content returns to the same 12
+everything. Part openers break out to full bleed; their content returns to the same 12
 columns.
 
 - **Running head.** Sticky at the top, at least 56px tall, on paper with a hairline underneath.
-  It holds the author name (link to top), the current chapter title (a scroll handler batched by
+  It holds the author name (link to top), the current part or category title (a scroll handler batched by
   `requestAnimationFrame` sets it to the section whose top has passed mid-viewport), "Index",
   the EN/FR/中文 buttons and GitHub. `scroll-padding-top: 72px` keeps anchored targets clear of
   it.
@@ -319,18 +319,20 @@ columns.
   1–5, fact right-aligned in 9–12. Bottom block: kicker, then the name spanning all 12 columns
   (clamp 3.2–12rem, line-height 0.85), then the thesis in columns 1–6 and the button right-aligned
   in 9–12. At ≤960px the button drops under the thesis; at ≤600px everything stacks.
-- **Contents section.** Right after the title page: columns 1–6 list the seven major apps at
+- **Contents section.** Right after the title page: columns 1–6 list the six applications at
   heading scale ("Open these first", each linking to its plate) above the colophon line; the
   contents occupy columns 8–12. At ≤960px both stack full width.
 - **Index of works.** A three-column list using CSS columns (minimum column width 18rem, so it
   can drop to two between breakpoints). Each entry shows number, name and role. At ≤600px it is
   forced to two columns, roles are hidden and the number column narrows.
-- **Chapter opener.** The numeral takes columns 1–6 and the text columns 8–12, aligned to the
+- **Part opener.** The numeral takes columns 1–6 and the text columns 8–12, aligned to the
   bottom. At ≤960px both span full width.
+- **Category head (`.cat-head`).** Heading left and count right on one baseline, a full ink rule, then the
+  intro in secondary ink. On paper, never cobalt.
 - **Tools catalogue (`.tools` > `.wt`).** Two equal columns; in each entry the plate takes 2 of 6
   sub-columns and the caption 4, name at 1.5rem, no dimension lines. One column at ≤600px.
 - **Works: three plate layouts** (`.wa`, `.wb`, `.wc`), kept in the stylesheet but unused since the
-  2026-12-28 split between major works and tools:
+  2026-12-28 split between applications and tools:
   - **A (large plate left):** plate in columns 1–4, caption in 6–10.
   - **B (plate right, mirrored):** caption in 3–7, plate in 9–12.
   - **C (small plate, wide caption):** plate in 3–4, caption in 6–10.
@@ -338,11 +340,11 @@ columns.
     above 960px. C becomes plate 1–4 with caption 6–12.
   - **≤600px:** A stays a large plate across all columns with the caption beneath. B and C
     both become plate 1–4 with the caption beside it in 5–12. The column gap tightens to 16px.
-- **Full-page plate (hors-texte).** Every major work, in chapter I only. Plate in columns 1–6
+- **Full-page plate (hors-texte).** Every application, in part I only. Plate in columns 1–6
   with its dimension lines, caption in 8–12, closed by a full ink rule. ≤960px: plate 1–5,
   caption 7–12. ≤600px: both full width, caption beneath.
 - **Vertical rhythm.** Generous, viewport-relative rests: about clamp(56px, 8vh, 104px) between
-  works and clamp(64px, 10vh, 120px) at the head of a chapter's works. Section padding scales
+  works and clamp(64px, 10vh, 120px) at the head of a part's works. Section padding scales
   with `vh` rather than stepping through a fixed scale.
 - **Colophon.** Three columns (1–5, 7–9, 10–12) under a full ink rule. They stack at ≤960px.
 
@@ -356,7 +358,7 @@ entries, language buttons and running-head links.
 ## Elevation & Depth
 
 The system is flat. There are no shadows, blurs or translucent layers anywhere. Depth is tonal
-and bookish. A plate is a slightly darker sheet (plate grey) on the paper. A chapter is a page
+and bookish. A plate is a slightly darker sheet (plate grey) on the paper. A part is a page
 turned to full cobalt. The running head is separated from the content by a hairline, not a
 shadow. Stacking is limited to the sticky head (`z-index: 20`) and the skip link, which comes
 from the floor.
@@ -400,8 +402,8 @@ decoration.
 
 ### Running head
 Quiet and always present. It sits on paper with a hairline underneath and small type. The author
-name is in weight 600; the chapter label is in secondary ink, truncated with an ellipsis.
-"Index" and GitHub underline on hover (4px offset). At ≤600px the chapter label and GitHub are
+name is in weight 600; the part or category label is in secondary ink, truncated with an ellipsis.
+"Index" and GitHub underline on hover (4px offset). At ≤600px that label and GitHub are
 hidden.
 
 ### Language buttons
@@ -412,8 +414,8 @@ secondary ink. The active button is in ink with a 2px underline at a 6px offset,
 
 ### Contents
 The "Contents" label sits in small secondary ink above a full ink rule. Each entry is a link laid
-out as a three-column row: roman numeral (secondary ink, 400), chapter title (500, 1.25rem) and work count (secondary ink, tabular). A small
-"Tools, by category" label separates chapter I from the others. Entries are separated by hairlines. On hover the title turns
+out as a three-column row: roman numeral (secondary ink, 400), part title (500, 1.5rem) and work count (secondary ink, tabular). The six
+categories sit in a nested list under Tools, aligned with the part titles, without a numeral. Entries are separated by hairlines. On hover the title turns
 cobalt. Below the list, an underlined link in weight 600 leads to the index; its authored arrow
 is rotated 90° to point down.
 
@@ -422,34 +424,34 @@ A row at least 44px tall: two-digit number (secondary ink, tabular, spanning bot
 (500), and role beneath it (caption size, secondary ink). Rows are separated by hairlines and
 never break across columns. On hover the name turns cobalt. Each entry links to its work's
 anchor (`#w01`–`#w56`). A work keeps its number for good, because its own project sheet prints it;
-a new work takes the next free number, wherever its chapter stands. A project sheet that still carries an older number is caught by a small script:
+a new work takes the next free number, wherever it stands. A project sheet that still carries an older number is caught by a small script:
 when the visitor arrives from a sheet whose URL matches a work's link, the hub lands on that work
 whatever the hash says.
 
-### Chapter opener (signature)
-A full-bleed cobalt page at the head of each chapter. The giant roman numeral is set
-bottom-aligned, with paper-coloured text beside it: the chapter title (headline), the count line
-("7 works", "14 tools"), and a one-sentence intro. "No." is left untranslated in all three
+### Part opener (signature)
+A full-bleed cobalt page at the head of each of the two parts. The giant roman numeral is set
+bottom-aligned, with paper-coloured text beside it: the part title (headline), the count line
+("6 applications", "50 tools"), and a one-sentence intro. "No." is left untranslated in all three
 languages, as a bibliographic convention.
 
 ### Work: plate + caption (signature)
 Each work is an `<article>` containing **one** link that wraps both the plate (a `<figure>`
 holding the drawing and a "Fig. N" caption) and the caption block. The caption block holds the
-name (h3) with its number inline, the role in secondary ink, the description, and "View the
+name (h3 for an application, h4 for a tool) with its number inline, the role in secondary ink, the description, and "View the
 project" in weight 600, underlined (1px, 5px offset), followed by an authored 16-unit SVG arrow
 (stroke 1.6, round caps). On hover, the name, the link and every pictogram stroke or fill turn
 cobalt at once. The plate ground, grid and marks stay unchanged. The hover has no transition, and
 keyboard focus (`:focus-visible`) applies the same recolour plus the cobalt outline.
 
 ### Full-page plate (hors-texte)
-The work the book wants read first in its chapter. Same single link, same plate drawing, same
+An application: a work the book wants read first. Same single link, same plate drawing, same
 hover. The figure caption reads "Fig. N · full-page plate" (FR *planche hors-texte*, ZH 整頁圖版):
 the label lives in the figcaption, never as a kicker above the heading. The name is set larger
 (clamp 2.4–4.25rem), followed by the role, the project's own thesis as one sentence (500,
 clamp 1.3–1.75rem, max 26ch), its lede, and a short facts list: ruled rows under a full ink
 rule, key in secondary ink, value in ink, the facts taken from the project's own sheet. No
 cobalt, no screenshot, no extra rule weight. Currently: 08 Localia,
-17 Do It Remotely, 14 MarkdownViewer, 01 Cockpit for Claude, 33 AzPim, 30 TheNews,
+17 Do It Remotely, 14 MarkdownViewer, 33 AzPim, 30 TheNews,
 25 ZendureMonitor.
 
 ### Plotter pass (motion)
@@ -458,7 +460,7 @@ height, its pictogram is revealed left to right by a `clip-path` inset sweep (1.
 cubic-bezier(.65, 0, .35, 1)), as if a plotter head drew it once. Only the object is clipped;
 grid, marks and dimensions are already on the sheet. The pass is applied only to plates that are
 below the fold at load. It runs only when JavaScript runs and reduced motion is not requested;
-otherwise every plate is simply drawn. The same scroll handler drives the running-head chapter
+otherwise every plate is simply drawn. The same scroll handler drives the running-head
 label, so the page has one passive listener, batched by `requestAnimationFrame`.
 
 ### Colophon
@@ -469,11 +471,11 @@ and links are in ink, turning cobalt on hover.
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep cobalt (#2340c8) as the single hue: full-bleed on chapter openers, and otherwise only as hover, focus and selection.
+- **Do** keep cobalt (#2340c8) as the single hue: full-bleed on part openers, and otherwise only as hover, focus and selection.
 - **Do** set every new role in Schibsted Grotesk at weight 400, 500 or 600, in sentence case.
-- **Do** number works with two tabular digits and keep the index, the contents counts and the chapter count lines in agreement.
+- **Do** number works with two tabular digits and keep the index, the contents counts, and the part and category count lines in agreement.
 - **Do** draw every new plate from the project's own 24-unit icon, scaled 7.5× into the 240 viewBox, with the object at 2.4px non-scaling stroke over the shared grid, crop marks and circle.
-- **Do** wrap each work's plate and caption in a single link, and place them on the 12-column grid as a full-page plate (major work) or a catalogue entry (tool).
+- **Do** wrap each work's plate and caption in a single link, and place them on the 12-column grid as a full-page plate (application) or a catalogue entry (tool).
 - **Do** write every visible string three times (`.en`, `.fr`, `.zh`) and let the body class decide which one shows.
 - **Do** keep interactive rows at least 44px tall and the focus ring a square 2px cobalt outline.
 - **Do** keep plates fully visible without JavaScript and under reduced motion; the plotter pass is an enhancement.
