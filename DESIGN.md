@@ -437,7 +437,7 @@ languages, as a bibliographic convention.
 ### Work: plate + caption (signature)
 Each work is an `<article>` containing **one** link that wraps both the plate (a `<figure>`
 holding the drawing and a "Fig. N" caption) and the caption block. The caption block holds the
-name (h3) with its number inline, the role in secondary ink, the description, and "View the
+name (h3 for an application, h4 for a tool) with its number inline, the role in secondary ink, the description, and "View the
 project" in weight 600, underlined (1px, 5px offset), followed by an authored 16-unit SVG arrow
 (stroke 1.6, round caps). On hover, the name, the link and every pictogram stroke or fill turn
 cobalt at once. The plate ground, grid and marks stay unchanged. The hover has no transition, and
